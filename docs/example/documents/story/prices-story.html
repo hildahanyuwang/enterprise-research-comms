@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Inflation came down almost everywhere. The price level came down nowhere.</title>
+<meta name="description" content="Across the 174 economies with consumer price data for 2021, 2022 and 2024, inflation was lower in 2024 than in 2022 in 155 of them, and below 3 percent in 87. In none of the 174 were consumer prices back to where they stood in 2021.">
+<style>
+:root {
+  --page: #ffffff;
+  --plane: #f4f6f8;
+  --tint: #e8f2f9;
+  --rule: #d1d5d8;
+  --rule-strong: #aeb4ba;
+  --ink: #1d2024;
+  --ink-body: #333333;
+  --ink-2: #4a4f55;
+  --ink-muted: #6b7076;
+  --grid: #e4e7ea;
+  --brand-deep: #0c2d4f;
+  --brand-mid: #15609f;
+  --link: #0b5ea8;
+  --editorial: #c0391f;
+  --muted-mark: #b9bdc2;
+  --no-data: #e9ebed;
+  --series-1: #2a78d6;
+  --series-2: #eb6834;
+  --series-3: #1baf7a;
+  --series-4: #eda100;
+  --series-5: #e87ba4;
+  --series-6: #008300;
+  --series-7: #4a3aa7;
+  --series-8: #e34948;
+  --seq-1: #dbe9fa;
+  --seq-2: #b7d3f6;
+  --seq-3: #8ab6ee;
+  --seq-4: #5a97e4;
+  --seq-5: #2f78d4;
+  --seq-6: #1b5bab;
+  --seq-7: #123f7c;
+  --measure: 34rem;
+  --dur: 620ms;
+  --ease: cubic-bezier(.22,.61,.36,1);
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--page); color: var(--ink-body);
+  font: 17px/1.62 "Open Sans","Segoe UI",system-ui,Arial,sans-serif;
+  -webkit-font-smoothing: antialiased; }
+a { color: var(--link); }
+.wrap { max-width: 78rem; margin: 0 auto; padding: 0 1.5rem; }
+
+header.hero { background: var(--brand-deep); color: #fff; padding: 4.5rem 0 3.4rem; }
+header.hero .kicker { font-size: .72rem; letter-spacing: .19em; text-transform: uppercase;
+  font-weight: 700; color: rgba(255,255,255,.8); }
+header.hero h1 { font-size: clamp(2rem, 1.1rem + 3vw, 3.3rem); line-height: 1.08;
+  letter-spacing: -.025em; font-weight: 700; margin: .5rem 0 .8rem; max-width: 20ch; }
+header.hero p { font-size: clamp(1.02rem, .95rem + .3vw, 1.22rem); line-height: 1.45;
+  color: rgba(255,255,255,.93); max-width: 48ch; }
+header.hero .meta { margin-top: 1.6rem; font-size: .82rem; color: rgba(255,255,255,.75); }
+
+.intro { padding: 2.6rem 0 .6rem; }
+.intro p { max-width: var(--measure); font-size: 1.06rem; margin-bottom: 1rem; }
+
+.scrolly { display: grid; grid-template-columns: minmax(0, 23rem) minmax(0, 1fr);
+  gap: 3.5rem; align-items: start; padding: 1rem 0 2rem; }
+.steps { display: grid; gap: 0; }
+.step { min-height: 78vh; display: flex; flex-direction: column; justify-content: center;
+  padding: 2.5rem 0; opacity: .34; transition: opacity 420ms var(--ease); }
+.step.on { opacity: 1; }
+.step h2 { font-size: 1.32rem; line-height: 1.25; font-weight: 700; color: var(--ink);
+  letter-spacing: -.012em; margin-bottom: .6rem; }
+.step .num { font-size: .68rem; letter-spacing: .16em; text-transform: uppercase;
+  font-weight: 700; color: var(--brand-mid); margin-bottom: .5rem; }
+.step p { margin-bottom: .8rem; }
+.step p strong { color: var(--ink); }
+.step .take { border-left: 3px solid var(--editorial); padding: .1rem 0 .1rem .9rem;
+  font-size: .95rem; color: var(--ink-2); }
+
+.stage { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column;
+  justify-content: center; padding: 1.5rem 0; }
+.stage .fig-head { font-size: .95rem; font-weight: 700; color: var(--ink);
+  min-height: 2.6em; transition: opacity 300ms var(--ease); }
+.stage .fig-sub { font-size: .78rem; color: var(--ink-muted); margin-top: .2rem; }
+.stage svg { width: 100%; height: auto; display: block; overflow: visible; }
+.stage .fig-foot { margin-top: .7rem; font-size: .7rem; line-height: 1.45;
+  color: var(--ink-muted); }
+.controls { display: flex; flex-wrap: wrap; gap: .4rem; margin: .7rem 0 .2rem; }
+.controls button { font: inherit; font-size: .74rem; padding: .3rem .7rem;
+  border: 1px solid var(--rule); background: var(--page); color: var(--ink-2);
+  cursor: pointer; border-radius: 2px; }
+.controls button[aria-pressed="true"] { background: var(--brand-deep); color: #fff;
+  border-color: var(--brand-deep); }
+.controls button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+
+.mark { transition: x var(--dur) var(--ease), y var(--dur) var(--ease),
+  width var(--dur) var(--ease), height var(--dur) var(--ease),
+  cx var(--dur) var(--ease), cy var(--dur) var(--ease), r 300ms var(--ease),
+  fill 300ms var(--ease), opacity 300ms var(--ease); }
+.lab { transition: y var(--dur) var(--ease), x var(--dur) var(--ease),
+  opacity 300ms var(--ease), fill 300ms var(--ease); }
+.conn { transition: x1 var(--dur) var(--ease), x2 var(--dur) var(--ease),
+  y1 var(--dur) var(--ease), y2 var(--dur) var(--ease), opacity 300ms var(--ease); }
+.axis line { stroke: var(--grid); stroke-width: 1; }
+.axis text { fill: var(--ink-muted); font-size: 11px; }
+.note-line { stroke: var(--editorial); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.note-text { fill: var(--editorial); font-size: 11.5px; font-weight: 700; }
+
+.tip { position: fixed; z-index: 20; pointer-events: none; background: var(--brand-deep);
+  color: #fff; font-size: .74rem; line-height: 1.35; padding: .35rem .55rem;
+  border-radius: 2px; transform: translate(-50%, -115%); white-space: nowrap; }
+.tip[hidden] { display: none; }
+
+.outro { padding: 2.4rem 0 1rem; border-top: 2px solid var(--brand-deep);
+  margin-top: 2rem; }
+.outro h2 { font-size: 1.3rem; margin-bottom: .7rem; color: var(--ink); }
+.outro p { max-width: var(--measure); margin-bottom: .9rem; }
+.method { background: var(--tint); padding: 1.1rem 1.3rem; font-size: .84rem;
+  line-height: 1.55; color: var(--ink-2); margin-top: 1.4rem; }
+.method b { color: var(--ink); }
+.method p + p { margin-top: .5rem; }
+footer { background: var(--brand-deep); color: rgba(255,255,255,.82); font-size: .78rem;
+  padding: 1.6rem 0; margin-top: 2.5rem; }
+
+@media (max-width: 900px) {
+  .scrolly { grid-template-columns: 1fr; gap: 0; }
+  .stage { position: sticky; top: 0; height: 58vh; background: var(--page);
+    z-index: 5; border-bottom: 1px solid var(--rule); padding-bottom: .6rem; }
+  .steps { order: 2; }
+  .step { min-height: 62vh; padding: 1.6rem 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur: 1ms; }
+  html { scroll-behavior: auto; }
+}
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { font-size: 10pt; }
+  header.hero { background: none; color: var(--ink); padding: 0 0 1rem; }
+  header.hero h1 { color: var(--ink); font-size: 20pt; }
+  header.hero p, header.hero .meta { color: var(--ink-2); }
+  .scrolly { display: block; }
+  .stage { position: static; height: auto; break-inside: avoid; margin: 0 0 1rem; }
+  .step { min-height: 0; opacity: 1 !important; padding: .4rem 0; break-inside: avoid; }
+  .controls, .tip { display: none !important; }
+  footer { background: none; color: var(--ink-muted); }
+}
+</style></head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="kicker">World Development Indicators · 2021 to 2024</div>
+  <h1>Inflation came down almost everywhere. The price level came down nowhere.</h1>
+  <p>Across the 174 economies with consumer price data for 2021, 2022 and 2024, inflation was lower in 2024 than in 2022 in 155 of them, and below 3 percent in 87. In none of the 174 were consumer prices back to where they stood in 2021.</p>
+  <div class="meta">Hanyu Wang · 13 December 2026</div>
+</div></header>
+
+<section class="intro"><div class="wrap">
+  <p>Inflation is a rate: how fast prices are rising. The price level is a stock: where they have got to. Three years of coverage have mostly reported the first, and readers have been left to infer the second.</p><p>The inference runs the wrong way. A falling rate reads as prices coming back down. Scroll to see what the data says about each question in turn.</p>
+</div></section>
+
+<div class="wrap"><div class="scrolly">
+  <div class="steps">
+    
+    <section class="step" data-scene="0">
+      <div class="num">01</div>
+      <h2>Start with the rate</h2>
+      <p>Among the seventeen G20 economies whose inflation stays inside a readable range, 2022 was the peak year. Russia reached 13.7 percent, Brazil 9.3, Italy 8.2, the United States 8.0.</p><p>These are the numbers that made the news.</p>
+      
+    </section>
+    
+    <section class="step" data-scene="1">
+      <div class="num">02</div>
+      <h2>Two years later</h2>
+      <p>By 2024 the same economies look different. Sixteen of the seventeen are lower than they were, ten are below 3 percent, and China is at 0.2.</p><p>Japan is the exception, and a small one: 2.5 percent in 2022 and 2.7 in 2024.</p>
+      <p class="take">This is the disinflation most people have in mind.</p>
+    </section>
+    
+    <section class="step" data-scene="2">
+      <div class="num">03</div>
+      <h2>Both years at once</h2>
+      <p>Put the two together and the fall is the distance between the dots. Russia moved furthest in points, Italy furthest in proportion, and every line but one points the same way.</p>
+      
+    </section>
+    
+    <section class="step" data-scene="3">
+      <div class="num">04</div>
+      <h2>Now ask about the level</h2>
+      <p>A rate falling to 2 percent does not undo three years of rises; it slows them. Set the same economies against their own 2021 prices and the picture inverts.</p><p>Consumer prices in 2024 ranged from 2.4 percent above their 2021 level in China to 30.6 percent above in Russia. Not one is below.</p>
+      <p class="take">The rate came down. The level did not.</p>
+    </section>
+    
+    <section class="step" data-scene="4">
+      <div class="num">05</div>
+      <h2>Not seventeen economies. One hundred and seventy-four.</h2>
+      <p>The G20 is where the data is cleanest, not where the pattern stops. Across every economy with a complete run of consumer price data for 2021, 2022 and 2024, the answer to the second question has no exceptions.</p><p>Each square is one economy. All 174 are shaded, because in all 174 consumer prices in 2024 stood above their 2021 level.</p>
+      
+    </section>
+    
+    <section class="step" data-scene="5">
+      <div class="num">06</div>
+      <h2>What the counts look like side by side</h2>
+      <p>Inflation was lower in 2024 than in 2022 in 155 of the 174, and below 3 percent in 87. The price level was higher in all of them.</p><p>The three bars share a denominator but not a question. The first two are about a rate; the third is about a level.</p>
+      
+    </section>
+    
+    <section class="step" data-scene="6">
+      <div class="num">07</div>
+      <h2>Where the extremes went</h2>
+      <p>Argentina and Turkiye are G20 members and were left out of the earlier figures. On a shared axis the other seventeen collapse into a single band, and a figure that cannot be read is not a more complete figure.</p><p>Argentina's inflation was 72.4 percent in 2022 and 219.9 in 2024. Turkiye's fell from 72.3 to 58.5, and its consumer price index in 2024 stood at 420.2 against a 2021 base of 100.</p>
+      
+    </section>
+    
+  </div>
+  <div class="stage">
+    <div class="fig-head" id="figHead"></div>
+    <div class="fig-sub" id="figSub"></div>
+    <div id="plot"></div>
+    <div class="controls" id="controls"></div>
+    <div class="fig-foot" id="figFoot"></div>
+  </div>
+</div></div>
+
+<section class="outro"><div class="wrap">
+  <h2>Reading this data</h2>
+  <p>Both readings are right, and neither is the other. A central bank watching the rate has largely got what it aimed at. A reader asking whether things are back to normal is asking about the level, and the level says no.</p><p>Three things to settle before quoting any of it. The indices are national, built by national statistical offices to their own methods and baskets, so a comparison across economies is a comparison of national measurements rather than one measurement applied twice. The figures are annual, which hides everything that happened inside a year. And rebasing to 2021 is a choice of starting point: the year before the episode, which makes it useful, but not neutral.</p>
+  <div class="method">
+    <p><b>Source.</b> World Bank, World Development Indicators: FP.CPI.TOTL.ZG and FP.CPI.TOTL, licensed CC BY 4.0, read through the public API on 13 December 2026.</p><p><b>Method.</b> The consumer price index, published on a 2010 base, is rebased to 2021 by division. An economy is counted only where 2021, 2022 and 2024 are all present.</p><p><b>Limits.</b> No standard errors are published with these series, so no difference here is a test of significance. Annual figures say nothing about where prices stood within a year.</p>
+  </div>
+</div></section>
+
+<footer><div class="wrap">Independently produced by Hanyu Wang with the Enterprise Research Communications Toolkit. Data: World Bank, CC BY 4.0. Not a publication of the World Bank Group.</div></footer>
+<div class="tip" id="tip" hidden></div>
+
+<script>
+(function () {
+  "use strict";
+  var DATA = {"extremes": {"id": "extremes", "type": "dumbbell", "title": "The two G20 economies left out of Figure 1, on their own scale", "subtitle": "Annual consumer price inflation, percent, 2022 and 2024", "unit": "%", "decimals": 1, "category_label": "economy", "series": ["2022", "2024"], "highlight": null, "labels": "auto", "height": 4.2, "rows": [{"category": "Argentina", "values": {"2022": 72.43, "2024": 219.88}}, {"category": "Turkiye", "values": {"2022": 72.31, "2024": 58.51}}], "footer": ["Source: World Bank, World Development Indicators (FP.CPI.TOTL.ZG, FP.CPI.TOTL), CC BY 4.0 (accessed 2026-12-13)", "Shown separately because a shared axis with the other seventeen would compress them into a single band. The scale here is five times wider.", "This figure shows a selection. 178 other categories in the data are not in it."], "reference": null, "png": "chart.png", "svg": "chart.svg", "csv": "calculations.csv"}, "how_many": {"id": "how_many", "type": "barh", "title": "Out of 174 economies, the rate fell in 155 and the level fell in none", "subtitle": "Number of economies, of the 174 with consumer price data for 2021, 2022 and 2024", "unit": "", "decimals": 0, "category_label": "statement", "series": ["economies"], "highlight": null, "labels": "all", "height": 4.2, "rows": [{"category": "Consumer prices higher in 2024 than in 2021", "values": {"economies": 174.0}}, {"category": "Inflation lower in 2024 than in 2022", "values": {"economies": 155.0}}, {"category": "Inflation below 3 percent in 2024", "values": {"economies": 87.0}}], "footer": ["Source: World Bank, World Development Indicators (FP.CPI.TOTL.ZG, FP.CPI.TOTL), CC BY 4.0 (accessed 2026-12-13)", "The three rows share a denominator but not a question. The first two are about different quantities, a level and a rate, over different periods."], "reference": null, "png": "chart.png", "svg": "chart.svg", "csv": "calculations.csv"}, "level": {"id": "level", "type": "barh", "title": "Consumer prices in 2024 stood above their 2021 level in every one of them", "subtitle": "Change in the consumer price index between 2021 and 2024, percent", "unit": "%", "decimals": 1, "category_label": "economy", "series": ["Change since 2021"], "highlight": null, "labels": "all", "height": 4.2, "rows": [{"category": "Russian Federation", "values": {"Change since 2021": 30.57}}, {"category": "Brazil", "values": {"Change since 2021": 19.29}}, {"category": "Mexico", "values": {"Change since 2021": 19.24}}, {"category": "United Kingdom", "values": {"Change since 2021": 19.02}}, {"category": "South Africa", "values": {"Change since 2021": 18.49}}, {"category": "India", "values": {"Change since 2021": 18.31}}, {"category": "Australia", "values": {"Change since 2021": 16.12}}, {"category": "Germany", "values": {"Change since 2021": 15.78}}, {"category": "United States", "values": {"Change since 2021": 15.77}}, {"category": "Italy", "values": {"Change since 2021": 15.41}}, {"category": "Canada", "values": {"Change since 2021": 13.59}}, {"category": "France", "values": {"Change since 2021": 12.56}}, {"category": "Korea, Rep.", "values": {"Change since 2021": 11.4}}, {"category": "Indonesia", "values": {"Change since 2021": 10.39}}, {"category": "Japan", "values": {"Change since 2021": 8.75}}, {"category": "Saudi Arabia", "values": {"Change since 2021": 6.66}}, {"category": "China", "values": {"Change since 2021": 2.44}}], "footer": ["Source: World Bank, World Development Indicators (FP.CPI.TOTL.ZG, FP.CPI.TOTL), CC BY 4.0 (accessed 2026-12-13)", "A falling inflation rate means prices are rising more slowly. It does not mean they are falling, and a return to the 2021 level would require sustained deflation.", "Turkiye, left out here for the same reason as in Figure 1, is 320.2 percent above its 2021 level. Argentina publishes no index for both years, so no cumulative figure can be computed for it.", "This figure shows a selection. 164 other categories in the data are not in it."], "reference": null, "png": "chart.png", "svg": "chart.svg", "csv": "calculations.csv"}, "path": {"id": "path", "type": "heatmap", "title": "The same four years, economy by economy", "subtitle": "Annual consumer price inflation, percent, 2021 to 2024", "unit": "%", "decimals": 1, "category_label": "economy", "series": ["2021", "2022", "2023", "2024"], "highlight": null, "labels": "auto", "height": 4.2, "rows": [{"category": "Australia", "values": {"2021": 2.863913, "2022": 6.594097, "2023": 5.597018, "2024": 3.166567}}, {"category": "Brazil", "values": {"2021": 8.30166, "2022": 9.280106, "2023": 4.593563, "2024": 4.367464}}, {"category": "Canada", "values": {"2021": 3.395193, "2022": 6.802801, "2023": 3.879002, "2024": 2.381584}}, {"category": "China", "values": {"2021": 0.981015, "2022": 1.973576, "2023": 0.234837, "2024": 0.218129}}, {"category": "France", "values": {"2021": 1.640906, "2022": 5.222941, "2023": 4.880002, "2024": 1.997426}}, {"category": "Germany", "values": {"2021": 3.066667, "2022": 6.872574, "2023": 5.946437, "2024": 2.256498}}, {"category": "India", "values": {"2021": 5.131407, "2022": 6.699034, "2023": 5.649143, "2024": 4.953036}}, {"category": "Indonesia", "values": {"2021": 1.560079, "2022": 4.209465, "2023": 3.669387, "2024": 2.181513}}, {"category": "Italy", "values": {"2021": 1.873783, "2022": 8.20129, "2023": 5.622193, "2024": 0.982375}}, {"category": "Japan", "values": {"2021": -0.233353, "2022": 2.497703, "2023": 3.268134, "2024": 2.738537}}, {"category": "Korea, Rep.", "values": {"2021": 2.498333, "2022": 5.089514, "2023": 3.597456, "2024": 2.321743}}, {"category": "Mexico", "values": {"2021": 5.689208, "2022": 7.896276, "2023": 5.527961, "2024": 4.722256}}, {"category": "Russian Federation", "values": {"2021": 6.694459, "2022": 13.74368, "2023": 5.865719, "2024": 8.434864}}, {"category": "Saudi Arabia", "values": {"2021": 3.129955, "2022": 2.544164, "2023": 2.473912, "2024": 1.500985}}, {"category": "South Africa", "values": {"2021": 4.618745, "2022": 7.039873, "2023": 6.075244, "2024": 4.361152}}, {"category": "United Kingdom", "values": {"2021": 2.518371, "2022": 7.922049, "2023": 6.793967, "2024": 3.271573}}, {"category": "United States", "values": {"2021": 4.697859, "2022": 8.0028, "2023": 4.116338, "2024": 2.949525}}], "footer": ["Source: World Bank, World Development Indicators (FP.CPI.TOTL.ZG, FP.CPI.TOTL), CC BY 4.0 (accessed 2026-12-13)", "Read across a row for one economy's path, and down a column to compare a year.", "The colour scale runs across the whole grid, so a pale cell in 2021 and a pale cell in 2024 are the same rate.", "This figure shows a selection. 164 other categories in the data are not in it."], "reference": null, "png": "chart.png", "svg": "chart.svg", "csv": "calculations.csv"}, "rates": {"id": "rates", "type": "dumbbell", "title": "Inflation fell in sixteen of these seventeen G20 economies", "subtitle": "Annual consumer price inflation, percent, 2022 and 2024", "unit": "%", "decimals": 1, "category_label": "economy", "series": ["2022", "2024"], "highlight": null, "labels": "auto", "height": 4.2, "rows": [{"category": "Russian Federation", "values": {"2022": 13.74, "2024": 8.43}}, {"category": "Brazil", "values": {"2022": 9.28, "2024": 4.37}}, {"category": "Italy", "values": {"2022": 8.2, "2024": 0.98}}, {"category": "United States", "values": {"2022": 8.0, "2024": 2.95}}, {"category": "United Kingdom", "values": {"2022": 7.92, "2024": 3.27}}, {"category": "Mexico", "values": {"2022": 7.9, "2024": 4.72}}, {"category": "South Africa", "values": {"2022": 7.04, "2024": 4.36}}, {"category": "Germany", "values": {"2022": 6.87, "2024": 2.26}}, {"category": "Canada", "values": {"2022": 6.8, "2024": 2.38}}, {"category": "India", "values": {"2022": 6.7, "2024": 4.95}}, {"category": "Australia", "values": {"2022": 6.59, "2024": 3.17}}, {"category": "France", "values": {"2022": 5.22, "2024": 2.0}}, {"category": "Korea, Rep.", "values": {"2022": 5.09, "2024": 2.32}}, {"category": "Indonesia", "values": {"2022": 4.21, "2024": 2.18}}, {"category": "Saudi Arabia", "values": {"2022": 2.54, "2024": 1.5}}, {"category": "Japan", "values": {"2022": 2.5, "2024": 2.74}}, {"category": "China", "values": {"2022": 1.97, "2024": 0.22}}], "footer": ["Source: World Bank, World Development Indicators (FP.CPI.TOTL.ZG, FP.CPI.TOTL), CC BY 4.0 (accessed 2026-12-13)", "Argentina and Turkiye are G20 members and are left out of this figure. Their 2024 rates, 219.9 and 58.5 percent, are far outside the range of the rest and would compress every other economy into the left edge.", "Japan is the one of the seventeen where inflation was higher in 2024 than in 2022.", "This figure shows a selection. 164 other categories in the data are not in it."], "reference": null, "png": "chart.png", "svg": "chart.svg", "csv": "calculations.csv"}};
+  var SCENES = [{"figure": "rates", "view": "bars", "series": "2022", "sort": "desc", "fig_head": "Annual consumer price inflation, 2022", "fig_sub": "Percent. Seventeen G20 economies; Argentina and Turkiye are shown later."}, {"figure": "rates", "view": "bars", "series": "2024", "sort": "desc", "fig_head": "Annual consumer price inflation, 2024", "fig_sub": "Percent. The same seventeen economies, the same scale.", "controls": [{"label": "Hold the 2022 order", "set": "sort", "value": "none"}, {"label": "Japan only", "set": "highlight", "value": ["Japan"]}]}, {"figure": "rates", "view": "dumbbell", "sort": "desc", "fig_head": "Inflation in 2022 and in 2024", "fig_sub": "Percent. The label on each row is the change in percentage points."}, {"figure": "level", "view": "bars", "sort": "desc", "fig_head": "Consumer prices in 2024, against their 2021 level", "fig_sub": "Percent change in the consumer price index, 2021 to 2024.", "controls": [{"label": "China and Russia", "set": "highlight", "value": ["China", "Russian Federation"]}]}, {"figure": "how_many", "view": "units", "total": 174, "on": 174, "columns": 22, "fig_head": "174 of 174 economies", "fig_sub": "Consumer prices higher in 2024 than in 2021."}, {"figure": "how_many", "view": "bars", "sort": "desc", "fig_head": "How far each statement goes", "fig_sub": "Number of economies, out of the 174 with a complete run of data."}, {"figure": "extremes", "view": "dumbbell", "fig_head": "The two left out, on their own scale", "fig_sub": "Annual consumer price inflation, percent, 2022 and 2024."}];
+  var NS = "http://www.w3.org/2000/svg";
+  var plot = document.getElementById("plot");
+  var tip = document.getElementById("tip");
+  var W = 760, PAD_R = 54, PAD_T = 18, PAD_B = 30;
+
+  function el(tag, attrs, text) {
+    var n = document.createElementNS(NS, tag);
+    for (var k in attrs) if (attrs[k] !== null) n.setAttribute(k, attrs[k]);
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+  function tok(name) {
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  }
+  function fmt(v, c) {
+    if (v === null || v === undefined) return "no data";
+    var s = Number(v).toFixed(c.decimals === undefined ? 1 : c.decimals);
+    return (c.unit || "").trim() === "%" ? s + "%" : s;
+  }
+  function niceMax(v) {
+    if (v <= 0) return 1;
+    var mag = Math.pow(10, Math.floor(Math.log10(v)));
+    return Math.ceil(v / mag * 2) / 2 * mag;
+  }
+  function hover(node, text) {
+    node.addEventListener("mouseenter", function (e) {
+      tip.textContent = text; tip.hidden = false;
+      tip.style.left = e.clientX + "px"; tip.style.top = e.clientY + "px";
+    });
+    node.addEventListener("mousemove", function (e) {
+      tip.style.left = e.clientX + "px"; tip.style.top = e.clientY + "px";
+    });
+    node.addEventListener("mouseleave", function () { tip.hidden = true; });
+    node.setAttribute("tabindex", "0");
+    node.addEventListener("focus", function () {
+      var b = node.getBoundingClientRect();
+      tip.textContent = text; tip.hidden = false;
+      tip.style.left = (b.left + b.width / 2) + "px"; tip.style.top = b.top + "px";
+    });
+    node.addEventListener("blur", function () { tip.hidden = true; });
+  }
+
+  // One live SVG for the whole story. Marks are keyed by category, so a scene change
+  // moves the mark a reader is already looking at instead of replacing the picture.
+  var svg = el("svg", { viewBox: "0 0 " + W + " 420", role: "img" });
+  plot.appendChild(svg);
+  var layers = {};
+  ["axis", "conn", "mark", "lab", "anno"].forEach(function (name) {
+    layers[name] = el("g", { "class": name });
+    svg.appendChild(layers[name]);
+  });
+  var nodes = {};                     // key -> element, kept across scenes
+
+  function keyed(layer, key, tag, attrs, text) {
+    var k = layer + ":" + key;
+    var n = nodes[k];
+    if (!n) {
+      n = el(tag, {}, text);
+      n.setAttribute("class", layer === "mark" ? "mark" :
+                              layer === "lab" ? "lab" :
+                              layer === "conn" ? "conn" : "");
+      layers[layer].appendChild(n);
+      nodes[k] = n;
+      for (var a in attrs) if (attrs[a] !== null) n.setAttribute(a, attrs[a]);
+      n.setAttribute("opacity", "0");
+      requestAnimationFrame(function () { n.setAttribute("opacity", attrs.opacity === undefined ? 1 : attrs.opacity); });
+      return n;
+    }
+    for (var b in attrs) if (attrs[b] !== null) n.setAttribute(b, attrs[b]);
+    if (text !== undefined) n.textContent = text;
+    n.setAttribute("opacity", attrs.opacity === undefined ? 1 : attrs.opacity);
+    return n;
+  }
+
+  function sweep(used) {
+    Object.keys(nodes).forEach(function (k) {
+      if (!used[k]) { nodes[k].setAttribute("opacity", "0"); }
+    });
+  }
+
+  function rowsFor(scene, c) {
+    var rows = c.rows.slice();
+    var s0 = scene.series || c.series[0];
+    if (scene.only && scene.only.length) {
+      rows = rows.filter(function (r) { return scene.only.indexOf(r.category) >= 0; });
+    }
+    if (scene.sort === "desc" || scene.sort === "asc") {
+      rows.sort(function (a, b) {
+        var x = a.values[s0], y = b.values[s0];
+        if (x === null) return 1;
+        if (y === null) return -1;
+        return scene.sort === "desc" ? y - x : x - y;
+      });
+    }
+    if (scene.limit) rows = rows.slice(0, scene.limit);
+    return rows;
+  }
+
+  function isLit(scene, cat) {
+    if (!scene.highlight || !scene.highlight.length) return true;
+    return scene.highlight.indexOf(cat) >= 0;
+  }
+
+  function drawBars(scene, c, rows) {
+    var s0 = scene.series || c.series[0];
+    var vals = rows.map(function (r) { return r.values[s0]; })
+                   .filter(function (v) { return v !== null; });
+    var vmax = niceMax(Math.max.apply(null, vals.concat([0])));
+    var band = Math.min(46, Math.max(22, 360 / Math.max(1, rows.length)));
+    var H = PAD_T + rows.length * band + PAD_B;
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    var lab = scene.gutter || 170, used = {};
+    rows.forEach(function (r, i) {
+      var y = PAD_T + i * band, v = r.values[s0], lit = isLit(scene, r.category);
+      var th = Math.min(26, band - 10);
+      var w = v === null ? 0 : Math.max(1, (W - lab - PAD_R) * (v / vmax));
+      var bar = keyed("mark", r.category, "rect", {
+        x: lab, y: y + (band - th) / 2, width: w, height: th, rx: 2,
+        fill: lit ? tok("--brand-mid") : tok("--muted-mark"),
+        opacity: v === null ? 0.25 : 1 });
+      hover(bar, r.category + ": " + fmt(v, c));
+      used["mark:" + r.category] = 1;
+      keyed("lab", r.category, "text", {
+        x: lab - 10, y: y + band / 2 + 4.5, "font-size": 13, "text-anchor": "end",
+        fill: lit ? tok("--ink") : tok("--ink-muted") }, r.category);
+      used["lab:" + r.category] = 1;
+      keyed("lab", r.category + "|v", "text", {
+        x: lab + w + 8, y: y + band / 2 + 4.5, "font-size": 12.5,
+        fill: lit ? tok("--ink-2") : tok("--ink-muted") }, fmt(v, c));
+      used["lab:" + r.category + "|v"] = 1;
+    });
+    sweep(used);
+  }
+
+  function drawDumbbell(scene, c, rows) {
+    var a = c.series[0], b = c.series[1];
+    var all = [];
+    rows.forEach(function (r) {
+      [r.values[a], r.values[b]].forEach(function (v) { if (v !== null) all.push(v); });
+    });
+    var lo = Math.min.apply(null, all), hi = Math.max.apply(null, all);
+    var sp = (hi - lo) * 0.12 || 1; lo -= sp; hi += sp;
+    var band = Math.min(44, Math.max(22, 360 / Math.max(1, rows.length)));
+    var H = PAD_T + 16 + rows.length * band + PAD_B;
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    var lab = scene.gutter || 170, used = {};
+    var sx = function (v) { return lab + (W - lab - PAD_R - 36) * (v - lo) / (hi - lo); };
+    // Two dots on a row mean nothing without saying which is which.
+    [[a, 0], [b, 1]].forEach(function (pair, k) {
+      var lx = lab + k * 110;
+      keyed("axis", "leg" + k, "circle", { cx: lx, cy: 8, r: 5,
+        fill: tok("--series-" + (k + 1)) });
+      used["axis:leg" + k] = 1;
+      keyed("axis", "legt" + k, "text", { x: lx + 10, y: 12, "font-size": 12,
+        fill: tok("--ink-2") }, pair[0]);
+      used["axis:legt" + k] = 1;
+    });
+    rows.forEach(function (r, i) {
+      var y = PAD_T + 16 + i * band + band / 2, lit = isLit(scene, r.category);
+      var va = r.values[a], vb = r.values[b];
+      keyed("lab", r.category, "text", {
+        x: lab - 10, y: y + 4, "font-size": 13, "text-anchor": "end",
+        fill: lit ? tok("--ink") : tok("--ink-muted") }, r.category);
+      used["lab:" + r.category] = 1;
+      if (va === null || vb === null) return;
+      keyed("conn", r.category, "line", {
+        x1: sx(va), x2: sx(vb), y1: y, y2: y,
+        stroke: lit ? tok("--rule-strong") : tok("--no-data"), "stroke-width": 3,
+        "stroke-linecap": "round" });
+      used["conn:" + r.category] = 1;
+      [[va, "--series-1", "a"], [vb, "--series-2", "b"]].forEach(function (p) {
+        var dot = keyed("mark", r.category + "|" + p[2], "circle", {
+          cx: sx(p[0]), cy: y, r: 6, fill: lit ? tok(p[1]) : tok("--muted-mark"),
+          stroke: tok("--page"), "stroke-width": 2 });
+        hover(dot, r.category + ", " + (p[2] === "a" ? a : b) + ": " + fmt(p[0], c));
+        used["mark:" + r.category + "|" + p[2]] = 1;
+      });
+      var gap = vb - va;
+      keyed("lab", r.category + "|g", "text", {
+        x: Math.max(sx(va), sx(vb)) + 11, y: y + 4, "font-size": 11.5,
+        fill: lit ? tok("--ink-2") : tok("--ink-muted") },
+        (gap >= 0 ? "+" : "") + gap.toFixed(c.decimals) +
+        ((c.unit || "").trim() === "%" ? " pp" : ""));
+      used["lab:" + r.category + "|g"] = 1;
+    });
+    sweep(used);
+  }
+
+  function drawUnits(scene, c, rows) {
+    // One mark per observation. A reader can count them, and counting is the argument.
+    var total = scene.total || rows.length;
+    var on = scene.on === undefined ? rows.length : scene.on;
+    var cols = scene.columns || Math.ceil(Math.sqrt(total * 1.9));
+    var size = Math.max(6, Math.min(18, (W - 40) / cols - 4));
+    var step = size + 4;
+    var rowsN = Math.ceil(total / cols);
+    var H = PAD_T + rowsN * step + PAD_B + 10;
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    var x0 = (W - (cols * step - 4)) / 2, used = {};
+    for (var i = 0; i < total; i++) {
+      var cx = x0 + (i % cols) * step, cy = PAD_T + Math.floor(i / cols) * step;
+      var m = keyed("mark", "u" + i, "rect", {
+        x: cx, y: cy, width: size, height: size, rx: size / 2,
+        fill: i < on ? tok("--editorial") : tok("--no-data") });
+      used["mark:u" + i] = 1;
+    }
+    sweep(used);
+  }
+
+  function drawLine(scene, c, rows) {
+    var H = 360;
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    var all = [], used = {};
+    rows.forEach(function (r) {
+      c.series.forEach(function (s) { if (r.values[s] !== null) all.push(r.values[s]); });
+    });
+    var lo = Math.min.apply(null, all), hi = Math.max.apply(null, all);
+    var sp = (hi - lo) * 0.15 || 1; lo = Math.min(0, lo - sp); hi += sp;
+    var px = function (i) { return 60 + i * ((W - PAD_R - 60) / Math.max(1, rows.length - 1)); };
+    var py = function (v) { return PAD_T + (H - PAD_T - PAD_B) * (1 - (v - lo) / (hi - lo)); };
+    for (var t = 0; t <= 4; t++) {
+      var v = lo + (hi - lo) * t / 4, y = py(v);
+      keyed("axis", "g" + t, "line", { x1: 60, x2: W - PAD_R, y1: y, y2: y,
+                                       stroke: tok("--grid") });
+      used["axis:g" + t] = 1;
+      keyed("axis", "t" + t, "text", { x: 52, y: y + 4, "font-size": 11,
+                                       "text-anchor": "end", fill: tok("--ink-muted") },
+            fmt(v, c));
+      used["axis:t" + t] = 1;
+    }
+    c.series.forEach(function (s, si) {
+      var pts = [];
+      rows.forEach(function (r, i) {
+        if (r.values[s] !== null) pts.push([px(i), py(r.values[s])]);
+      });
+      if (!pts.length) return;
+      var lit = isLit(scene, s);
+      keyed("conn", "line" + s, "polyline", {
+        points: pts.map(function (p) { return p.join(","); }).join(" "),
+        fill: "none", stroke: lit ? tok("--series-" + ((si % 8) + 1)) : tok("--muted-mark"),
+        "stroke-width": lit ? 2.6 : 1.6 });
+      used["conn:line" + s] = 1;
+      keyed("lab", "end" + s, "text", {
+        x: pts[pts.length - 1][0] + 8, y: pts[pts.length - 1][1] + 4, "font-size": 12,
+        fill: lit ? tok("--ink-2") : tok("--ink-muted") }, s);
+      used["lab:end" + s] = 1;
+    });
+    rows.forEach(function (r, i) {
+      keyed("axis", "x" + i, "text", { x: px(i), y: H - 8, "font-size": 11.5,
+                                       "text-anchor": "middle", fill: tok("--ink-muted") },
+            r.category);
+      used["axis:x" + i] = 1;
+    });
+    sweep(used);
+  }
+
+  var DRAW = { bars: drawBars, dumbbell: drawDumbbell, units: drawUnits, line: drawLine };
+
+  var state = { scene: -1, extra: {} };
+
+  function render(idx) {
+    var scene = SCENES[idx];
+    if (!scene) return;
+    var merged = {};
+    for (var k in scene) merged[k] = scene[k];
+    for (var k2 in state.extra) merged[k2] = state.extra[k2];
+    var c = DATA[merged.figure];
+    if (!c) return;
+    document.getElementById("figHead").textContent = merged.fig_head || c.title || "";
+    document.getElementById("figSub").textContent = merged.fig_sub || c.subtitle || "";
+    document.getElementById("figFoot").innerHTML =
+      (c.footer || []).map(function (f) { return "<div>" + f + "</div>"; }).join("");
+    (DRAW[merged.view] || drawBars)(merged, c, rowsFor(merged, c));
+    buildControls(merged, c);
+  }
+
+  function buildControls(scene, c) {
+    var host = document.getElementById("controls");
+    host.innerHTML = "";
+    (scene.controls || []).forEach(function (ctl) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = ctl.label;
+      var active = JSON.stringify(state.extra[ctl.set]) === JSON.stringify(ctl.value);
+      btn.setAttribute("aria-pressed", String(active));
+      btn.addEventListener("click", function () {
+        if (active) { delete state.extra[ctl.set]; }
+        else { state.extra[ctl.set] = ctl.value; }
+        render(state.scene);
+      });
+      host.appendChild(btn);
+    });
+  }
+
+  var steps = Array.prototype.slice.call(document.querySelectorAll(".step"));
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var i = Number(e.target.dataset.scene);
+      steps.forEach(function (s) { s.classList.toggle("on", s === e.target); });
+      if (i !== state.scene) { state.scene = i; state.extra = {}; render(i); }
+    });
+  }, { rootMargin: "-45% 0px -45% 0px", threshold: 0 });
+  steps.forEach(function (s) { io.observe(s); });
+
+  state.scene = 0;
+  steps[0] && steps[0].classList.add("on");
+  render(0);
+  window.addEventListener("beforeprint", function () {
+    steps.forEach(function (s) { s.classList.add("on"); });
+  });
+})();
+</script>
+</body></html>

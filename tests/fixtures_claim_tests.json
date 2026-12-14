@@ -1,0 +1,29 @@
+{
+  "source": "https://blogs.worldbank.org/en/opendata/inside-afghanistan-s-private-sector--insights-from-new-enterpris",
+  "source_date": "2026-03-17",
+  "status": "published estimates; not independently recomputed",
+  "tests": [
+    {
+      "id": "denominator",
+      "values": {
+        "Afghanistan": 0.28,
+        "MENA": 9.8,
+        "low_income": 6.3
+      },
+      "unit": "percent of investment financed by banks",
+      "reject": "0.28 percent of firms have a bank loan"
+    },
+    {
+      "id": "gender_gap",
+      "values": {
+        "women_led": 32,
+        "men_led": 16
+      },
+      "unit": "percent of firms fully credit constrained",
+      "expected_pp": 16,
+      "expected_ratio": 2,
+      "expected_relative_percent": 100,
+      "reject": "16 percent higher"
+    }
+  ]
+}

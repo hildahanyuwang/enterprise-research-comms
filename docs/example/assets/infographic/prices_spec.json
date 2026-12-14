@@ -1,0 +1,150 @@
+{
+  "id": "prices",
+  "mode": "light",
+  "band": "deep",
+  "accent": "var(--editorial)",
+  "size": "portrait",
+  "sizes": [
+    {
+      "size": "poster"
+    },
+    {
+      "size": "square",
+      "scale": 1.05,
+      "blocks": [
+        {
+          "kind": "title",
+          "kicker": "World Development Indicators",
+          "headline": "Inflation came down almost everywhere.<br>The price level came down nowhere.",
+          "standfirst": "174 economies with consumer price data for 2021, 2022 and 2024."
+        },
+        {
+          "kind": "units",
+          "span": 12,
+          "head": "Economies where consumer prices in 2024 stood above their 2021 level",
+          "total": 174,
+          "value": 174,
+          "columns": 29,
+          "dot": 0.3,
+          "shape": "square",
+          "caption": "One square per economy. None is below.",
+          "color": "brand"
+        },
+        {
+          "kind": "compare",
+          "span": 12,
+          "items": [
+            {
+              "value": "155",
+              "label": "inflation lower in 2024 than 2022",
+              "muted": true
+            },
+            {
+              "value": "87",
+              "label": "inflation below 3% in 2024",
+              "muted": true
+            },
+            {
+              "value": "174",
+              "label": "prices above their 2021 level"
+            }
+          ]
+        },
+        {
+          "kind": "note",
+          "span": 12,
+          "text": [
+            [
+              "Source.",
+              "World Bank, World Development Indicators (FP.CPI.TOTL.ZG, FP.CPI.TOTL), CC BY 4.0, read 13 December 2026."
+            ],
+            [
+              "Note.",
+              "A falling inflation rate means prices rise more slowly. Returning to the 2021 level would require sustained deflation."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "size": "portrait",
+      "scale": 1.0,
+      "blocks": [
+        {
+          "kind": "title",
+          "kicker": "Prices, 2021 to 2024",
+          "headline": "A falling rate is not a falling price.",
+          "standfirst": "Inflation fell in 155 of 174 economies. In none of them did the price level return to 2021."
+        },
+        {
+          "kind": "stat",
+          "span": 12,
+          "size": 4.6,
+          "value": "0",
+          "label": "economies where prices returned to 2021 levels",
+          "note": "Out of the 174 with a complete run of data. The median economy is 17.9 percent above."
+        },
+        {
+          "kind": "units",
+          "span": 12,
+          "total": 174,
+          "value": 174,
+          "columns": 15,
+          "dot": 0.5,
+          "caption": "Each dot is one economy with consumer prices higher in 2024 than in 2021.",
+          "color": "brand"
+        },
+        {
+          "kind": "note",
+          "span": 12,
+          "text": [
+            [
+              "Source.",
+              "World Bank, World Development Indicators, CC BY 4.0, read 13 December 2026."
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "title",
+      "kicker": "Prices, 2021 to 2024",
+      "headline": "A falling rate is not a falling price.",
+      "standfirst": "Inflation fell in 155 of 174 economies. In none of them did the price level return to 2021."
+    },
+    {
+      "kind": "stat",
+      "span": 12,
+      "size": 4.6,
+      "value": "0",
+      "label": "economies where prices returned to 2021 levels",
+      "note": "Out of the 174 with a complete run of data. The median economy is 17.9 percent above."
+    },
+    {
+      "kind": "units",
+      "span": 12,
+      "total": 174,
+      "value": 174,
+      "columns": 15,
+      "dot": 0.5,
+      "caption": "Each dot is one economy with consumer prices higher in 2024 than in 2021.",
+      "color": "brand"
+    },
+    {
+      "kind": "note",
+      "span": 12,
+      "text": [
+        [
+          "Source.",
+          "World Bank, World Development Indicators, CC BY 4.0, read 13 December 2026."
+        ]
+      ]
+    }
+  ],
+  "byline": "Hanyu Wang",
+  "byline_role": "Research, Data and Communications",
+  "source": "World Bank, World Development Indicators (FP.CPI.TOTL.ZG, FP.CPI.TOTL), CC BY 4.0",
+  "scale": 1.0
+}

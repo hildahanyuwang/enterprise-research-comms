@@ -1,0 +1,24 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
+.idea/
+.vscode/
+
+# Generated demo output. Rebuild with: python examples/run_demo.py
+examples/out/
+
+# Nothing private belongs in this tree in the first place. This is a backstop,
+# not the mechanism: private material lives outside the repository.
+*private*
+*assessment*
+
+# A run's own working folders. `publication/` is rebuilt by `comms assemble`, and the
+# copy published on the site lives in docs/example/.
+examples/prices/run/
+examples/prices/publication/
+examples/prices/run_log.txt
+*.egg-info/
+build/
+dist/

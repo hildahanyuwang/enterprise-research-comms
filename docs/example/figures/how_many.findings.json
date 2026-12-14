@@ -1,0 +1,112 @@
+{
+  "schema": "erct-findings/1",
+  "generated": "2026-12-13T22:32:31",
+  "command": "erct comms run PRODUCTION_BRIEF.md",
+  "dataset": {
+    "file": "how_many.csv",
+    "sheet": null,
+    "header_row": 1,
+    "all_sheets": [],
+    "filters": [],
+    "rows_after_filters": 3,
+    "source": "World Bank, World Development Indicators (FP.CPI.TOTL.ZG, FP.CPI.TOTL), CC BY 4.0",
+    "access_date": "2026-12-13"
+  },
+  "analysis": {
+    "mode": "aggregate",
+    "category": "statement",
+    "value": "economies",
+    "series": null,
+    "weight": null,
+    "missing_codes": [],
+    "scale": 1.0,
+    "unit": "",
+    "decimals": 0,
+    "benchmark": "Consumer prices higher in 2024 than in 2021",
+    "difference_measure": "difference"
+  },
+  "charts": [
+    {
+      "id": "how_many",
+      "type": "barh",
+      "title": "Out of 174 economies, the rate fell in 155 and the level fell in none",
+      "subtitle": "Number of economies, of the 174 with consumer price data for 2021, 2022 and 2024",
+      "unit": "",
+      "decimals": 0,
+      "category_label": "statement",
+      "series": [
+        "economies"
+      ],
+      "highlight": null,
+      "labels": "all",
+      "height": 4.2,
+      "rows": [
+        {
+          "category": "Consumer prices higher in 2024 than in 2021",
+          "values": {
+            "economies": 174.0
+          }
+        },
+        {
+          "category": "Inflation lower in 2024 than in 2022",
+          "values": {
+            "economies": 155.0
+          }
+        },
+        {
+          "category": "Inflation below 3 percent in 2024",
+          "values": {
+            "economies": 87.0
+          }
+        }
+      ],
+      "footer": [
+        "Source: World Bank, World Development Indicators (FP.CPI.TOTL.ZG, FP.CPI.TOTL), CC BY 4.0 (accessed 2026-12-13)",
+        "The three rows share a denominator but not a question. The first two are about different quantities, a level and a rate, over different periods."
+      ],
+      "reference": null,
+      "png": "chart.png",
+      "svg": "chart.svg",
+      "csv": "calculations.csv"
+    }
+  ],
+  "comparison": {
+    "benchmark": "Consumer prices higher in 2024 than in 2021",
+    "measure": "difference",
+    "rows": [
+      {
+        "category": "Consumer prices higher in 2024 than in 2021",
+        "value": 174.0,
+        "difference": 0.0,
+        "relative_change_pct": 0.0
+      },
+      {
+        "category": "Inflation lower in 2024 than in 2022",
+        "value": 155.0,
+        "difference": -19.0,
+        "relative_change_pct": -10.9
+      },
+      {
+        "category": "Inflation below 3 percent in 2024",
+        "value": 87.0,
+        "difference": -87.0,
+        "relative_change_pct": -50.0
+      }
+    ]
+  },
+  "findings": [],
+  "provenance": [
+    "read how_many.csv",
+    "rows read: 3",
+    "aggregate mode: published values used as supplied, not reweighted"
+  ],
+  "excluded": [],
+  "notes": [
+    "The three rows share a denominator but not a question. The first two are about different quantities, a level and a rate, over different periods."
+  ],
+  "limitations": [
+    "Estimates are descriptive. No standard errors, confidence intervals or significance tests are reported.",
+    "Missing values are excluded, not treated as zero.",
+    "Published aggregates are used as supplied and are not reweighted."
+  ]
+}

@@ -1,0 +1,190 @@
+{
+  "id": "prices",
+  "mode": "light",
+  "band": "deep",
+  "accent": "var(--editorial)",
+  "size": "poster",
+  "sizes": [
+    {
+      "size": "poster"
+    },
+    {
+      "size": "square",
+      "scale": 1.05,
+      "blocks": [
+        {
+          "kind": "title",
+          "kicker": "World Development Indicators",
+          "headline": "Inflation came down almost everywhere.<br>The price level came down nowhere.",
+          "standfirst": "174 economies with consumer price data for 2021, 2022 and 2024."
+        },
+        {
+          "kind": "units",
+          "span": 12,
+          "head": "Economies where consumer prices in 2024 stood above their 2021 level",
+          "total": 174,
+          "value": 174,
+          "columns": 29,
+          "dot": 0.3,
+          "shape": "square",
+          "caption": "One square per economy. None is below.",
+          "color": "brand"
+        },
+        {
+          "kind": "compare",
+          "span": 12,
+          "items": [
+            {
+              "value": "155",
+              "label": "inflation lower in 2024 than 2022",
+              "muted": true
+            },
+            {
+              "value": "87",
+              "label": "inflation below 3% in 2024",
+              "muted": true
+            },
+            {
+              "value": "174",
+              "label": "prices above their 2021 level"
+            }
+          ]
+        },
+        {
+          "kind": "note",
+          "span": 12,
+          "text": [
+            [
+              "Source.",
+              "World Bank, World Development Indicators (FP.CPI.TOTL.ZG, FP.CPI.TOTL), CC BY 4.0, read 13 December 2026."
+            ],
+            [
+              "Note.",
+              "A falling inflation rate means prices rise more slowly. Returning to the 2021 level would require sustained deflation."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "size": "portrait",
+      "scale": 1.0,
+      "blocks": [
+        {
+          "kind": "title",
+          "kicker": "Prices, 2021 to 2024",
+          "headline": "A falling rate is not a falling price.",
+          "standfirst": "Inflation fell in 155 of 174 economies. In none of them did the price level return to 2021."
+        },
+        {
+          "kind": "stat",
+          "span": 12,
+          "size": 4.6,
+          "value": "0",
+          "label": "economies where prices returned to 2021 levels",
+          "note": "Out of the 174 with a complete run of data. The median economy is 17.9 percent above."
+        },
+        {
+          "kind": "units",
+          "span": 12,
+          "total": 174,
+          "value": 174,
+          "columns": 15,
+          "dot": 0.5,
+          "caption": "Each dot is one economy with consumer prices higher in 2024 than in 2021.",
+          "color": "brand"
+        },
+        {
+          "kind": "note",
+          "span": 12,
+          "text": [
+            [
+              "Source.",
+              "World Bank, World Development Indicators, CC BY 4.0, read 13 December 2026."
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "title",
+      "kicker": "World Development Indicators · 2021 to 2024",
+      "headline": "Inflation came down almost everywhere.<br>The price level came down nowhere.",
+      "standfirst": "Inflation is a rate. The price level is a stock. Across the 174 economies with a complete run of consumer price data, the first came down and the second did not."
+    },
+    {
+      "kind": "units",
+      "span": 7,
+      "head": "Economies where consumer prices in 2024 stood above their 2021 level",
+      "total": 174,
+      "value": 174,
+      "columns": 20,
+      "dot": 0.4,
+      "shape": "square",
+      "caption": "One square per economy, 174 in all. Every one of them is shaded.",
+      "color": "brand"
+    },
+    {
+      "kind": "stat",
+      "span": 5,
+      "size": 5.2,
+      "value": "0",
+      "label": "economies where prices returned to 2021 levels",
+      "note": "The median economy ended 2024 with consumer prices 17.9 percent above 2021."
+    },
+    {
+      "kind": "rule",
+      "span": 12
+    },
+    {
+      "kind": "compare",
+      "span": 12,
+      "head": "How far each statement goes, out of 174 economies",
+      "items": [
+        {
+          "value": "155",
+          "label": "inflation lower in 2024 than in 2022",
+          "muted": true
+        },
+        {
+          "value": "87",
+          "label": "inflation below 3 percent in 2024",
+          "muted": true
+        },
+        {
+          "value": "174",
+          "label": "consumer prices above their 2021 level"
+        }
+      ]
+    },
+    {
+      "kind": "bars",
+      "span": 12,
+      "findings": "level",
+      "head": "How much higher, G20",
+      "unit": "%",
+      "decimals": 1,
+      "label_width": "10em"
+    },
+    {
+      "kind": "note",
+      "span": 12,
+      "text": [
+        [
+          "Source.",
+          "World Bank, World Development Indicators (FP.CPI.TOTL.ZG, FP.CPI.TOTL), licensed CC BY 4.0, read through the public API on 13 December 2026."
+        ],
+        [
+          "Method.",
+          "The consumer price index, published on a 2010 base, is rebased here to 2021. An economy is counted only where 2021, 2022 and 2024 are all present."
+        ],
+        [
+          "Note.",
+          "Argentina and Turkiye are G20 members and are not in the bar panel: Turkiye stands 320.2 percent above its 2021 level, and Argentina publishes no index for both years."
+        ]
+      ]
+    }
+  ]
+}

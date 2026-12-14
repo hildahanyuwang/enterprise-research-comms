@@ -1,0 +1,167 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<style>
+:root {
+  --page: #ffffff;
+  --plane: #f4f6f8;
+  --tint: #e8f2f9;
+  --rule: #d1d5d8;
+  --rule-strong: #aeb4ba;
+  --ink: #1d2024;
+  --ink-body: #333333;
+  --ink-2: #4a4f55;
+  --ink-muted: #6b7076;
+  --grid: #e4e7ea;
+  --brand-deep: #0c2d4f;
+  --brand-mid: #15609f;
+  --link: #0b5ea8;
+  --editorial: #c0391f;
+  --muted-mark: #b9bdc2;
+  --no-data: #e9ebed;
+  --series-1: #2a78d6;
+  --series-2: #eb6834;
+  --series-3: #1baf7a;
+  --series-4: #eda100;
+  --series-5: #e87ba4;
+  --series-6: #008300;
+  --series-7: #4a3aa7;
+  --series-8: #e34948;
+  --seq-1: #dbe9fa;
+  --seq-2: #b7d3f6;
+  --seq-3: #8ab6ee;
+  --seq-4: #5a97e4;
+  --seq-5: #2f78d4;
+  --seq-6: #1b5bab;
+  --seq-7: #123f7c;  --band-bg: var(--brand-deep);
+  --band-ink: #ffffff;
+  --band-sub: rgba(255,255,255,.88);
+  --band-kicker: rgba(255,255,255,.82);
+
+  --u: 35.7px;
+  --pad: 67px;
+  --gap: 30px;
+  --accent: var(--editorial);
+}
+* { box-sizing: border-box; margin: 0; }
+html, body { background: var(--page); }
+body { font-family: "Open Sans","Segoe UI",system-ui,Arial,sans-serif; color: var(--ink);
+  -webkit-font-smoothing: antialiased; }
+.sheet { width: 1080px; min-height: 1080px; background: var(--page);
+  padding: var(--pad); display: grid; grid-template-columns: repeat(12, 1fr);
+  gap: var(--gap); align-content: start; position: relative; }
+.sheet.flush { padding-top: 0; }
+
+.b { grid-column: span 12; min-width: 0; }
+.s1 { grid-column: span 1; }
+.s2 { grid-column: span 2; }
+.s3 { grid-column: span 3; }
+.s4 { grid-column: span 4; }
+.s5 { grid-column: span 5; }
+.s6 { grid-column: span 6; }
+.s7 { grid-column: span 7; }
+.s8 { grid-column: span 8; }
+.s9 { grid-column: span 9; }
+.s10 { grid-column: span 10; }
+.s11 { grid-column: span 11; }
+.s12 { grid-column: span 12; }
+
+.right { text-align: right; }
+.center { text-align: center; }
+
+.kicker { font-size: calc(var(--u) * .62); letter-spacing: .17em; text-transform: uppercase;
+  font-weight: 700; color: var(--brand-mid); }
+.title-band { padding: calc(var(--pad) * .9) var(--pad) calc(var(--pad) * .7);
+  margin: 0 calc(var(--pad) * -1) 0; background: var(--band-bg); color: var(--band-ink); }
+.title-band .kicker { color: var(--band-kicker); }
+h1 { font-size: calc(var(--u) * 2.35); line-height: 1.07; letter-spacing: -.023em;
+  font-weight: 700; margin-top: .3em; max-width: 26ch; }
+h2 { font-size: calc(var(--u) * 1.22); line-height: 1.2; letter-spacing: -.012em;
+  font-weight: 650; }
+.standfirst { margin-top: .55em; font-size: calc(var(--u) * .95); line-height: 1.42;
+  max-width: 54ch; color: var(--band-sub); }
+p.text { font-size: calc(var(--u) * .82); line-height: 1.58; color: var(--ink-body);
+  max-width: 62ch; }
+.lead-in { font-size: calc(var(--u) * .95); line-height: 1.5; color: var(--ink-2); }
+
+.stat { display: flex; flex-direction: column; justify-content: flex-start; }
+.stat .v { font-size: calc(var(--u) * var(--statsize, 3.6)); line-height: .86;
+  letter-spacing: -.045em; font-weight: 700; color: var(--accent);
+  font-variant-numeric: tabular-nums; }
+.stat .l { margin-top: .45em; font-size: calc(var(--u) * .78); line-height: 1.32;
+  color: var(--ink-2); max-width: 22ch; font-weight: 600; }
+.stat .q { margin-top: .4em; font-size: calc(var(--u) * .62); line-height: 1.4;
+  color: var(--ink-muted); max-width: 30ch; }
+
+.units { display: flex; flex-wrap: wrap; gap: calc(var(--u) * .16); }
+.units i { display: block; width: calc(var(--u) * var(--dot, .42));
+  height: calc(var(--u) * var(--dot, .42)); background: var(--muted-mark);
+  border-radius: var(--dot-radius, 50%); }
+.units i.on { background: var(--mark, var(--brand-mid)); }
+.units i.alt { background: var(--muted-mark); }
+.unitwrap .cap { margin-top: .6em; font-size: calc(var(--u) * .64); line-height: 1.4;
+  color: var(--ink-muted); }
+.unitwrap .head { font-size: calc(var(--u) * .78); font-weight: 650; color: var(--ink-2);
+  margin-bottom: .55em; }
+.unitwrap .big { font-size: calc(var(--u) * 1.5); font-weight: 700; color: var(--accent);
+  letter-spacing: -.03em; }
+
+.barstrip { display: grid; gap: calc(var(--u) * .34); }
+.barstrip .row { display: grid; grid-template-columns: var(--lab, 11em) 1fr auto;
+  align-items: center; gap: .8em; font-size: calc(var(--u) * .68); color: var(--ink-2); }
+.barstrip .track { height: calc(var(--u) * .66); background: var(--no-data);
+  position: relative; }
+.barstrip .fill { position: absolute; inset: 0 auto 0 0; background: var(--brand-mid); }
+.barstrip .fill.accent { background: var(--accent); }
+.barstrip .num { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+.compare { display: flex; gap: calc(var(--gap) * 1.2); align-items: flex-end; }
+.compare > div { flex: 1; min-width: 0; }
+.compare .v { font-size: calc(var(--u) * 2.1); font-weight: 700; line-height: .95;
+  letter-spacing: -.035em; color: var(--brand-mid); font-variant-numeric: tabular-nums; }
+.compare .v.muted { color: var(--ink-muted); }
+.compare .v.accent { color: var(--accent); }
+.compare .k { margin-top: .4em; font-size: calc(var(--u) * .64); color: var(--ink-2);
+  line-height: 1.3; }
+
+.change { display: flex; align-items: center; gap: calc(var(--u) * .7); }
+.change .side { font-size: calc(var(--u) * 1.65); font-weight: 700; line-height: 1;
+  letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.change .from { color: var(--ink-muted); }
+.change .to { color: var(--accent); }
+.change .arrow { flex: 1; height: calc(var(--u) * .16); background: var(--rule-strong);
+  position: relative; min-width: calc(var(--u) * 1.6); }
+.change .arrow::after { content: ""; position: absolute; right: 0; top: 50%;
+  transform: translateY(-50%); border-left: calc(var(--u) * .5) solid var(--rule-strong);
+  border-top: calc(var(--u) * .3) solid transparent;
+  border-bottom: calc(var(--u) * .3) solid transparent; }
+.change .caps { display: flex; justify-content: space-between;
+  font-size: calc(var(--u) * .6); color: var(--ink-muted); margin-top: .5em; }
+
+figure.fig { margin: 0; }
+figure.fig img { display: block; width: 100%; height: auto; }
+figure.fig figcaption { margin-top: .55em; font-size: calc(var(--u) * .62);
+  line-height: 1.42; color: var(--ink-muted); }
+figure.fig .cap-head { color: var(--ink-2); font-weight: 650;
+  font-size: calc(var(--u) * .7); display: block; margin-bottom: .2em; }
+
+.note { font-size: calc(var(--u) * .58); line-height: 1.5; color: var(--ink-muted); }
+.note b { color: var(--ink-2); font-weight: 650; }
+.note p + p { margin-top: .35em; }
+hr.rule { border: 0; border-top: 1px solid var(--rule); margin: calc(var(--u) * .3) 0; }
+hr.rule.strong { border-top: 3px solid var(--brand-deep); }
+.foot { grid-column: span 12; display: flex; justify-content: space-between;
+  gap: var(--gap); align-items: baseline; border-top: 1px solid var(--rule);
+  padding-top: calc(var(--u) * .5); font-size: calc(var(--u) * .58);
+  color: var(--ink-muted); margin-top: auto; }
+.foot b { color: var(--ink-2); }
+</style></head>
+<body><div class="sheet flush" style="--u: 30.276726503434656px; --pad: 56.82186766751041px; --gap: 25.442627313810632px;">
+<div class="b s12 title-band"><div class="kicker">World Development Indicators</div><h1>Inflation came down almost everywhere.<br>The price level came down nowhere.</h1><p class="standfirst">174 economies with consumer price data for 2021, 2022 and 2024.</p></div>
+<div class="b s12 unitwrap" style="--mark:var(--brand-mid)"><div class="head">Economies where consumer prices in 2024 stood above their 2021 level</div><div class="units" style="--dot:0.3;--dot-radius:0;width:calc(29 * (var(--u) * 0.3) + 28 * (var(--u) * .16))"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div><div class="cap">One square per economy. None is below.</div></div>
+<div class="b s12"><div class="compare" style="margin-top:.6em"><div><div class="v muted">155</div><div class="k">inflation lower in 2024 than 2022</div></div><div><div class="v muted">87</div><div class="k">inflation below 3% in 2024</div></div><div><div class="v">174</div><div class="k">prices above their 2021 level</div></div></div></div>
+<div class="b s12 note"><p><b>Source.</b> World Bank, World Development Indicators (FP.CPI.TOTL.ZG, FP.CPI.TOTL), CC BY 4.0, read 13 December 2026.</p><p><b>Note.</b> A falling inflation rate means prices rise more slowly. Returning to the 2021 level would require sustained deflation.</p></div>
+
+<div class="foot"><div><b>Hanyu Wang</b> · Research, Data and Communications</div>
+<div class="right">World Bank, World Development Indicators (FP.CPI.TOTL.ZG, FP.CPI.TOTL), CC BY 4.0</div></div>
+
+</div></body></html>

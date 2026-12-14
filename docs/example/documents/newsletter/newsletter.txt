@@ -1,0 +1,39 @@
+Subject: Inflation came down almost everywhere. The price level came down nowhere.
+
+INFLATION CAME DOWN ALMOST EVERYWHERE. THE PRICE LEVEL CAME DOWN NOWHERE.
+
+Inflation was lower in 2024 than in 2022 in 155 of the 174 economies with
+a complete run of consumer price data. In none of the 174 were prices back
+to their 2021 level.
+
+Inflation is a rate. The price level is a stock. Coverage of the past
+three years has mostly reported the first, and readers have been left to
+infer the second, which runs the wrong way: a falling rate reads as prices
+coming back down.
+
+[Figure] Consumer prices in 2024, against their 2021 level, for seventeen G20 economies.
+World Bank, World Development Indicators (FP.CPI.TOTL), read 13 December
+2026. CC BY 4.0.
+
+Prices in 2024 stood between 2.4 percent above their 2021 level in China
+and 30.6 percent above in Russia. Not one of the seventeen is below. For a
+household, that second number is what the last three years felt like.
+
+BOTH READINGS ARE RIGHT
+
+They answer different questions. A central bank watching the rate has
+largely got what it aimed at. A reader asking whether things are back to
+normal is asking about the level, and the level says no.
+
+  - The indices are national, built to each statistical office's own methods and basket.
+  - The figures are annual, so they hide everything that happened inside a year.
+  - Rebasing to 2021 is a choice of starting point: the year before the episode, which is useful but not neutral.
+
+------------------------------------------------------------
+
+Read the full research note: https://hanyuwang.work
+
+------------------------------------------------------------
+Sent by Hanyu Wang. Data from the World Bank's World Development
+Indicators under CC BY 4.0. Independently produced; not a publication of
+the World Bank Group.

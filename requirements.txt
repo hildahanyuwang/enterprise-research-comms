@@ -1,0 +1,16 @@
+# Core: everything the offline workflow needs.
+pandas>=2.0
+numpy>=1.24
+openpyxl>=3.1
+matplotlib>=3.8
+jinja2>=3.1
+python-docx>=1.0
+pillow>=10.0
+
+# Optional. Printing, social cards and the rendering checks use a local headless
+# browser; without them the HTML and Word outputs still build.
+playwright>=1.40
+pypdfium2>=4.0
+
+# Optional. Only needed for legacy .xls workbooks.
+# xlrd>=2.0

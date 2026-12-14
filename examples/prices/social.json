@@ -1,0 +1,12 @@
+{
+  "id": "prices-social",
+  "subject": "Inflation came down almost everywhere. The price level came down nowhere.",
+  "preheader": "174 economies, one complete run of consumer price data, two answers that point in opposite directions.",
+  "post": "Inflation is a rate. The price level is a stock.\n\nAcross the 174 economies with World Bank consumer price data for 2021, 2022 and 2024, inflation was lower in 2024 than in 2022 in 155 of them, and below 3 percent in 87.\n\nIn none of the 174 were prices back to their 2021 level. Not one.\n\nA falling rate stops prices climbing quickly. It does not bring them back, and a reader told only the rate will take away the opposite.\n\nFull note, with the data and the method: hanyuwang.work",
+  "alt_text": {
+    "Figure 1": "Bar chart. Of 174 economies with consumer price data for 2021, 2022 and 2024, consumer prices were higher in 2024 than in 2021 in all 174; inflation was lower in 2024 than in 2022 in 155; and inflation was below 3 percent in 2024 in 87.",
+    "Figure 2": "Dumbbell chart of seventeen G20 economies showing annual consumer price inflation in 2022 and in 2024. Inflation is lower in 2024 in sixteen of them; Japan is the exception, rising from 2.5 to 2.7 percent.",
+    "Figure 3": "Bar chart of the change in the consumer price index between 2021 and 2024 for seventeen G20 economies, ranging from 2.4 percent in China to 30.6 percent in Russia. None is below zero."
+  },
+  "footer": "Composed locally from the assets this run produced. Nothing was posted or sent. Data: World Bank, World Development Indicators, CC BY 4.0."
+}

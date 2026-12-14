@@ -1,0 +1,364 @@
+{
+  "title": "Inflation came down almost everywhere. The price level came down nowhere.",
+  "page": "index.html",
+  "folder": "publication",
+  "files": [
+    {
+      "path": "assets/article/claims.json",
+      "bytes": 10566
+    },
+    {
+      "path": "assets/article/extremes.csv",
+      "bytes": 114
+    },
+    {
+      "path": "assets/article/extremes.png",
+      "bytes": 142628
+    },
+    {
+      "path": "assets/article/how_many.csv",
+      "bytes": 216
+    },
+    {
+      "path": "assets/article/how_many.png",
+      "bytes": 141172
+    },
+    {
+      "path": "assets/article/level.csv",
+      "bytes": 556
+    },
+    {
+      "path": "assets/article/level.png",
+      "bytes": 308261
+    },
+    {
+      "path": "assets/article/rates.csv",
+      "bytes": 599
+    },
+    {
+      "path": "assets/article/rates.png",
+      "bytes": 306848
+    },
+    {
+      "path": "assets/brief/claims.json",
+      "bytes": 3452
+    },
+    {
+      "path": "assets/brief/level.png",
+      "bytes": 87134
+    },
+    {
+      "path": "assets/brief/rates.png",
+      "bytes": 105317
+    },
+    {
+      "path": "assets/cards/_contact.png",
+      "bytes": 57019
+    },
+    {
+      "path": "assets/cards/card_link_1200x627.png",
+      "bytes": 49505
+    },
+    {
+      "path": "assets/cards/card_portrait_1080x1350.png",
+      "bytes": 89149
+    },
+    {
+      "path": "assets/cards/card_square_1080x1080.png",
+      "bytes": 74024
+    },
+    {
+      "path": "assets/cards/cards.json",
+      "bytes": 347
+    },
+    {
+      "path": "assets/cards/chart.png",
+      "bytes": 59248
+    },
+    {
+      "path": "assets/cards/chart.svg",
+      "bytes": 13809
+    },
+    {
+      "path": "assets/carousel/_contact.png",
+      "bytes": 113452
+    },
+    {
+      "path": "assets/carousel/page_01_portrait_1080x1350.png",
+      "bytes": 91742
+    },
+    {
+      "path": "assets/carousel/page_02_portrait_1080x1350.png",
+      "bytes": 59319
+    },
+    {
+      "path": "assets/carousel/page_03_portrait_1080x1350.png",
+      "bytes": 81704
+    },
+    {
+      "path": "assets/carousel/page_04_portrait_1080x1350.png",
+      "bytes": 67828
+    },
+    {
+      "path": "assets/carousel/page_05_portrait_1080x1350.png",
+      "bytes": 55398
+    },
+    {
+      "path": "assets/carousel/page_06_portrait_1080x1350.png",
+      "bytes": 63989
+    },
+    {
+      "path": "assets/carousel/page_spec.json",
+      "bytes": 3212
+    },
+    {
+      "path": "assets/infographic/_contact.png",
+      "bytes": 392683
+    },
+    {
+      "path": "assets/infographic/prices_portrait_1080x1350.png",
+      "bytes": 238524
+    },
+    {
+      "path": "assets/infographic/prices_poster_1200x1500.png",
+      "bytes": 362483
+    },
+    {
+      "path": "assets/infographic/prices_spec.json",
+      "bytes": 4390
+    },
+    {
+      "path": "assets/infographic/prices_square_1080x1080.png",
+      "bytes": 261392
+    },
+    {
+      "path": "assets/story/prices-story_1280_open.png",
+      "bytes": 178621
+    },
+    {
+      "path": "assets/story/prices-story_1280_scene01.png",
+      "bytes": 153757
+    },
+    {
+      "path": "assets/story/prices-story_1280_scene02.png",
+      "bytes": 153079
+    },
+    {
+      "path": "assets/story/prices-story_1280_scene03.png",
+      "bytes": 158570
+    },
+    {
+      "path": "assets/story/prices-story_1280_scene04.png",
+      "bytes": 159673
+    },
+    {
+      "path": "assets/story/prices-story_1280_scene05.png",
+      "bytes": 134956
+    },
+    {
+      "path": "assets/story/prices-story_1280_scene06.png",
+      "bytes": 70942
+    },
+    {
+      "path": "assets/story/prices-story_1280_scene07.png",
+      "bytes": 75925
+    },
+    {
+      "path": "assets/story/prices-story_420_open.png",
+      "bytes": 149518
+    },
+    {
+      "path": "assets/story/prices-story_420_scene01.png",
+      "bytes": 96216
+    },
+    {
+      "path": "assets/story/prices-story_420_scene02.png",
+      "bytes": 96902
+    },
+    {
+      "path": "assets/story/prices-story_420_scene03.png",
+      "bytes": 97850
+    },
+    {
+      "path": "assets/story/prices-story_420_scene04.png",
+      "bytes": 103780
+    },
+    {
+      "path": "assets/story/prices-story_420_scene05.png",
+      "bytes": 83540
+    },
+    {
+      "path": "assets/story/prices-story_420_scene06.png",
+      "bytes": 54490
+    },
+    {
+      "path": "assets/story/prices-story_420_scene07.png",
+      "bytes": 62616
+    },
+    {
+      "path": "documents/article/index.html",
+      "bytes": 55085
+    },
+    {
+      "path": "documents/article/report.docx",
+      "bytes": 838808
+    },
+    {
+      "path": "documents/article/report.pdf",
+      "bytes": 100720
+    },
+    {
+      "path": "documents/article/standalone.html",
+      "bytes": 1253719
+    },
+    {
+      "path": "documents/brief/index.html",
+      "bytes": 14079
+    },
+    {
+      "path": "documents/brief/report.docx",
+      "bytes": 199218
+    },
+    {
+      "path": "documents/brief/report.pdf",
+      "bytes": 224367
+    },
+    {
+      "path": "documents/brief/standalone.html",
+      "bytes": 270709
+    },
+    {
+      "path": "documents/infographic/prices_portrait.html",
+      "bytes": 11460
+    },
+    {
+      "path": "documents/infographic/prices_poster.html",
+      "bytes": 15048
+    },
+    {
+      "path": "documents/infographic/prices_square.html",
+      "bytes": 11888
+    },
+    {
+      "path": "documents/newsletter/newsletter.html",
+      "bytes": 120592
+    },
+    {
+      "path": "documents/newsletter/newsletter.txt",
+      "bytes": 1850
+    },
+    {
+      "path": "documents/newsletter/subject.txt",
+      "bytes": 73
+    },
+    {
+      "path": "documents/preview/prices-social_preview.html",
+      "bytes": 2007044
+    },
+    {
+      "path": "documents/slides/deck.pptx",
+      "bytes": 708954
+    },
+    {
+      "path": "documents/story/prices-story.html",
+      "bytes": 37319
+    },
+    {
+      "path": "documents/story/prices-story_print.pdf",
+      "bytes": 53217
+    },
+    {
+      "path": "figures/extremes.csv",
+      "bytes": 114
+    },
+    {
+      "path": "figures/extremes.findings.json",
+      "bytes": 24032
+    },
+    {
+      "path": "figures/extremes.png",
+      "bytes": 142628
+    },
+    {
+      "path": "figures/extremes.svg",
+      "bytes": 10659
+    },
+    {
+      "path": "figures/how_many.csv",
+      "bytes": 216
+    },
+    {
+      "path": "figures/how_many.findings.json",
+      "bytes": 3432
+    },
+    {
+      "path": "figures/how_many.png",
+      "bytes": 141172
+    },
+    {
+      "path": "figures/how_many.svg",
+      "bytes": 5278
+    },
+    {
+      "path": "figures/level.csv",
+      "bytes": 556
+    },
+    {
+      "path": "figures/level.findings.json",
+      "bytes": 27129
+    },
+    {
+      "path": "figures/level.png",
+      "bytes": 308261
+    },
+    {
+      "path": "figures/level.svg",
+      "bytes": 16195
+    },
+    {
+      "path": "figures/path.csv",
+      "bytes": 1615
+    },
+    {
+      "path": "figures/path.findings.json",
+      "bytes": 28034
+    },
+    {
+      "path": "figures/path.png",
+      "bytes": 401836
+    },
+    {
+      "path": "figures/path.svg",
+      "bytes": 41237
+    },
+    {
+      "path": "figures/rates.csv",
+      "bytes": 599
+    },
+    {
+      "path": "figures/rates.findings.json",
+      "bytes": 27236
+    },
+    {
+      "path": "figures/rates.png",
+      "bytes": 306848
+    },
+    {
+      "path": "figures/rates.svg",
+      "bytes": 28311
+    },
+    {
+      "path": "index.html",
+      "bytes": 19286
+    },
+    {
+      "path": "manifest.json",
+      "bytes": 7677
+    },
+    {
+      "path": "README.md",
+      "bytes": 611
+    }
+  ],
+  "bytes": 12543627
+}

@@ -1,0 +1,125 @@
+{
+  "schema": "erct-release/1",
+  "release_id": "wbes-2026-12-formal-panel",
+  "title": "Publication of 22 Formal Sector Enterprise Surveys panel datasets",
+  "release_date": "2026-12",
+  "date_precision": "month",
+  "date_note": "The source page states the month only. No day is recorded here, and none should be inferred.",
+  "survey_type": "Formal Sector Enterprise Surveys",
+  "dataset_type": "panel datasets",
+  "count": 22,
+  "source_url": "https://www.enterprisesurveys.org/en/data/data-updates",
+  "source_title": "Data Updates, World Bank Enterprise Surveys",
+  "accessed": "2026-12-12",
+  "verification": "Economy list and headline parsed from the live page on the access date and compared with the list supplied by the analyst; the two agree.",
+  "scope_note": "This is a record of a data release. It carries no survey estimates. Nothing here supports a statement about productivity, finance or firm performance.",
+  "coverage_note": "Economies not in this release may still have Enterprise Surveys data from other rounds. 'Not in this release' is not 'no data'.",
+  "economies": [
+    {
+      "name": "Austria",
+      "iso3": "AUT"
+    },
+    {
+      "name": "Belgium",
+      "iso3": "BEL"
+    },
+    {
+      "name": "Benin",
+      "iso3": "BEN"
+    },
+    {
+      "name": "Burkina Faso",
+      "iso3": "BFA"
+    },
+    {
+      "name": "Cabo Verde",
+      "iso3": "CPV"
+    },
+    {
+      "name": "Cameroon",
+      "iso3": "CMR"
+    },
+    {
+      "name": "Colombia",
+      "iso3": "COL"
+    },
+    {
+      "name": "Congo, Rep.",
+      "iso3": "COG"
+    },
+    {
+      "name": "Egypt, Arab Rep.",
+      "iso3": "EGY"
+    },
+    {
+      "name": "Ethiopia",
+      "iso3": "ETH"
+    },
+    {
+      "name": "Gambia, The",
+      "iso3": "GMB"
+    },
+    {
+      "name": "Germany",
+      "iso3": "DEU"
+    },
+    {
+      "name": "Guatemala",
+      "iso3": "GTM"
+    },
+    {
+      "name": "Lao PDR",
+      "iso3": "LAO"
+    },
+    {
+      "name": "Liberia",
+      "iso3": "LBR"
+    },
+    {
+      "name": "Mali",
+      "iso3": "MLI"
+    },
+    {
+      "name": "Mauritania",
+      "iso3": "MRT"
+    },
+    {
+      "name": "Peru",
+      "iso3": "PER"
+    },
+    {
+      "name": "Saudi Arabia",
+      "iso3": "SAU"
+    },
+    {
+      "name": "Solomon Islands",
+      "iso3": "SLB"
+    },
+    {
+      "name": "South Sudan",
+      "iso3": "SSD"
+    },
+    {
+      "name": "Togo",
+      "iso3": "TGO"
+    }
+  ],
+  "links": [
+    {
+      "label": "Data Updates",
+      "url": "https://www.enterprisesurveys.org/en/data/data-updates"
+    },
+    {
+      "label": "Enterprise Surveys data portal",
+      "url": "https://www.enterprisesurveys.org/en/data"
+    },
+    {
+      "label": "Methodology",
+      "url": "https://www.enterprisesurveys.org/en/methodology"
+    },
+    {
+      "label": "Microdata library",
+      "url": "https://microdata.worldbank.org/collections/enterprise_surveys"
+    }
+  ]
+}

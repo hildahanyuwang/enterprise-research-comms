@@ -1,0 +1,10 @@
+{
+  "chart": "level",
+  "sizes": [
+    "card_link_1200x627.png",
+    "card_square_1080x1080.png",
+    "card_portrait_1080x1350.png"
+  ],
+  "source": "Source: World Bank, World Development Indicators (FP.CPI.TOTL.ZG, FP.CPI.TOTL), CC BY 4.0 (accessed 2026-12-13)",
+  "attribution": "Independently produced. Not a World Bank publication."
+}

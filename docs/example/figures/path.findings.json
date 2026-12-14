@@ -1,0 +1,515 @@
+{
+  "schema": "erct-findings/1",
+  "generated": "2026-12-13T22:32:32",
+  "command": "erct comms run PRODUCTION_BRIEF.md",
+  "dataset": {
+    "file": "wdi_prices_long.csv",
+    "sheet": null,
+    "header_row": 1,
+    "all_sheets": [],
+    "filters": [
+      "g20=yes",
+      "iso3!=ARG",
+      "iso3!=TUR",
+      "year>=2021"
+    ],
+    "rows_after_filters": 68,
+    "source": "World Bank, World Development Indicators (FP.CPI.TOTL.ZG, FP.CPI.TOTL), CC BY 4.0",
+    "access_date": "2026-12-13"
+  },
+  "analysis": {
+    "mode": "aggregate",
+    "category": "economy",
+    "value": "inflation_rate",
+    "series": "year",
+    "weight": null,
+    "missing_codes": [],
+    "scale": 1.0,
+    "unit": "%",
+    "decimals": 1,
+    "benchmark": "Brazil",
+    "difference_measure": "diff_pp"
+  },
+  "charts": [
+    {
+      "id": "path",
+      "type": "heatmap",
+      "title": "The same four years, economy by economy",
+      "subtitle": "Annual consumer price inflation, percent, 2021 to 2024",
+      "unit": "%",
+      "decimals": 1,
+      "category_label": "economy",
+      "series": [
+        "2021",
+        "2022",
+        "2023",
+        "2024"
+      ],
+      "highlight": null,
+      "labels": "auto",
+      "height": 4.2,
+      "rows": [
+        {
+          "category": "Australia",
+          "values": {
+            "2021": 2.863913,
+            "2022": 6.594097,
+            "2023": 5.597018,
+            "2024": 3.166567
+          }
+        },
+        {
+          "category": "Brazil",
+          "values": {
+            "2021": 8.30166,
+            "2022": 9.280106,
+            "2023": 4.593563,
+            "2024": 4.367464
+          }
+        },
+        {
+          "category": "Canada",
+          "values": {
+            "2021": 3.395193,
+            "2022": 6.802801,
+            "2023": 3.879002,
+            "2024": 2.381584
+          }
+        },
+        {
+          "category": "China",
+          "values": {
+            "2021": 0.981015,
+            "2022": 1.973576,
+            "2023": 0.234837,
+            "2024": 0.218129
+          }
+        },
+        {
+          "category": "France",
+          "values": {
+            "2021": 1.640906,
+            "2022": 5.222941,
+            "2023": 4.880002,
+            "2024": 1.997426
+          }
+        },
+        {
+          "category": "Germany",
+          "values": {
+            "2021": 3.066667,
+            "2022": 6.872574,
+            "2023": 5.946437,
+            "2024": 2.256498
+          }
+        },
+        {
+          "category": "India",
+          "values": {
+            "2021": 5.131407,
+            "2022": 6.699034,
+            "2023": 5.649143,
+            "2024": 4.953036
+          }
+        },
+        {
+          "category": "Indonesia",
+          "values": {
+            "2021": 1.560079,
+            "2022": 4.209465,
+            "2023": 3.669387,
+            "2024": 2.181513
+          }
+        },
+        {
+          "category": "Italy",
+          "values": {
+            "2021": 1.873783,
+            "2022": 8.20129,
+            "2023": 5.622193,
+            "2024": 0.982375
+          }
+        },
+        {
+          "category": "Japan",
+          "values": {
+            "2021": -0.233353,
+            "2022": 2.497703,
+            "2023": 3.268134,
+            "2024": 2.738537
+          }
+        },
+        {
+          "category": "Korea, Rep.",
+          "values": {
+            "2021": 2.498333,
+            "2022": 5.089514,
+            "2023": 3.597456,
+            "2024": 2.321743
+          }
+        },
+        {
+          "category": "Mexico",
+          "values": {
+            "2021": 5.689208,
+            "2022": 7.896276,
+            "2023": 5.527961,
+            "2024": 4.722256
+          }
+        },
+        {
+          "category": "Russian Federation",
+          "values": {
+            "2021": 6.694459,
+            "2022": 13.74368,
+            "2023": 5.865719,
+            "2024": 8.434864
+          }
+        },
+        {
+          "category": "Saudi Arabia",
+          "values": {
+            "2021": 3.129955,
+            "2022": 2.544164,
+            "2023": 2.473912,
+            "2024": 1.500985
+          }
+        },
+        {
+          "category": "South Africa",
+          "values": {
+            "2021": 4.618745,
+            "2022": 7.039873,
+            "2023": 6.075244,
+            "2024": 4.361152
+          }
+        },
+        {
+          "category": "United Kingdom",
+          "values": {
+            "2021": 2.518371,
+            "2022": 7.922049,
+            "2023": 6.793967,
+            "2024": 3.271573
+          }
+        },
+        {
+          "category": "United States",
+          "values": {
+            "2021": 4.697859,
+            "2022": 8.0028,
+            "2023": 4.116338,
+            "2024": 2.949525
+          }
+        }
+      ],
+      "footer": [
+        "Source: World Bank, World Development Indicators (FP.CPI.TOTL.ZG, FP.CPI.TOTL), CC BY 4.0 (accessed 2026-12-13)",
+        "Read across a row for one economy's path, and down a column to compare a year.",
+        "The colour scale runs across the whole grid, so a pale cell in 2021 and a pale cell in 2024 are the same rate.",
+        "This figure shows a selection. 164 other categories in the data are not in it."
+      ],
+      "reference": null,
+      "png": "chart.png",
+      "svg": "chart.svg",
+      "csv": "calculations.csv"
+    }
+  ],
+  "comparison": {
+    "benchmark": "Brazil",
+    "measure": "diff_pp",
+    "rows": [
+      {
+        "category": "Australia",
+        "value": 2.864,
+        "diff_pp": -5.438,
+        "relative_change_pct": -65.5
+      },
+      {
+        "category": "Brazil",
+        "value": 8.302,
+        "diff_pp": 0.0,
+        "relative_change_pct": 0.0
+      },
+      {
+        "category": "Canada",
+        "value": 3.395,
+        "diff_pp": -4.906,
+        "relative_change_pct": -59.1
+      },
+      {
+        "category": "China",
+        "value": 0.981,
+        "diff_pp": -7.321,
+        "relative_change_pct": -88.2
+      },
+      {
+        "category": "France",
+        "value": 1.641,
+        "diff_pp": -6.661,
+        "relative_change_pct": -80.2
+      },
+      {
+        "category": "Germany",
+        "value": 3.067,
+        "diff_pp": -5.235,
+        "relative_change_pct": -63.1
+      },
+      {
+        "category": "India",
+        "value": 5.131,
+        "diff_pp": -3.17,
+        "relative_change_pct": -38.2
+      },
+      {
+        "category": "Indonesia",
+        "value": 1.56,
+        "diff_pp": -6.742,
+        "relative_change_pct": -81.2
+      },
+      {
+        "category": "Italy",
+        "value": 1.874,
+        "diff_pp": -6.428,
+        "relative_change_pct": -77.4
+      },
+      {
+        "category": "Japan",
+        "value": -0.233,
+        "diff_pp": -8.535,
+        "relative_change_pct": -102.8
+      },
+      {
+        "category": "Korea, Rep.",
+        "value": 2.498,
+        "diff_pp": -5.803,
+        "relative_change_pct": -69.9
+      },
+      {
+        "category": "Mexico",
+        "value": 5.689,
+        "diff_pp": -2.612,
+        "relative_change_pct": -31.5
+      },
+      {
+        "category": "Russian Federation",
+        "value": 6.694,
+        "diff_pp": -1.607,
+        "relative_change_pct": -19.4
+      },
+      {
+        "category": "Saudi Arabia",
+        "value": 3.13,
+        "diff_pp": -5.172,
+        "relative_change_pct": -62.3
+      },
+      {
+        "category": "South Africa",
+        "value": 4.619,
+        "diff_pp": -3.683,
+        "relative_change_pct": -44.4
+      },
+      {
+        "category": "United Kingdom",
+        "value": 2.518,
+        "diff_pp": -5.783,
+        "relative_change_pct": -69.7
+      },
+      {
+        "category": "United States",
+        "value": 4.698,
+        "diff_pp": -3.604,
+        "relative_change_pct": -43.4
+      }
+    ]
+  },
+  "findings": [],
+  "provenance": [
+    "read wdi_prices_long.csv",
+    "rows read: 1076",
+    "diagnostic: 'inflation_rate' has negative values (min -6.68732) - confirm they are real before plotting",
+    "diagnostic: 'year' mixes ['2019', '2020', '2021', '2022', '2023', '2024'] - different survey years are not a like-for-like comparison; filter to one, or label it in the chart",
+    "diagnostic: rows repeat the same combination of ['region', 'g20'] - this sheet is long format; filter to one row per category, or use --series, before charting",
+    "filter g20 = yes: 1076 -> 114 rows",
+    "filter iso3 != ARG: 114 -> 108 rows",
+    "filter iso3 != TUR: 108 -> 102 rows",
+    "filter year >= 2021: 102 -> 68 rows",
+    "4 non-data row(s) ignored in the category column, such as 'Congo, Rep.'",
+    "aggregate mode: published values used as supplied, not reweighted"
+  ],
+  "excluded": [
+    "Afghanistan: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Albania: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Algeria: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Angola: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Antigua and Barbuda: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Argentina: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Armenia: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Aruba: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Austria: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Azerbaijan: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Bahamas, The: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Bahrain: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Bangladesh: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Barbados: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Belarus: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Belgium: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Belize: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Benin: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Bhutan: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Bolivia: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Bosnia and Herzegovina: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Botswana: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Brunei Darussalam: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Bulgaria: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Burkina Faso: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Burundi: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Cabo Verde: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Cambodia: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Cameroon: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Central African Republic: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Chad: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Chile: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Colombia: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Comoros: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Costa Rica: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Cote d'Ivoire: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Croatia: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Curacao: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Cyprus: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Czechia: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Denmark: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Djibouti: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Dominica: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Dominican Republic: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Ecuador: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "El Salvador: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Equatorial Guinea: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Estonia: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Eswatini: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Ethiopia: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Fiji: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Finland: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Gabon: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Gambia, The: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Georgia: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Ghana: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Greece: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Grenada: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Guatemala: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Guinea: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Guinea-Bissau: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Guyana: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Haiti: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Honduras: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Hong Kong SAR, China: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Hungary: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Iceland: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Iraq: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Ireland: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Israel: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Jamaica: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Jordan: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Kazakhstan: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Kenya: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Kiribati: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Kosovo: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Kuwait: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Kyrgyz Republic: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Lao PDR: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Latvia: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Lebanon: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Lesotho: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Liberia: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Libya: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Lithuania: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Luxembourg: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Macao SAR, China: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Madagascar: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Malawi: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Malaysia: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Maldives: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Mali: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Malta: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Mauritania: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Mauritius: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Moldova: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Mongolia: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Montenegro: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Morocco: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Mozambique: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Myanmar: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Namibia: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Nepal: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Netherlands: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "New Zealand: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Nicaragua: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Niger: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Nigeria: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "North Macedonia: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Norway: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Oman: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Pakistan: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Palau: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Panama: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Papua New Guinea: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Paraguay: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Peru: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Philippines: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Poland: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Portugal: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Qatar: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Romania: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Rwanda: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Samoa: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "San Marino: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Sao Tome and Principe: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Senegal: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Serbia: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Seychelles: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Sierra Leone: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Singapore: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Slovak Republic: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Slovenia: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Solomon Islands: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "South Sudan: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Spain: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Sri Lanka: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "St. Kitts and Nevis: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "St. Lucia: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "St. Vincent and the Grenadines: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Sudan: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Suriname: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Sweden: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Switzerland: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Syrian Arab Republic: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Tajikistan: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Tanzania: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Thailand: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Timor-Leste: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Togo: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Tonga: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Trinidad and Tobago: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Tunisia: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Turkiye: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Uganda: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Ukraine: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "United Arab Emirates: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Uruguay: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Uzbekistan: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Vanuatu: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Viet Nam: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "West Bank and Gaza: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Zambia: removed by the filters, so it is not in this chart - say so if the text implies full coverage",
+    "Zimbabwe: removed by the filters, so it is not in this chart - say so if the text implies full coverage"
+  ],
+  "notes": [
+    "Read across a row for one economy's path, and down a column to compare a year.",
+    "The colour scale runs across the whole grid, so a pale cell in 2021 and a pale cell in 2024 are the same rate."
+  ],
+  "limitations": [
+    "Estimates are descriptive. No standard errors, confidence intervals or significance tests are reported.",
+    "Missing values are excluded, not treated as zero.",
+    "Published aggregates are used as supplied and are not reweighted."
+  ]
+}

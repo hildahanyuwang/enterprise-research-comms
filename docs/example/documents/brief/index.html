@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Inflation came down almost everywhere. The price level came down nowhere.</title>
+<meta name="description" content="Inflation was lower in 2024 than in 2022 in 155 of the 174 economies with a complete run of consumer price data, and below 3 percent in 87. In none of them were prices back to their 2021 level.">
+<style>
+/*
+ * A two-page brief. The constraint is the point: one finding leads, two figures carry
+ * the evidence, the method sits where a reader reaches for it and nowhere earlier.
+ * Sized for A4 at 100 per cent, light only, no fetched assets.
+ */
+:root {
+  color-scheme: light;
+  --page: #ffffff;
+  --plane: #f4f6f8;
+  --tint: #e8f2f9;
+  --rule: #d1d5d8;
+  --rule-strong: #aeb4ba;
+  --ink: #1d2024;
+  --ink-body: #333333;
+  --ink-2: #4a4f55;
+  --ink-muted: #6b7076;
+  --grid: #e4e7ea;
+  --brand-deep: #0c2d4f;
+  --brand-mid: #15609f;
+  --link: #0b5ea8;
+  --editorial: #c0391f;
+  --muted-mark: #b9bdc2;
+  --no-data: #e9ebed;
+  --series-1: #2a78d6;
+  --series-2: #eb6834;
+  --series-3: #1baf7a;
+  --series-4: #eda100;
+  --series-5: #e87ba4;
+  --series-6: #008300;
+  --series-7: #4a3aa7;
+  --series-8: #e34948;
+  --seq-1: #dbe9fa;
+  --seq-2: #b7d3f6;
+  --seq-3: #8ab6ee;
+  --seq-4: #5a97e4;
+  --seq-5: #2f78d4;
+  --seq-6: #1b5bab;
+  --seq-7: #123f7c;
+  --measure: 34rem;
+}
+* { box-sizing: border-box; }
+html { background: var(--plane); }
+body { margin: 0; background: var(--plane); color: var(--ink-body);
+  font-family: "Open Sans","Segoe UI",system-ui,Arial,sans-serif;
+  font-size: 15.5px; line-height: 1.5; }
+img, svg { max-width: 100%; }
+a { color: var(--link); }
+
+.sheet { max-width: 52rem; margin: 1.5rem auto; background: var(--page);
+  border: 1px solid var(--rule); padding: 0 0 2rem; }
+
+/* Masthead: a rule and a name, not a logo */
+.top { display: flex; align-items: baseline; gap: .7rem; padding: 1.4rem 2.4rem .5rem;
+  border-bottom: 2px solid var(--brand-deep); margin-bottom: 1.5rem; }
+.top b { font-size: .95rem; font-weight: 700; color: var(--ink); }
+.top span { font-size: .82rem; color: var(--ink-muted); }
+.top .right { margin-left: auto; font-size: .78rem; color: var(--ink-muted);
+  letter-spacing: .09em; text-transform: uppercase; }
+
+.pad { padding-inline: 2.4rem; }
+h1 { font-size: 1.95rem; line-height: 1.16; font-weight: 650; letter-spacing: -.018em;
+  color: var(--ink); margin: 0 0 .6rem; max-width: 30ch; }
+.standfirst { font-size: 1.1rem; line-height: 1.45; color: var(--ink-2);
+  margin: 0 0 1.2rem; max-width: var(--measure); }
+.byline { font-size: .8rem; color: var(--ink-muted); margin: 0 0 1.5rem; }
+
+/* The finding, given the room a finding deserves */
+.headline-finding { display: grid; grid-template-columns: auto 1fr; gap: 1.4rem;
+  align-items: start; border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule); padding: 1.2rem 0; margin: 0 0 1.5rem; }
+.headline-finding .figure { font-size: 3.6rem; line-height: .9; font-weight: 700;
+  letter-spacing: -.035em; color: var(--brand-mid); font-variant-numeric: lining-nums; }
+.headline-finding .figure small { display: block; font-size: .95rem; font-weight: 600;
+  letter-spacing: 0; color: var(--ink-2); margin-top: .4rem; max-width: 12ch;
+  line-height: 1.3; }
+.headline-finding p { margin: 0; font-size: 1.02rem; color: var(--ink-body);
+  max-width: 44ch; }
+
+h2 { font-size: 1.08rem; font-weight: 650; color: var(--ink); margin: 1.5rem 0 .45rem;
+  letter-spacing: -.005em; }
+p { margin: 0 0 .8rem; max-width: var(--measure); }
+.two-col { columns: 2; column-gap: 2rem; }
+.two-col p { max-width: none; break-inside: avoid; }
+ul { margin: 0 0 .9rem; padding-left: 1.1rem; max-width: var(--measure); }
+li { margin: 0 0 .3rem; }
+
+figure { margin: 1.2rem 0; break-inside: avoid; }
+.fig-head { border-top: 2px solid var(--brand-deep); padding-top: .4rem; }
+.fig-no { font-size: .68rem; font-weight: 700; letter-spacing: .09em;
+  text-transform: uppercase; color: var(--brand-mid); }
+.fig-title { font-size: .95rem; font-weight: 650; color: var(--ink); line-height: 1.3;
+  margin: .1rem 0 .05rem; }
+.fig-sub { font-size: .82rem; color: var(--ink-2); margin: 0 0 .4rem; }
+.fig-foot { font-size: .72rem; line-height: 1.45; color: var(--ink-muted);
+  border-top: 1px solid var(--rule); padding-top: .35rem; margin-top: .35rem; }
+figure img { display: block; width: 100%; }
+
+.method { background: var(--tint); border-left: 3px solid var(--brand-mid);
+  padding: .9rem 1.1rem; font-size: .82rem; line-height: 1.5; margin: 1.4rem 0 0;
+  break-inside: avoid; }
+.method h2 { font-size: .86rem; margin: 0 0 .4rem; }
+.method p { margin: 0 0 .5rem; max-width: none; }
+.method ul { margin: 0; padding-left: 1.05rem; max-width: none; }
+.method li { color: var(--ink-2); }
+.foot { display: flex; justify-content: space-between; gap: 1rem; font-size: .72rem;
+  color: var(--ink-muted); border-top: 1px solid var(--rule); margin-top: 1.4rem;
+  padding-top: .5rem; }
+
+@media print {
+  @page { size: A4; margin: 13mm 14mm; }
+  html, body { background: #fff !important; font-size: 9.3pt; line-height: 1.42; }
+  .sheet { max-width: none; margin: 0; border: 0; padding: 0; }
+  .top { padding: 0 0 .3rem; margin-bottom: .8rem; }
+  .pad { padding-inline: 0; }
+  h1 { font-size: 17.5pt; margin-bottom: .3rem; }
+  .standfirst { font-size: 10.5pt; margin-bottom: .5rem; }
+  .byline { margin-bottom: .7rem; }
+  .headline-finding { padding: .55rem 0; margin-bottom: .7rem; gap: 1rem; }
+  .headline-finding .figure { font-size: 30pt; }
+  .headline-finding p { font-size: 9.6pt; }
+  h2 { font-size: 10.5pt; margin: .7rem 0 .25rem; }
+  p { margin-bottom: .4rem; }
+  figure { margin: .6rem 0; }
+  .fig-title { font-size: 9.2pt; }
+  .fig-sub, .fig-foot { font-size: 7.2pt; }
+  figure img { max-height: 72mm; width: auto; }
+  h2 { break-after: avoid; }
+  .method { padding: .45rem .6rem; font-size: 7.6pt; margin-top: .7rem; }
+  .foot { font-size: 6.8pt; margin-top: .7rem; }
+  a { color: #1a1a1a; text-decoration: none; }
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="top">
+    <b>Hanyu Wang</b><span>Research, Data and Communications</span>
+    <span class="right">Research brief</span>
+  </div>
+
+  <div class="pad">
+    <h1>Inflation came down almost everywhere. The price level came down nowhere.</h1>
+    <p class="standfirst">Inflation was lower in 2024 than in 2022 in 155 of the 174 economies with a complete run of consumer price data, and below 3 percent in 87. In none of them were prices back to their 2021 level.</p>
+    <p class="byline">13 December 2026 &middot; Prices &middot; Inflation &middot; G20 &middot; World Development Indicators</p>
+
+    
+    <div class="headline-finding">
+      <div class="figure">174 of 174<small>economies with prices above 2021</small></div>
+      <p>Of the 174 economies with consumer price data for 2021, 2022 and 2024, every one had a higher price level in 2024 than in 2021. The median was 17.9 percent higher.</p>
+    </div>
+    
+
+    <div class="col"><p>A rate and a level answer different questions, and the past three years have made the difference expensive to confuse. Inflation is the speed at which prices rise. The price level is where they have got to.</p></div>
+<figure id="fig-rates"><div class="fig-head"><div class="fig-no">Figure 1</div><div class="fig-title">Inflation fell in sixteen of these seventeen G20 economies</div><div class="fig-sub">Annual consumer price inflation, percent, 2022 and 2024</div></div><img src="rates.png" alt="Inflation fell in sixteen of these seventeen G20 economies"><figcaption class="fig-foot"><div>Source: World Bank, World Development Indicators (FP.CPI.TOTL.ZG, FP.CPI.TOTL), CC BY 4.0 (accessed 2026-12-13)</div><div>Argentina and Turkiye are G20 members and are left out of this figure. Their 2024 rates, 219.9 and 58.5 percent, are far outside the range of the rest and would compress every other economy into the left edge.</div><div>Japan is the one of the seventeen where inflation was higher in 2024 than in 2022.</div><div>This figure shows a selection. 164 other categories in the data are not in it.</div></figcaption></figure>
+<div class="col"><p>Among the seventeen G20 economies whose rates stay inside a readable range, inflation in 2024 was lower than in 2022 everywhere except Japan, and ten of the seventeen were below 3 percent. This is the disinflation that has been reported.</p></div>
+<figure id="fig-level"><div class="fig-head"><div class="fig-no">Figure 2</div><div class="fig-title">Consumer prices in 2024 stood above their 2021 level in every one of them</div><div class="fig-sub">Change in the consumer price index between 2021 and 2024, percent</div></div><img src="level.png" alt="Consumer prices in 2024 stood above their 2021 level in every one of them"><figcaption class="fig-foot"><div>Source: World Bank, World Development Indicators (FP.CPI.TOTL.ZG, FP.CPI.TOTL), CC BY 4.0 (accessed 2026-12-13)</div><div>A falling inflation rate means prices are rising more slowly. It does not mean they are falling, and a return to the 2021 level would require sustained deflation.</div><div>Turkiye, left out here for the same reason as in Figure 1, is 320.2 percent above its 2021 level. Argentina publishes no index for both years, so no cumulative figure can be computed for it.</div><div>This figure shows a selection. 164 other categories in the data are not in it.</div></figcaption></figure>
+<div class="col"><p><span class="claim claim-verified" data-claim="spread" role="button" tabindex="0" aria-expanded="false" aria-controls="ev-spread" title="verified: open the evidence">Consumer prices in 2024 ranged from 2.4 percent above their 2021 level in China to 30.6 percent above in Russia.</span> Not one of the seventeen is below. A rate falling back to 2 percent does not return a price level; it stops it climbing quickly.</p><aside class="evidence" id="ev-spread" hidden><div class="ev-head"><b>Evidence</b><span class="ev-status ev-verified">verified</span><span class="ev-id">spread</span></div><dl><dt>Definition</dt><dd>Change in the consumer price index between 2021 and 2024, percent</dd><dt>Groups</dt><dd>Russian Federation, Brazil, Mexico, United Kingdom, South Africa, India, Australia, Germany, United States, Italy, Canada, France, Korea, Rep., Indonesia, Japan, Saudi Arabia, China</dd><dt>Survey year</dt><dd>2021, 2024</dd><dt>Unit</dt><dd>%</dd><dt>Values</dt><dd>Russian Federation (Change since 2021: 30.57); Brazil (Change since 2021: 19.29); Mexico (Change since 2021: 19.24); United Kingdom (Change since 2021: 19.02); South Africa (Change since 2021: 18.49); India (Change since 2021: 18.31); Australia (Change since 2021: 16.12); Germany (Change since 2021: 15.78)</dd><dt>Calculation</dt><dd>2.4 is the value plotted for China</dd><dt>Source</dt><dd>World Bank, World Development Indicators (FP.CPI.TOTL.ZG, FP.CPI.TOTL), CC BY 4.0 (accessed 2026-12-13)</dd><dt>Coverage</dt><dd>17 economies plotted; A falling inflation rate means prices are rising more slowly. It does not mean they are falling, and a return to the 2021 level would require sustained deflation.; Turkiye, left out here for the same reason as in Figure 1, is 320.2 percent above its 2021 level. Argentina publishes no index for both years, so no cumulative figure can be computed for it.</dd><dt>Uncertainty</dt><dd>No standard errors or confidence intervals are reported, so no difference here is a test of significance.</dd><dt>Figure</dt><dd>level, rates</dd><dt>Checks run</dt><dd><ul class='ev-checks'><li>info: verified: 2.4 is the value plotted for China</li></ul></dd></dl></aside></div>
+<div class="col"><h2 id="for-a-communications-team">For a communications team</h2></div>
+<div class="col"><p>The useful sentence is not that inflation fell. It is that inflation falling and prices falling are different events, and only the first has happened. A reader who is told only the rate will take away the second.</p></div>
+<div class="col"><p>Argentina and Turkiye are excluded from both figures because their rates, 219.9 and 58.5 percent in 2024, would compress the rest into an unreadable band. Turkiye&#x27;s prices stand 320.2 percent above 2021; Argentina publishes no index for both years, so its cumulative change cannot be computed.</p></div>
+
+    <section class="method">
+      <h2>Methods and limitations</h2>
+      <ul><li>Consumer price inflation and the consumer price index are taken from the World Bank's World Development Indicators, read through the public API on 13 December 2026. The index, published on a 2010 base, is rebased here to 2021 so the comparison runs to the year before the episode; that is a division, not a new estimate, and both the published index and the rebased one are in the data file. An economy is counted only where all three years are present.</li><li>Estimates are descriptive. No standard errors, confidence intervals or significance tests are reported.</li><li>Missing values are excluded, not treated as zero.</li><li>Published aggregates are used as supplied and are not reweighted.</li><li>These are annual national consumer price indices compiled by statistical offices to their own national methods, and the basket differs between them. Inflation measured over a calendar year says nothing about where prices stood within it. No standard errors are published with these series, so no difference here is a test of significance.</li><li>Source: World Bank, World Development Indicators (FP.CPI.TOTL.ZG, FP.CPI.TOTL), CC BY 4.0 (accessed 2026-12-13)</li></ul>
+    </section>
+
+    <div class="foot">
+      <div>Independently produced with the Enterprise Research Communications Toolkit. Not a World Bank publication and not endorsed by the World Bank Group.</div>
+      <div>hanyuwang.work</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

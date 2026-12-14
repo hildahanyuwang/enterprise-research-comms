@@ -1,0 +1,108 @@
+{
+  "mode": "light",
+  "size": "portrait",
+  "pages": [
+    {
+      "page_number": "01",
+      "components": [
+        {
+          "type": "cover",
+          "kicker": "World Development Indicators, 2021 to 2024",
+          "headline": "Inflation came down almost everywhere.<br>The price level came down nowhere.",
+          "standfirst": "174 economies with a complete run of consumer price data. Two questions, two different answers."
+        }
+      ]
+    },
+    {
+      "page_number": "02",
+      "components": [
+        {
+          "type": "comparison",
+          "kicker": "Of 174 economies",
+          "text": "How far each statement goes",
+          "items": [
+            {
+              "value": "155",
+              "label": "inflation lower in 2024 than 2022"
+            },
+            {
+              "value": "87",
+              "label": "inflation below 3% in 2024"
+            },
+            {
+              "value": "174",
+              "label": "prices above their 2021 level"
+            }
+          ],
+          "qualifier": "Economies with World Bank consumer price data for 2021, 2022 and 2024."
+        }
+      ]
+    },
+    {
+      "page_number": "03",
+      "components": [
+        {
+          "type": "chart",
+          "text": "The rate: seventeen G20 economies, 2022 and 2024",
+          "findings": "rates",
+          "annotation": "Annual consumer price inflation, percent. Japan is the one where 2024 was higher.",
+          "image": "chart.png"
+        }
+      ]
+    },
+    {
+      "page_number": "04",
+      "components": [
+        {
+          "type": "chart",
+          "text": "The level: the same economies, against 2021",
+          "findings": "level",
+          "annotation": "Change in the consumer price index, 2021 to 2024, percent. None is below zero.",
+          "image": "chart.png"
+        }
+      ]
+    },
+    {
+      "page_number": "05",
+      "components": [
+        {
+          "type": "lead_finding",
+          "kicker": "The distinction",
+          "text": "A falling rate stops prices climbing quickly. It does not bring them back.",
+          "qualifier": "Returning to the 2021 level would require sustained deflation, which no economy in this data has had."
+        }
+      ]
+    },
+    {
+      "page_number": "06",
+      "components": [
+        {
+          "type": "method_source",
+          "items": [
+            [
+              "Source",
+              "World Bank, World Development Indicators: FP.CPI.TOTL.ZG and FP.CPI.TOTL"
+            ],
+            [
+              "Licence",
+              "CC BY 4.0"
+            ],
+            [
+              "Read",
+              "13 December 2026, via the public API"
+            ],
+            [
+              "Basis",
+              "Published national indices, rebased to 2021. A division, not a new estimate"
+            ],
+            [
+              "Excluded",
+              "Argentina and Turkiye from the figures; their rates would compress the rest"
+            ]
+          ],
+          "note": "Independently produced. Not a publication of the World Bank Group."
+        }
+      ]
+    }
+  ]
+}

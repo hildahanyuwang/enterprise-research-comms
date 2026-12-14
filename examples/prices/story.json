@@ -1,0 +1,116 @@
+{
+  "id": "prices-story",
+  "kicker": "World Development Indicators · 2021 to 2024",
+  "intro": [
+    "Inflation is a rate: how fast prices are rising. The price level is a stock: where they have got to. Three years of coverage have mostly reported the first, and readers have been left to infer the second.",
+    "The inference runs the wrong way. A falling rate reads as prices coming back down. Scroll to see what the data says about each question in turn."
+  ],
+  "scenes": [
+    {
+      "heading": "Start with the rate",
+      "text": [
+        "Among the seventeen G20 economies whose inflation stays inside a readable range, 2022 was the peak year. Russia reached 13.7 percent, Brazil 9.3, Italy 8.2, the United States 8.0.",
+        "These are the numbers that made the news."
+      ],
+      "figure": "rates",
+      "view": "bars",
+      "series": "2022",
+      "sort": "desc",
+      "fig_head": "Annual consumer price inflation, 2022",
+      "fig_sub": "Percent. Seventeen G20 economies; Argentina and Turkiye are shown later."
+    },
+    {
+      "heading": "Two years later",
+      "text": [
+        "By 2024 the same economies look different. Sixteen of the seventeen are lower than they were, ten are below 3 percent, and China is at 0.2.",
+        "Japan is the exception, and a small one: 2.5 percent in 2022 and 2.7 in 2024."
+      ],
+      "take": "This is the disinflation most people have in mind.",
+      "figure": "rates",
+      "view": "bars",
+      "series": "2024",
+      "sort": "desc",
+      "fig_head": "Annual consumer price inflation, 2024",
+      "fig_sub": "Percent. The same seventeen economies, the same scale.",
+      "controls": [
+        { "label": "Hold the 2022 order", "set": "sort", "value": "none" },
+        { "label": "Japan only", "set": "highlight", "value": ["Japan"] }
+      ]
+    },
+    {
+      "heading": "Both years at once",
+      "text": [
+        "Put the two together and the fall is the distance between the dots. Russia moved furthest in points, Italy furthest in proportion, and every line but one points the same way."
+      ],
+      "figure": "rates",
+      "view": "dumbbell",
+      "sort": "desc",
+      "fig_head": "Inflation in 2022 and in 2024",
+      "fig_sub": "Percent. The label on each row is the change in percentage points."
+    },
+    {
+      "heading": "Now ask about the level",
+      "text": [
+        "A rate falling to 2 percent does not undo three years of rises; it slows them. Set the same economies against their own 2021 prices and the picture inverts.",
+        "Consumer prices in 2024 ranged from 2.4 percent above their 2021 level in China to 30.6 percent above in Russia. Not one is below."
+      ],
+      "take": "The rate came down. The level did not.",
+      "figure": "level",
+      "view": "bars",
+      "sort": "desc",
+      "fig_head": "Consumer prices in 2024, against their 2021 level",
+      "fig_sub": "Percent change in the consumer price index, 2021 to 2024.",
+      "controls": [
+        { "label": "China and Russia", "set": "highlight", "value": ["China", "Russian Federation"] }
+      ]
+    },
+    {
+      "heading": "Not seventeen economies. One hundred and seventy-four.",
+      "text": [
+        "The G20 is where the data is cleanest, not where the pattern stops. Across every economy with a complete run of consumer price data for 2021, 2022 and 2024, the answer to the second question has no exceptions.",
+        "Each square is one economy. All 174 are shaded, because in all 174 consumer prices in 2024 stood above their 2021 level."
+      ],
+      "figure": "how_many",
+      "view": "units",
+      "total": 174,
+      "on": 174,
+      "columns": 22,
+      "fig_head": "174 of 174 economies",
+      "fig_sub": "Consumer prices higher in 2024 than in 2021."
+    },
+    {
+      "heading": "What the counts look like side by side",
+      "text": [
+        "Inflation was lower in 2024 than in 2022 in 155 of the 174, and below 3 percent in 87. The price level was higher in all of them.",
+        "The three bars share a denominator but not a question. The first two are about a rate; the third is about a level."
+      ],
+      "figure": "how_many",
+      "view": "bars",
+      "sort": "desc",
+      "fig_head": "How far each statement goes",
+      "fig_sub": "Number of economies, out of the 174 with a complete run of data."
+    },
+    {
+      "heading": "Where the extremes went",
+      "text": [
+        "Argentina and Turkiye are G20 members and were left out of the earlier figures. On a shared axis the other seventeen collapse into a single band, and a figure that cannot be read is not a more complete figure.",
+        "Argentina's inflation was 72.4 percent in 2022 and 219.9 in 2024. Turkiye's fell from 72.3 to 58.5, and its consumer price index in 2024 stood at 420.2 against a 2021 base of 100."
+      ],
+      "figure": "extremes",
+      "view": "dumbbell",
+      "fig_head": "The two left out, on their own scale",
+      "fig_sub": "Annual consumer price inflation, percent, 2022 and 2024."
+    }
+  ],
+  "outro_heading": "Reading this data",
+  "outro": [
+    "Both readings are right, and neither is the other. A central bank watching the rate has largely got what it aimed at. A reader asking whether things are back to normal is asking about the level, and the level says no.",
+    "Three things to settle before quoting any of it. The indices are national, built by national statistical offices to their own methods and baskets, so a comparison across economies is a comparison of national measurements rather than one measurement applied twice. The figures are annual, which hides everything that happened inside a year. And rebasing to 2021 is a choice of starting point: the year before the episode, which makes it useful, but not neutral."
+  ],
+  "method": [
+    ["Source.", "World Bank, World Development Indicators: FP.CPI.TOTL.ZG and FP.CPI.TOTL, licensed CC BY 4.0, read through the public API on 13 December 2026."],
+    ["Method.", "The consumer price index, published on a 2010 base, is rebased to 2021 by division. An economy is counted only where 2021, 2022 and 2024 are all present."],
+    ["Limits.", "No standard errors are published with these series, so no difference here is a test of significance. Annual figures say nothing about where prices stood within a year."]
+  ],
+  "footer": "Independently produced by Hanyu Wang with the Enterprise Research Communications Toolkit. Data: World Bank, CC BY 4.0. Not a publication of the World Bank Group."
+}

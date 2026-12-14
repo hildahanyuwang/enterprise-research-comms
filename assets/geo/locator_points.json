@@ -1,0 +1,16 @@
+{
+  "note": "Representative points, with the region fields, for economies that have no polygon in the 110m layer. Taken from Natural Earth 50m admin 0 countries so that the region label comes from the same source as every other economy; only the points needed are stored and the 50m archive is not redistributed.",
+  "source": "Natural Earth, naturalearthdata.com, public domain",
+  "derived_from": "ne_50m_admin_0_countries",
+  "derived_from_sha256": "5fed433373581fa648920435f937d95f2d3c0200e067409c6478dcdf1b853139",
+  "retrieved": "2026-12-13",
+  "points": {
+    "CPV": {
+      "name": "Cabo Verde",
+      "lon": -25.1738,
+      "lat": 17.0585,
+      "region": "Africa",
+      "subregion": "Western Africa"
+    }
+  }
+}

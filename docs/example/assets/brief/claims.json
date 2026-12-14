@@ -1,0 +1,119 @@
+{
+  "schema": "erct-claims/1",
+  "generated": "2026-12-13T22:32:35",
+  "counts": {
+    "verified": 1,
+    "needs review": 0,
+    "contradicted": 0
+  },
+  "claims": [
+    {
+      "claim_id": "spread",
+      "text": "Consumer prices in 2024 ranged from 2.4 percent above their 2021 level in\nChina to 30.6 percent above in Russia.",
+      "status": "verified",
+      "chart_ids": [
+        "level",
+        "rates"
+      ],
+      "finding_ids": [
+        "level",
+        "rates"
+      ],
+      "indicator": "",
+      "definition": "Change in the consumer price index between 2021 and 2024, percent",
+      "denominator": "",
+      "groups": [
+        "Russian Federation",
+        "Brazil",
+        "Mexico",
+        "United Kingdom",
+        "South Africa",
+        "India",
+        "Australia",
+        "Germany",
+        "United States",
+        "Italy",
+        "Canada",
+        "France",
+        "Korea, Rep.",
+        "Indonesia",
+        "Japan",
+        "Saudi Arabia",
+        "China"
+      ],
+      "survey_years": [
+        "2021",
+        "2024"
+      ],
+      "unit": "%",
+      "values": {
+        "Russian Federation": {
+          "Change since 2021": 30.57
+        },
+        "Brazil": {
+          "Change since 2021": 19.29
+        },
+        "Mexico": {
+          "Change since 2021": 19.24
+        },
+        "United Kingdom": {
+          "Change since 2021": 19.02
+        },
+        "South Africa": {
+          "Change since 2021": 18.49
+        },
+        "India": {
+          "Change since 2021": 18.31
+        },
+        "Australia": {
+          "Change since 2021": 16.12
+        },
+        "Germany": {
+          "Change since 2021": 15.78
+        },
+        "United States": {
+          "Change since 2021": 15.77
+        },
+        "Italy": {
+          "Change since 2021": 15.41
+        },
+        "Canada": {
+          "Change since 2021": 13.59
+        },
+        "France": {
+          "Change since 2021": 12.56
+        },
+        "Korea, Rep.": {
+          "Change since 2021": 11.4
+        },
+        "Indonesia": {
+          "Change since 2021": 10.39
+        },
+        "Japan": {
+          "Change since 2021": 8.75
+        },
+        "Saudi Arabia": {
+          "Change since 2021": 6.66
+        },
+        "China": {
+          "Change since 2021": 2.44
+        }
+      },
+      "calculation": "2.4 is the value plotted for China",
+      "source": "World Bank, World Development Indicators (FP.CPI.TOTL.ZG, FP.CPI.TOTL), CC BY 4.0",
+      "access_date": "2026-12-13",
+      "coverage": "17 economies plotted; A falling inflation rate means prices are rising more slowly. It does not mean they are falling, and a return to the 2021 level would require sustained deflation.; Turkiye, left out here for the same reason as in Figure 1, is 320.2 percent above its 2021 level. Argentina publishes no index for both years, so no cumulative figure can be computed for it.",
+      "uncertainty": "No standard errors or confidence intervals are reported, so no difference here is a test of significance.",
+      "checks": [
+        "info: verified: 2.4 is the value plotted for China"
+      ],
+      "evidence_hash": "ca8ff2a5b8183dd1",
+      "evidence_hashes": {
+        "level": "ca8ff2a5b8183dd1",
+        "rates": "1b5ac4c5da8dfdd9"
+      },
+      "reviewed_by": "",
+      "reviewed_at": ""
+    }
+  ]
+}

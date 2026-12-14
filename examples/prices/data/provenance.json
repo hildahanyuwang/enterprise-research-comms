@@ -1,0 +1,58 @@
+{
+  "source": "World Bank, World Development Indicators",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://datacatalog.worldbank.org/public-licenses",
+  "retrieved_utc": "2026-12-13 21:12 UTC",
+  "years": "2019:2024",
+  "economies_with_any_data": 185,
+  "economies_complete_2022_and_2024": 174,
+  "g20_members_used": [
+    "ARG",
+    "AUS",
+    "BRA",
+    "CAN",
+    "CHN",
+    "FRA",
+    "DEU",
+    "IND",
+    "IDN",
+    "ITA",
+    "JPN",
+    "KOR",
+    "MEX",
+    "RUS",
+    "SAU",
+    "ZAF",
+    "TUR",
+    "GBR",
+    "USA"
+  ],
+  "indicators": {
+    "FP.CPI.TOTL.ZG": {
+      "name": "Inflation, consumer prices (annual %)",
+      "definition": "Inflation as measured by the consumer price index reflects the annual percentage change in the cost to the average consumer of acquiring a basket of goods and services that may be fixed or changed at specified intervals, such as yearly.",
+      "compiled_by": "International Financial Statistics database, International Monetary Fund (IMF)",
+      "database": "World Development Indicators",
+      "database_last_updated": "2026-11-11",
+      "api_call": "https://api.worldbank.org/v2/country/all/indicator/FP.CPI.TOTL.ZG?format=json&date=2019:2024&source=2",
+      "observations": 1596
+    },
+    "FP.CPI.TOTL": {
+      "name": "Consumer price index (2010 = 100)",
+      "definition": "Index of the prices of consumption goods and services, as compared to a certain reference period (2010=100).",
+      "compiled_by": "International Financial Statistics database, International Monetary Fund (IMF)",
+      "database": "World Development Indicators",
+      "database_last_updated": "2026-11-11",
+      "api_call": "https://api.worldbank.org/v2/country/all/indicator/FP.CPI.TOTL?format=json&date=2019:2024&source=2",
+      "observations": 1596
+    }
+  },
+  "derived": {
+    "price_level_2021_100": "cpi_index_2010 for the year, divided by cpi_index_2010 for 2021, times 100. A rebasing of the published index, not a new estimate.",
+    "cumulative_price_rise_pct": "price_level_2021_100 in 2024, minus 100."
+  },
+  "files": [
+    "wdi_prices_long.csv",
+    "wdi_prices_wide.csv"
+  ]
+}
