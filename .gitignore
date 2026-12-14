@@ -22,3 +22,4 @@ examples/prices/run_log.txt
 *.egg-info/
 build/
 dist/
+docs/_landing.png
