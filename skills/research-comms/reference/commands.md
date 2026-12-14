@@ -115,7 +115,8 @@ Maps come from `erct release` and need a record in the `erct-release/1` schema.
 | `--mode micro --weight COL` | microdata, with the weight the documentation specifies |
 | `--missing -9 -99` | exclude codes that are answers, not numbers |
 | `--benchmark CATEGORY` | add a comparison column to the calculations |
-| `--highlight CATEGORY` | one category in colour, the rest muted |
+| `--highlight CATEGORY` | single out one category: bar and dot mute the rest, dumbbell bands the row and marks it in the accent |
+| `--total N` | counts out of a shared denominator, drawn as a track behind each bar |
 | `--reference`, `--reference-value` | a comparison mark behind each dumbbell row |
 | `--scale 100` | the source stores shares as 0 to 1 |
 
