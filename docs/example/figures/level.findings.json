@@ -1,6 +1,6 @@
 {
   "schema": "erct-findings/1",
-  "generated": "2026-12-13T22:32:30",
+  "generated": "2026-12-14T10:58:18",
   "command": "erct comms run PRODUCTION_BRIEF.md",
   "dataset": {
     "file": "wdi_prices_wide.csv",
@@ -44,6 +44,7 @@
       "highlight": null,
       "labels": "all",
       "height": 4.2,
+      "total": null,
       "rows": [
         {
           "category": "Russian Federation",
@@ -152,7 +153,7 @@
         "Source: World Bank, World Development Indicators (FP.CPI.TOTL.ZG, FP.CPI.TOTL), CC BY 4.0 (accessed 2026-12-13)",
         "A falling inflation rate means prices are rising more slowly. It does not mean they are falling, and a return to the 2021 level would require sustained deflation.",
         "Turkiye, left out here for the same reason as in Figure 1, is 320.2 percent above its 2021 level. Argentina publishes no index for both years, so no cumulative figure can be computed for it.",
-        "This figure shows a selection. 164 other categories in the data are not in it."
+        "This figure shows a selection. 162 other categories in the data are not in it."
       ],
       "reference": null,
       "png": "chart.png",

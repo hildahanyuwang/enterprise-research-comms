@@ -23,7 +23,7 @@ FIGURE_KEYS = {
     "labels", "highlight", "benchmark", "reference", "reference_value", "series_labels", "title",
     "subtitle", "note", "finding", "limitation", "source", "access_date", "file",
     "sheet", "header_row", "width", "height", "dpi", "scale", "missing", "mode",
-    "weight", "min_n", "keep_codes",
+    "weight", "min_n", "keep_codes", "total",
 }
 REQUIRED_FIGURE = {"id", "category", "value"}
 

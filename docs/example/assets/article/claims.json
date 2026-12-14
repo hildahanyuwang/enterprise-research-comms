@@ -1,6 +1,6 @@
 {
   "schema": "erct-claims/1",
-  "generated": "2026-12-13T22:32:32",
+  "generated": "2026-12-14T10:58:20",
   "counts": {
     "verified": 1,
     "needs review": 2,
@@ -121,7 +121,7 @@
       "calculation": "Russian Federation 13.74 minus China 1.97 = 11.77 percentage points",
       "source": "World Bank, World Development Indicators (FP.CPI.TOTL.ZG, FP.CPI.TOTL), CC BY 4.0",
       "access_date": "2026-12-13",
-      "coverage": "17 economies plotted; Argentina and Turkiye are G20 members and are left out of this figure. Their 2024 rates, 219.9 and 58.5 percent, are far outside the range of the rest and would compress every other economy into the left edge.; Japan is the one of the seventeen where inflation was higher in 2024 than in 2022.",
+      "coverage": "17 economies plotted; Argentina and Turkiye are G20 members and are left out of this figure. Their 2024 rates, 219.9 and 58.5 percent, are far outside the range of the rest and would compress every other economy into the left edge.",
       "uncertainty": "No standard errors or confidence intervals are reported, so no difference here is a test of significance.",
       "checks": [
         "warn: needs a human: the sentence counts 87, 155, 174, which is larger than any figure here (2, 17 rows). Check it against the data file by hand."

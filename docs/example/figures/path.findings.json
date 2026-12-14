@@ -1,6 +1,6 @@
 {
   "schema": "erct-findings/1",
-  "generated": "2026-12-13T22:32:32",
+  "generated": "2026-12-14T10:58:20",
   "command": "erct comms run PRODUCTION_BRIEF.md",
   "dataset": {
     "file": "wdi_prices_long.csv",
@@ -48,6 +48,7 @@
       "highlight": null,
       "labels": "auto",
       "height": 4.2,
+      "total": null,
       "rows": [
         {
           "category": "Australia",
@@ -206,8 +207,7 @@
       "footer": [
         "Source: World Bank, World Development Indicators (FP.CPI.TOTL.ZG, FP.CPI.TOTL), CC BY 4.0 (accessed 2026-12-13)",
         "Read across a row for one economy's path, and down a column to compare a year.",
-        "The colour scale runs across the whole grid, so a pale cell in 2021 and a pale cell in 2024 are the same rate.",
-        "This figure shows a selection. 164 other categories in the data are not in it."
+        "The colour scale runs across the whole grid, so a pale cell in 2021 and a pale cell in 2024 are the same rate."
       ],
       "reference": null,
       "png": "chart.png",

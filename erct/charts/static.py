@@ -55,7 +55,8 @@ def theme(mode: str):
     swap = {"PAGE": t["page"], "INK": t["ink"], "INK_BODY": t["ink_2"],
             "INK_2": t["ink_2"], "INK_MUTED": t["muted"], "GRID": t["grid"],
             "RULE": t["rule"], "RULE_STRONG": t["rule"], "SERIES": t["series"],
-            "MUTED_MARK": t["muted"], "NO_DATA": t["no_data"]}
+            "MUTED_MARK": t["muted"], "NO_DATA": t["no_data"],
+            "TINT": t["panel"], "ACCENT_MARK": t["accent"]}
     saved = {k: getattr(P, k) for k in swap if hasattr(P, k)}
     saved_surface = SURFACE
     try:
@@ -267,6 +268,12 @@ def _bars(chart, width, horizontal):
 
     slot = 0.80 / n_s
     thick = min(slot * 0.80, 0.28 if n_s > 1 else 0.44)
+    # Counts out of a shared total read as "87 of 174" only when the 174 is on the
+    # page. Drawn as a track behind each bar, the denominator stops the rows being
+    # compared against the longest bar by accident.
+    total = chart.get("total")
+    if horizontal and total and n_s == 1:
+        ax.barh(range(n_c), [total] * n_c, height=thick, color=P.NO_DATA, zorder=1)
     for i, s in enumerate(series):
         offset = (i - (n_s - 1) / 2) * slot
         v = [vals[c][s] for c in cats]
@@ -361,6 +368,12 @@ def _dumbbell(chart, width):
 
     ref = chart.get("reference") or {}
     ref_vals = ref.get("values") or {}
+    focus = chart.get("highlight")
+    # The gap labels sit in one column at the right rather than each against its own
+    # row's far end. Ragged labels read as a second, meaningless data series.
+    ends = [max(vals[c][left_s], vals[c][right_s]) for c in cats
+            if vals[c][left_s] is not None and vals[c][right_s] is not None]
+    label_x = max(ends) if ends else 0
     for i, c in enumerate(cats):
         if c in ref_vals:
             ax.plot([ref_vals[c]] * 2, [i - 0.26, i + 0.26], color=P.INK_MUTED,
@@ -371,8 +384,15 @@ def _dumbbell(chart, width):
                         textcoords="offset points", va="center",
                         fontsize=P.TYPE["footnote"], color=P.INK_MUTED, style="italic")
             continue
-        ax.plot([a, b], [i, i], color=P.RULE_STRONG, linewidth=2.0, zorder=2,
-                solid_capstyle="round")
+        # The highlighted row is marked by a band and a stronger connector, not by
+        # draining the colour out of the others. A title that says "sixteen of
+        # seventeen fell" needs those sixteen to stay readable; greying them would
+        # leave the legend explaining two colours that survive on one row.
+        on = focus is not None and str(c) == str(focus)
+        if on:
+            ax.axhspan(i - 0.46, i + 0.46, color=P.TINT, zorder=0)
+        ax.plot([a, b], [i, i], color=P.ACCENT_MARK if on else P.RULE_STRONG,
+                linewidth=2.6 if on else 2.0, zorder=2, solid_capstyle="round")
         ax.scatter([a], [i], s=62, color=colors[0], zorder=3,
                    edgecolor=SURFACE, linewidth=1.6)
         ax.scatter([b], [i], s=62, color=colors[1], zorder=3,
@@ -380,9 +400,16 @@ def _dumbbell(chart, width):
         gap = b - a
         ax.annotate(f"{gap:+,.{chart['decimals']}f}"
                     + (" pp" if chart["unit"].strip() == "%" else ""),
-                    (max(a, b), i), xytext=(10, 0), textcoords="offset points",
-                    va="center", fontsize=P.TYPE["value_label"], color=P.INK_2)
+                    (label_x, i), xytext=(12, 0), textcoords="offset points",
+                    va="center", fontsize=P.TYPE["value_label"],
+                    color=P.ACCENT_MARK if on else P.INK_2,
+                    fontweight="semibold" if on else "normal")
     ax.set_yticks(range(n_c), cats)
+    if focus is not None:
+        for tick, c in zip(ax.get_yticklabels(), cats):
+            if str(c) == str(focus):
+                tick.set_color(P.ACCENT_MARK)
+                tick.set_fontweight("semibold")
     ax.set_ylim(n_c - 0.5, -0.5)
     _tidy(ax, True, chart["unit"], False, "x")
     ax.margins(x=0.12)

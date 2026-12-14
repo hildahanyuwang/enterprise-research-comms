@@ -77,6 +77,7 @@ SERIES = [
     "#e34948",  # red
 ]
 MUTED_MARK = "#b9bdc2"    # de-emphasised bars, dots and map polygons
+ACCENT_MARK = EDITORIAL   # the one mark a figure singles out; swapped in dark mode
 
 # Single-hue ramp for magnitude: choropleths, heatmaps. Light means low, never "missing".
 SEQUENTIAL = ["#dbe9fa", "#b7d3f6", "#8ab6ee", "#5a97e4", "#2f78d4", "#1b5bab", "#123f7c"]

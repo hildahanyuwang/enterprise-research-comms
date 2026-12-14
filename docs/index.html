@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>Enterprise Research Communications Toolkit</title>
-<meta name="description" content="Research material in, finished publication out. An open-source workflow that computes findings once and produces an article, a brief, figures, an infographic, an interactive story, social assets and a newsletter from the same numbers.">
+<meta name="description" content="Research material in, finished publication out. An open-source workflow that computes findings once and produces an article, figures, an infographic, an interactive story, social assets and a newsletter from the same numbers.">
 <style>
 :root {
   --page: #ffffff; --tint: #e8f2f9; --plane: #f4f6f8;
@@ -67,13 +67,13 @@ footer a { color: #cfe0f2; }
   <div class="kicker">Open source · MIT</div>
   <h1>Research material in, finished publication out.</h1>
   <p>A workflow that reads a dataset, computes the findings once, and produces an
-     article, a two-page brief, figures, an editorial infographic, an interactive story,
+     article, figures, an editorial infographic, an interactive story,
      carousel frames, social cards, a newsletter and a slide deck from the same
      numbers.</p>
   <div class="links">
     <a class="primary" href="example/index.html">See what it produced</a>
     <a class="ghost" href="example/documents/story/prices-story.html">Open the interactive story</a>
-    <a class="ghost" href="https://github.com/hildahanyuwang/erct">Code on GitHub</a>
+    <a class="ghost" href="https://github.com/hildahanyuwang/enterprise-research-comms">Code on GitHub</a>
   </div>
 </div></header>
 
@@ -119,9 +119,6 @@ footer a { color: #cfe0f2; }
          openable on screen.</p>
       <a href="example/documents/article/report.pdf">PDF</a> ·
       <a href="example/documents/article/index.html">web</a></div>
-    <div class="card"><h3>Two-page brief</h3>
-      <p>The finding, the figure, the method, on two sides of A4.</p>
-      <a href="example/documents/brief/report.pdf">PDF</a></div>
     <div class="card"><h3>Infographic</h3>
       <p>A designed composition, laid out again for each size rather than rescaled.</p>
       <a href="example/assets/infographic/prices_poster_1200x1500.png">Poster</a> ·
@@ -146,8 +143,8 @@ footer a { color: #cfe0f2; }
   <h2>Run it yourself</h2>
   <p>The example in this repository reproduces byte for byte: the data files it reads
      are committed, so it runs without a network.</p>
-<pre>git clone https://github.com/hildahanyuwang/erct
-cd erct
+<pre>git clone https://github.com/hildahanyuwang/enterprise-research-comms
+cd enterprise-research-comms
 pip install -e ".[render]"
 python -m playwright install chromium
 
@@ -210,7 +207,7 @@ python -m erct comms run      PRODUCTION_BRIEF.md</pre>
 <section>
   <h2>Sources and licences</h2>
   <table>
-    <tr><th>This package</th><td>MIT. See <a href="https://github.com/hildahanyuwang/erct/blob/main/LICENSE">LICENSE</a>.</td></tr>
+    <tr><th>This package</th><td>MIT. See <a href="https://github.com/hildahanyuwang/enterprise-research-comms/blob/main/LICENSE">LICENSE</a>.</td></tr>
     <tr><th>Example data</th><td>World Bank, World Development Indicators
       (FP.CPI.TOTL.ZG, FP.CPI.TOTL), licensed
       <a href="https://datacatalog.worldbank.org/public-licenses">CC BY 4.0</a>, read
@@ -222,7 +219,7 @@ python -m erct comms run      PRODUCTION_BRIEF.md</pre>
     <tr><th>Dependencies</th><td>pandas, numpy, matplotlib, Jinja2, python-docx,
       python-pptx, Pillow, PyYAML, and optionally Playwright and pypdfium2. All
       permissive; the full audit is in
-      <a href="https://github.com/hildahanyuwang/erct/blob/main/docs/THIRD_PARTY.md">docs/THIRD_PARTY.md</a>.</td></tr>
+      <a href="https://github.com/hildahanyuwang/enterprise-research-comms/blob/main/docs/THIRD_PARTY.md">docs/THIRD_PARTY.md</a>.</td></tr>
     <tr><th>Fonts</th><td>None bundled. The stylesheets name Open Sans and fall back to
       the system sans.</td></tr>
   </table>
@@ -235,7 +232,7 @@ python -m erct comms run      PRODUCTION_BRIEF.md</pre>
 
 <footer><div class="wrap">
   Enterprise Research Communications Toolkit · built and maintained by Hanyu Wang ·
-  <a href="https://github.com/hildahanyuwang/erct">github.com/hildahanyuwang/erct</a><br>
+  <a href="https://github.com/hildahanyuwang/enterprise-research-comms">github.com/hildahanyuwang/enterprise-research-comms</a><br>
   An independent open-source project. Not affiliated with, endorsed by, or a publication
   of the World Bank Group or any other institution named as a data source.
 </div></footer>

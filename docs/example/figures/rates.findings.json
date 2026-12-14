@@ -1,6 +1,6 @@
 {
   "schema": "erct-findings/1",
-  "generated": "2026-12-13T22:32:29",
+  "generated": "2026-12-14T10:58:17",
   "command": "erct comms run PRODUCTION_BRIEF.md",
   "dataset": {
     "file": "wdi_prices_wide.csv",
@@ -42,9 +42,10 @@
         "2022",
         "2024"
       ],
-      "highlight": null,
+      "highlight": "Japan",
       "labels": "auto",
       "height": 4.2,
+      "total": null,
       "rows": [
         {
           "category": "Russian Federation",
@@ -168,9 +169,7 @@
       ],
       "footer": [
         "Source: World Bank, World Development Indicators (FP.CPI.TOTL.ZG, FP.CPI.TOTL), CC BY 4.0 (accessed 2026-12-13)",
-        "Argentina and Turkiye are G20 members and are left out of this figure. Their 2024 rates, 219.9 and 58.5 percent, are far outside the range of the rest and would compress every other economy into the left edge.",
-        "Japan is the one of the seventeen where inflation was higher in 2024 than in 2022.",
-        "This figure shows a selection. 164 other categories in the data are not in it."
+        "Argentina and Turkiye are G20 members and are left out of this figure. Their 2024 rates, 219.9 and 58.5 percent, are far outside the range of the rest and would compress every other economy into the left edge."
       ],
       "reference": null,
       "png": "chart.png",
@@ -470,8 +469,7 @@
     "Zimbabwe: removed by the filters, so it is not in this chart - say so if the text implies full coverage"
   ],
   "notes": [
-    "Argentina and Turkiye are G20 members and are left out of this figure. Their 2024 rates, 219.9 and 58.5 percent, are far outside the range of the rest and would compress every other economy into the left edge.",
-    "Japan is the one of the seventeen where inflation was higher in 2024 than in 2022."
+    "Argentina and Turkiye are G20 members and are left out of this figure. Their 2024 rates, 219.9 and 58.5 percent, are far outside the range of the rest and would compress every other economy into the left edge."
   ],
   "limitations": [
     "Estimates are descriptive. No standard errors, confidence intervals or significance tests are reported.",

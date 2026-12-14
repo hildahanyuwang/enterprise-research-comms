@@ -17,8 +17,9 @@ Superlatives, rankings, ranges, directions, differences in percentage points and
 that tie two indicators together are read out of the text and evaluated against the
 findings. A sentence the data contradicts stops the build and names itself.
 
-**See it:** <https://hildahanyuwang.github.io/erct/> — a worked example produced by one
-command, with the interactive story, the PDFs and the assets all openable.
+**See it:** <https://hildahanyuwang.github.io/enterprise-research-comms/> — a worked
+example produced by one command, with the interactive story, the PDFs and the assets
+all openable.
 
 ## Install
 

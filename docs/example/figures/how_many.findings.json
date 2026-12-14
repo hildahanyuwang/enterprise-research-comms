@@ -1,6 +1,6 @@
 {
   "schema": "erct-findings/1",
-  "generated": "2026-12-13T22:32:31",
+  "generated": "2026-12-14T10:58:19",
   "command": "erct comms run PRODUCTION_BRIEF.md",
   "dataset": {
     "file": "how_many.csv",
@@ -40,6 +40,7 @@
       "highlight": null,
       "labels": "all",
       "height": 4.2,
+      "total": 174.0,
       "rows": [
         {
           "category": "Consumer prices higher in 2024 than in 2021",
@@ -62,7 +63,7 @@
       ],
       "footer": [
         "Source: World Bank, World Development Indicators (FP.CPI.TOTL.ZG, FP.CPI.TOTL), CC BY 4.0 (accessed 2026-12-13)",
-        "The three rows share a denominator but not a question. The first two are about different quantities, a level and a rate, over different periods."
+        "Each row counts a different thing. The first is a price level over three years, the other two a rate in a single year."
       ],
       "reference": null,
       "png": "chart.png",
@@ -102,7 +103,7 @@
   ],
   "excluded": [],
   "notes": [
-    "The three rows share a denominator but not a question. The first two are about different quantities, a level and a rate, over different periods."
+    "Each row counts a different thing. The first is a price level over three years, the other two a rate in a single year."
   ],
   "limitations": [
     "Estimates are descriptive. No standard errors, confidence intervals or significance tests are reported.",

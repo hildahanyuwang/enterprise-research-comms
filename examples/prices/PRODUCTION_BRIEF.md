@@ -47,14 +47,13 @@ figures:
     unit: "%"
     decimals: 1
     sort: desc
+    highlight: Japan
     title: Inflation fell in sixteen of these seventeen G20 economies
     subtitle: Annual consumer price inflation, percent, 2022 and 2024
     note:
       - Argentina and Turkiye are G20 members and are left out of this figure. Their
         2024 rates, 219.9 and 58.5 percent, are far outside the range of the rest and
         would compress every other economy into the left edge.
-      - Japan is the one of the seventeen where inflation was higher in 2024 than in
-        2022.
 
   - id: level
     chart: barh
@@ -88,12 +87,13 @@ figures:
     decimals: 0
     labels: all
     sort: desc
+    total: 174
     title: Out of 174 economies, the rate fell in 155 and the level fell in none
     subtitle: Number of economies, of the 174 with consumer price data for 2021, 2022
       and 2024
     note:
-      - The three rows share a denominator but not a question. The first two are about
-        different quantities, a level and a rate, over different periods.
+      - "Each row counts a different thing. The first is a price level over three
+        years, the other two a rate in a single year."
 
   - id: extremes
     chart: dumbbell
@@ -137,9 +137,6 @@ figures:
 products:
   - type: article
     figures: [rates, level, how_many, extremes]
-  - type: brief
-    figures: [rates, level]
-    body_file: brief-text.md
   - type: newsletter
     file: newsletter.json
   - type: cards
@@ -147,8 +144,11 @@ products:
     sizes: [link, square, portrait]
     kicker: Prices, 2021 to 2024
     title: Inflation came down almost everywhere. The price level came down nowhere.
-    stat: "174 of 174"
-    stat_label: economies where consumer prices in 2024 stood above their 2021 level
+    stats:
+      - value: "155 of 174"
+        label: economies where inflation was lower in 2024 than in 2022
+      - value: "174 of 174"
+        label: economies where consumer prices in 2024 still stood above their 2021 level
     cta: Read the research note
   - type: carousel
     file: carousel.json

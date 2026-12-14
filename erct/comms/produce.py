@@ -34,7 +34,7 @@ FLAGS = {"chart": "--chart", "category": "--category", "value": "--value",
          "source": "--source", "access_date": "--access-date", "sheet": "--sheet",
          "header_row": "--header-row", "width": "--width", "height": "--height",
          "dpi": "--dpi", "scale": "--scale", "mode": "--mode", "weight": "--weight",
-         "min_n": "--min-n", "reference": "--reference"}
+         "min_n": "--min-n", "reference": "--reference", "total": "--total"}
 REPEATED = {"note": "--note", "finding": "--finding", "limitation": "--limitation",
             "filter": "--filter"}
 PAIRED = {"series_labels": "--series-label", "reference_value": "--reference-value"}
@@ -244,6 +244,7 @@ def _make(plan, product, target, figures_dir, findings_all, force=False):
                              kicker=product.get("kicker", ""),
                              stat=product.get("stat"),
                              stat_label=product.get("stat_label", ""),
+                             stats=product.get("stats"),
                              cta=product.get("cta", ""))
         if len(paths) > 1:
             paths.append(contact_sheet(paths, target / "_contact.png", per_row=3))

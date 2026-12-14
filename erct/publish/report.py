@@ -546,7 +546,13 @@ def build(brief_path, findings_files, out_dir, layout=None, lang=None, docx=True
             "headline_value": meta.get("headline_value", ""),
             "headline_label": meta.get("headline_label", ""),
             "headline_note": meta.get("headline_note", ""),
-            "product": PRODUCT, "product_sub": PRODUCT_SUB, "disclaimer": DISCLAIMER,
+            # The masthead belongs to whoever published the piece. Printing the
+            # toolkit's own name above the headline puts the software's byline where
+            # the author's should be; its attribution is the footer disclaimer.
+            "product": meta.get("publication") or meta.get("byline") or PRODUCT,
+            "product_sub": (meta.get("publication_sub")
+                            or meta.get("byline_role") or PRODUCT_SUB),
+            "disclaimer": DISCLAIMER,
             "generated": datetime.now().strftime("%d %B %Y"),
         },
         body=body_html,

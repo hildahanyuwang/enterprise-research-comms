@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="540pt" height="238.68pt" viewBox="0 0 540 238.68" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="540pt" height="227.52pt" viewBox="0 0 540 227.52" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-13T22:32:30.969823</dc:date>
+    <dc:date>2026-12-14T10:58:18.934016</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -21,8 +21,8 @@
  </defs>
  <g id="figure_1">
   <g id="patch_1">
-   <path d="M 0 238.68 
-L 540 238.68 
+   <path d="M 0 227.52 
+L 540 227.52 
 L 540 0 
 L 0 0 
 z
@@ -36,6 +36,30 @@ L 518.4 68.4
 L 195.312234 68.4 
 z
 " style="fill: #ffffff"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 195.312234 73.505455 
+L 473.83617 73.505455 
+L 473.83617 91.918569 
+L 195.312234 91.918569 
+z
+" clip-path="url(#p7cf5b4cec0)" style="fill: #e9ebed"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 195.312234 115.353443 
+L 473.83617 115.353443 
+L 473.83617 133.766557 
+L 195.312234 133.766557 
+z
+" clip-path="url(#p7cf5b4cec0)" style="fill: #e9ebed"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 195.312234 157.201431 
+L 473.83617 157.201431 
+L 473.83617 175.614545 
+L 195.312234 175.614545 
+z
+" clip-path="url(#p7cf5b4cec0)" style="fill: #e9ebed"/>
    </g>
    <g id="matplotlib.axis_1"/>
    <g id="matplotlib.axis_2">
@@ -58,29 +82,29 @@ z
      </g>
     </g>
    </g>
-   <g id="patch_3">
+   <g id="patch_6">
     <path d="M 195.312234 73.505455 
 L 473.83617 73.505455 
 L 473.83617 91.918569 
 L 195.312234 91.918569 
 z
-" clip-path="url(#p08c212dc71)" style="fill: #2a78d6"/>
+" clip-path="url(#p7cf5b4cec0)" style="fill: #2a78d6"/>
    </g>
-   <g id="patch_4">
+   <g id="patch_7">
     <path d="M 195.312234 115.353443 
 L 443.422637 115.353443 
 L 443.422637 133.766557 
 L 195.312234 133.766557 
 z
-" clip-path="url(#p08c212dc71)" style="fill: #2a78d6"/>
+" clip-path="url(#p7cf5b4cec0)" style="fill: #2a78d6"/>
    </g>
-   <g id="patch_5">
+   <g id="patch_8">
     <path d="M 195.312234 157.201431 
 L 334.574202 157.201431 
 L 334.574202 175.614545 
 L 195.312234 175.614545 
 z
-" clip-path="url(#p08c212dc71)" style="fill: #2a78d6"/>
+" clip-path="url(#p7cf5b4cec0)" style="fill: #2a78d6"/>
    </g>
    <g id="text_4">
     <text style="font-size: 9.4px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans'; text-anchor: start; fill: #4a4f55" x="473.83617" y="85.110481" transform="rotate(-0 473.83617 85.110481)">  174</text>
@@ -96,20 +120,17 @@ z
    <text style="font-weight: 600; font-size: 12.5px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans'; text-anchor: start; fill: #1d2024" x="10.8" y="29.413906" transform="rotate(-0 10.8 29.413906)">Out of 174 economies, the rate fell in 155 and the level fell in none</text>
   </g>
   <g id="text_8">
-   <text style="font-size: 9.8px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans'; text-anchor: start; fill: #4a4f55" x="10.8" y="49.119187" transform="rotate(-0 10.8 49.119187)">Number of economies, of the 174 with consumer price data for 2021, 2022 and 2024</text>
+   <text style="font-size: 9.8px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans'; text-anchor: start; fill: #4a4f55" x="10.8" y="49.119188" transform="rotate(-0 10.8 49.119188)">Number of economies, of the 174 with consumer price data for 2021, 2022 and 2024</text>
   </g>
   <g id="text_9">
    <text style="font-size: 8px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans'; text-anchor: start; fill: #6b7076" x="10.8" y="205.0025" transform="rotate(-0 10.8 205.0025)">Source: World Bank, World Development Indicators (FP.CPI.TOTL.ZG, FP.CPI.TOTL), CC BY 4.0 (accessed 2026-12-13)</text>
   </g>
   <g id="text_10">
-   <text style="font-size: 8px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans'; text-anchor: start; fill: #6b7076" x="10.8" y="216.2475" transform="rotate(-0 10.8 216.2475)">The three rows share a denominator but not a question. The first two are about different quantities, a level and a rate, over different</text>
-  </g>
-  <g id="text_11">
-   <text style="font-size: 8px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans'; text-anchor: start; fill: #6b7076" x="10.8" y="227.3225" transform="rotate(-0 10.8 227.3225)">periods.</text>
+   <text style="font-size: 8px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans'; text-anchor: start; fill: #6b7076" x="10.8" y="216.2475" transform="rotate(-0 10.8 216.2475)">Each row counts a different thing. The first is a price level over three years, the other two a rate in a single year.</text>
   </g>
  </g>
  <defs>
-  <clipPath id="p08c212dc71">
+  <clipPath id="p7cf5b4cec0">
    <rect x="195.312234" y="68.4" width="323.087766" height="112.32"/>
   </clipPath>
  </defs>

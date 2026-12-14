@@ -3,13 +3,11 @@
 Open `index.html` for everything in this folder.
 
 - `assets/article/`
-- `assets/brief/`
 - `assets/cards/`
 - `assets/carousel/`
 - `assets/infographic/`
 - `assets/story/`
 - `documents/article/`
-- `documents/brief/`
 - `documents/infographic/`
 - `documents/newsletter/`
 - `documents/preview/`

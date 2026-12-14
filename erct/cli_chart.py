@@ -52,6 +52,8 @@ def build_parser():
     p.add_argument("--sort", choices=["desc", "asc", "category", "none"], default="desc")
     p.add_argument("--labels", choices=["auto", "all", "none"], default="auto")
     p.add_argument("--highlight")
+    p.add_argument("--total", type=float, default=None,
+                   help="shared denominator, drawn as a track behind each bar")
     p.add_argument("--series-label", action="append", default=[],
                    dest="series_label", metavar="COLUMN=LABEL",
                    help="repeatable; what the legend should call a value column")
@@ -182,12 +184,25 @@ def main(argv=None):
                       f"Interpret with caution.")
     if filtered:
         covered = " ".join(args.note)
-        if not all(e.split(":")[0] in covered for e in filtered):
-            left_out = len({e.split(":")[0] for e in filtered})
+        unnamed = [e for e in filtered if e.split(":")[0] not in covered]
+        # A caption that already says which group the figure covers has told the reader
+        # it is a subset. Adding "412 other categories in the data are not in it" after
+        # "these seventeen G20 economies" says nothing further, and says it in the
+        # vocabulary of a dataframe rather than of a caption.
+        caption = " ".join(filter(None, [args.title, args.subtitle])).lower()
+        scope_tokens = []
+        for expr in (args.filter or []):
+            for part in re.split(r"[=!<>~]+", expr, maxsplit=1):
+                part = part.strip().lower()
+                if len(part) > 2:
+                    scope_tokens.append(part)
+        scope_named = any(tok in caption for tok in scope_tokens)
+        if unnamed and not scope_named:
+            left_out = len({e.split(":")[0] for e in unnamed})
             # Naming five of a hundred tells a reader nothing and reads as an error.
             # The count is the honest form of the same statement.
             footer.append(
-                f"Not covered by this selection: {names_of(filtered)}."
+                f"Not covered by this selection: {names_of(unnamed)}."
                 if left_out <= 5 else
                 f"This figure shows a selection. {left_out} other categories in the "
                 f"data are not in it.")
@@ -231,6 +246,7 @@ def main(argv=None):
         "subtitle": args.subtitle, "unit": args.unit, "decimals": args.decimals,
         "category_label": args.category, "series": [str(c) for c in wide.columns],
         "highlight": args.highlight, "labels": args.labels, "height": args.height,
+        "total": args.total,
         "rows": rows, "footer": footer, "reference": reference,
         "png": "chart.png", "svg": "chart.svg", "csv": "calculations.csv",
     }

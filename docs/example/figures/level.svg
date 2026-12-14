@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-13T22:32:30.438614</dc:date>
+    <dc:date>2026-12-14T10:58:18.427694</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -148,7 +148,7 @@ L 460.8 97.330909
 L 460.8 112.81704 
 L 100.8 112.81704 
 z
-" clip-path="url(#p3c0ced4639)" style="fill: #2a78d6"/>
+" clip-path="url(#pf2691b46ef)" style="fill: #2a78d6"/>
    </g>
    <g id="patch_4">
     <path d="M 100.8 132.526662 
@@ -156,7 +156,7 @@ L 327.963886 132.526662
 L 327.963886 148.012794 
 L 100.8 148.012794 
 z
-" clip-path="url(#p3c0ced4639)" style="fill: #2a78d6"/>
+" clip-path="url(#pf2691b46ef)" style="fill: #2a78d6"/>
    </g>
    <g id="patch_5">
     <path d="M 100.8 167.722415 
@@ -164,7 +164,7 @@ L 327.375074 167.722415
 L 327.375074 183.208547 
 L 100.8 183.208547 
 z
-" clip-path="url(#p3c0ced4639)" style="fill: #2a78d6"/>
+" clip-path="url(#pf2691b46ef)" style="fill: #2a78d6"/>
    </g>
    <g id="patch_6">
     <path d="M 100.8 202.918169 
@@ -172,7 +172,7 @@ L 324.784298 202.918169
 L 324.784298 218.4043 
 L 100.8 218.4043 
 z
-" clip-path="url(#p3c0ced4639)" style="fill: #2a78d6"/>
+" clip-path="url(#pf2691b46ef)" style="fill: #2a78d6"/>
    </g>
    <g id="patch_7">
     <path d="M 100.8 238.113922 
@@ -180,7 +180,7 @@ L 318.542885 238.113922
 L 318.542885 253.600053 
 L 100.8 253.600053 
 z
-" clip-path="url(#p3c0ced4639)" style="fill: #2a78d6"/>
+" clip-path="url(#pf2691b46ef)" style="fill: #2a78d6"/>
    </g>
    <g id="patch_8">
     <path d="M 100.8 273.309675 
@@ -188,7 +188,7 @@ L 316.42316 273.309675
 L 316.42316 288.795806 
 L 100.8 288.795806 
 z
-" clip-path="url(#p3c0ced4639)" style="fill: #2a78d6"/>
+" clip-path="url(#pf2691b46ef)" style="fill: #2a78d6"/>
    </g>
    <g id="patch_9">
     <path d="M 100.8 308.505428 
@@ -196,7 +196,7 @@ L 290.63317 308.505428
 L 290.63317 323.991559 
 L 100.8 323.991559 
 z
-" clip-path="url(#p3c0ced4639)" style="fill: #2a78d6"/>
+" clip-path="url(#pf2691b46ef)" style="fill: #2a78d6"/>
    </g>
    <g id="patch_10">
     <path d="M 100.8 343.701181 
@@ -204,7 +204,7 @@ L 286.629244 343.701181
 L 286.629244 359.187313 
 L 100.8 359.187313 
 z
-" clip-path="url(#p3c0ced4639)" style="fill: #2a78d6"/>
+" clip-path="url(#pf2691b46ef)" style="fill: #2a78d6"/>
    </g>
    <g id="patch_11">
     <path d="M 100.8 378.896934 
@@ -212,7 +212,7 @@ L 286.511482 378.896934
 L 286.511482 394.383066 
 L 100.8 394.383066 
 z
-" clip-path="url(#p3c0ced4639)" style="fill: #2a78d6"/>
+" clip-path="url(#pf2691b46ef)" style="fill: #2a78d6"/>
    </g>
    <g id="patch_12">
     <path d="M 100.8 414.092687 
@@ -220,7 +220,7 @@ L 282.272031 414.092687
 L 282.272031 429.578819 
 L 100.8 429.578819 
 z
-" clip-path="url(#p3c0ced4639)" style="fill: #2a78d6"/>
+" clip-path="url(#pf2691b46ef)" style="fill: #2a78d6"/>
    </g>
    <g id="patch_13">
     <path d="M 100.8 449.288441 
@@ -228,7 +228,7 @@ L 260.839254 449.288441
 L 260.839254 464.774572 
 L 100.8 464.774572 
 z
-" clip-path="url(#p3c0ced4639)" style="fill: #2a78d6"/>
+" clip-path="url(#pf2691b46ef)" style="fill: #2a78d6"/>
    </g>
    <g id="patch_14">
     <path d="M 100.8 484.484194 
@@ -236,7 +236,7 @@ L 248.709715 484.484194
 L 248.709715 499.970325 
 L 100.8 499.970325 
 z
-" clip-path="url(#p3c0ced4639)" style="fill: #2a78d6"/>
+" clip-path="url(#pf2691b46ef)" style="fill: #2a78d6"/>
    </g>
    <g id="patch_15">
     <path d="M 100.8 519.679947 
@@ -244,7 +244,7 @@ L 235.049264 519.679947
 L 235.049264 535.166078 
 L 100.8 535.166078 
 z
-" clip-path="url(#p3c0ced4639)" style="fill: #2a78d6"/>
+" clip-path="url(#pf2691b46ef)" style="fill: #2a78d6"/>
    </g>
    <g id="patch_16">
     <path d="M 100.8 554.8757 
@@ -252,7 +252,7 @@ L 223.15525 554.8757
 L 223.15525 570.361831 
 L 100.8 570.361831 
 z
-" clip-path="url(#p3c0ced4639)" style="fill: #2a78d6"/>
+" clip-path="url(#pf2691b46ef)" style="fill: #2a78d6"/>
    </g>
    <g id="patch_17">
     <path d="M 100.8 590.071453 
@@ -260,7 +260,7 @@ L 203.842198 590.071453
 L 203.842198 605.557585 
 L 100.8 605.557585 
 z
-" clip-path="url(#p3c0ced4639)" style="fill: #2a78d6"/>
+" clip-path="url(#pf2691b46ef)" style="fill: #2a78d6"/>
    </g>
    <g id="patch_18">
     <path d="M 100.8 625.267206 
@@ -268,7 +268,7 @@ L 179.229833 625.267206
 L 179.229833 640.753338 
 L 100.8 640.753338 
 z
-" clip-path="url(#p3c0ced4639)" style="fill: #2a78d6"/>
+" clip-path="url(#pf2691b46ef)" style="fill: #2a78d6"/>
    </g>
    <g id="patch_19">
     <path d="M 100.8 660.46296 
@@ -276,7 +276,7 @@ L 129.534053 660.46296
 L 129.534053 675.949091 
 L 100.8 675.949091 
 z
-" clip-path="url(#p3c0ced4639)" style="fill: #2a78d6"/>
+" clip-path="url(#pf2691b46ef)" style="fill: #2a78d6"/>
    </g>
    <g id="text_18">
     <text style="font-size: 9.4px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans'; text-anchor: start; fill: #4a4f55" x="460.8" y="107.472444" transform="rotate(-0 460.8 107.472444)">  30.6%</text>
@@ -352,11 +352,11 @@ z
    <text style="font-size: 8px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans'; text-anchor: start; fill: #6b7076" x="10.8" y="773.8875" transform="rotate(-0 10.8 773.8875)">years, so no cumulative figure can be computed for it.</text>
   </g>
   <g id="text_42">
-   <text style="font-size: 8px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans'; text-anchor: start; fill: #6b7076" x="10.8" y="785.0475" transform="rotate(-0 10.8 785.0475)">This figure shows a selection. 164 other categories in the data are not in it.</text>
+   <text style="font-size: 8px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans'; text-anchor: start; fill: #6b7076" x="10.8" y="785.0475" transform="rotate(-0 10.8 785.0475)">This figure shows a selection. 162 other categories in the data are not in it.</text>
   </g>
  </g>
  <defs>
-  <clipPath id="p3c0ced4639">
+  <clipPath id="pf2691b46ef">
    <rect x="100.8" y="68.4" width="417.6" height="636.48"/>
   </clipPath>
  </defs>
