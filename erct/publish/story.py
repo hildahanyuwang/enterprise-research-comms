@@ -49,20 +49,49 @@ body { background: var(--page); color: var(--ink-body);
 a { color: var(--link); }
 .wrap { max-width: 78rem; margin: 0 auto; padding: 0 1.5rem; }
 
+/* The opener is a band the width of the page, so it is laid out as one. A headline
+   capped at 20ch inside a 78rem wrap left two thirds of the band empty and read as a
+   column that had lost its neighbour. With an opening number the band is a pair; with
+   none, the headline is allowed the width it was already being given. */
 header.hero { background: var(--brand-deep); color: #fff; padding: 4.5rem 0 3.4rem; }
+header.hero .wrap.paired { display: grid; gap: 3.5rem; align-items: end;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); }
 header.hero .kicker { font-size: .72rem; letter-spacing: .19em; text-transform: uppercase;
   font-weight: 700; color: rgba(255,255,255,.8); }
 header.hero h1 { font-size: clamp(2rem, 1.1rem + 3vw, 3.3rem); line-height: 1.08;
-  letter-spacing: -.025em; font-weight: 700; margin: .5rem 0 .8rem; max-width: 20ch; }
+  letter-spacing: -.025em; font-weight: 700; margin: .5rem 0 .8rem; max-width: 26ch; }
+header.hero .wrap.paired h1 { max-width: 20ch; }
 header.hero p { font-size: clamp(1.02rem, .95rem + .3vw, 1.22rem); line-height: 1.45;
-  color: rgba(255,255,255,.93); max-width: 48ch; }
+  color: rgba(255,255,255,.93); max-width: 52ch; }
 header.hero .meta { margin-top: 1.6rem; font-size: .82rem; color: rgba(255,255,255,.75); }
+.hero-stat b { display: block; font-size: clamp(3rem, 1.4rem + 5.2vw, 5.6rem);
+  line-height: .94; font-weight: 700; letter-spacing: -.035em; color: #fff; }
+.hero-stat span { display: block; margin-top: .7rem; font-size: 1rem; line-height: 1.4;
+  color: rgba(255,255,255,.88); max-width: 32ch; }
 
+/* The intro keeps a reading measure and gives the width it does not need to a list of
+   the questions ahead, so a reader can go straight to the one they came for. */
 .intro { padding: 2.6rem 0 .6rem; }
-.intro p { max-width: var(--measure); font-size: 1.06rem; margin-bottom: 1rem; }
+.intro .wrap { display: grid; gap: 3.5rem; align-items: start;
+  grid-template-columns: minmax(0, var(--measure)) minmax(0, 1fr); }
+.intro .wrap.solo { grid-template-columns: minmax(0, var(--measure)); }
+.intro p { font-size: 1.06rem; margin-bottom: 1rem; }
+.jump { border-top: 2px solid var(--brand-deep); padding-top: .8rem; }
+.jump h2 { font-size: .7rem; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--brand-mid); margin-bottom: .6rem; }
+.jump ol { list-style: none; counter-reset: j; display: grid; gap: .45rem; }
+.jump a { counter-increment: j; display: grid; grid-template-columns: 1.9rem 1fr;
+  text-decoration: none; color: var(--ink-2); font-size: .9rem; line-height: 1.35; }
+.jump a::before { content: counter(j, decimal-leading-zero); color: var(--ink-muted);
+  font-size: .72rem; font-weight: 700; letter-spacing: .08em; padding-top: .18em; }
+.jump a:hover, .jump a:focus-visible { color: var(--link); }
 
 .scrolly { display: grid; grid-template-columns: minmax(0, 23rem) minmax(0, 1fr);
-  gap: 3.5rem; align-items: start; padding: 1rem 0 2rem; }
+  gap: 3.5rem; align-items: start; padding: 1rem 0 2rem;
+  transition: grid-template-columns 520ms var(--ease), gap 520ms var(--ease); }
+/* Set by a scene that declares `wide`. The text yields a few rem so a figure with
+   many units, or a long axis, is read at the size it needs. */
+.scrolly.wide { grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); gap: 2.5rem; }
 .steps { display: grid; gap: 0; }
 .step { min-height: 78vh; display: flex; flex-direction: column; justify-content: center;
   padding: 2.5rem 0; opacity: .34; transition: opacity 420ms var(--ease); }
@@ -122,7 +151,10 @@ footer { background: var(--brand-deep); color: rgba(255,255,255,.82); font-size:
   padding: 1.6rem 0; margin-top: 2.5rem; }
 
 @media (max-width: 900px) {
-  .scrolly { grid-template-columns: 1fr; gap: 0; }
+  header.hero .wrap.paired { grid-template-columns: 1fr; gap: 2rem; }
+  header.hero .wrap.paired h1 { max-width: 26ch; }
+  .intro .wrap { grid-template-columns: 1fr; gap: 2rem; }
+  .scrolly, .scrolly.wide { grid-template-columns: 1fr; gap: 0; }
   .stage { position: sticky; top: 0; height: 58vh; background: var(--page);
     z-index: 5; border-bottom: 1px solid var(--rule); padding-bottom: .6rem; }
   .steps { order: 2; }
@@ -138,29 +170,42 @@ footer { background: var(--brand-deep); color: rgba(255,255,255,.82); font-size:
   header.hero { background: none; color: var(--ink); padding: 0 0 1rem; }
   header.hero h1 { color: var(--ink); font-size: 20pt; }
   header.hero p, header.hero .meta { color: var(--ink-2); }
-  .scrolly { display: block; }
+  .scrolly, .scrolly.wide { display: block; }
   .stage { position: static; height: auto; break-inside: avoid; margin: 0 0 1rem; }
   .step { min-height: 0; opacity: 1 !important; padding: .4rem 0; break-inside: avoid; }
-  .controls, .tip { display: none !important; }
+  .controls, .tip, .jump { display: none !important; }
+  header.hero .wrap.paired, .intro .wrap { display: block; }
+  .hero-stat { margin-top: .8rem; }
+  .hero-stat b { font-size: 24pt; color: var(--ink); }
+  .hero-stat span { color: var(--ink-2); }
   footer { background: none; color: var(--ink-muted); }
 }
 </style></head>
 <body>
-<header class="hero"><div class="wrap">
-  {% if kicker %}<div class="kicker">{{ kicker }}</div>{% endif %}
-  <h1>{{ title }}</h1>
-  <p>{{ standfirst }}</p>
-  <div class="meta">{{ meta }}</div>
+<header class="hero"><div class="wrap{% if hero_stat %} paired{% endif %}">
+  <div>
+    {% if kicker %}<div class="kicker">{{ kicker }}</div>{% endif %}
+    <h1>{{ title }}</h1>
+    <p>{{ standfirst }}</p>
+    <div class="meta">{{ meta }}</div>
+  </div>
+  {% if hero_stat %}<div class="hero-stat">
+    <b>{{ hero_stat }}</b>{% if hero_stat_label %}<span>{{ hero_stat_label }}</span>{% endif %}
+  </div>{% endif %}
 </div></header>
 
-{% if intro %}<section class="intro"><div class="wrap">
-  {% for p in intro %}<p>{{ p }}</p>{% endfor %}
+{% if intro %}<section class="intro"><div class="wrap{% if not jump %} solo{% endif %}">
+  <div>{% for p in intro %}<p>{{ p }}</p>{% endfor %}</div>
+  {% if jump %}<nav class="jump" aria-label="The questions in this story">
+    <h2>In this story</h2>
+    <ol>{% for j in jump %}<li><a href="#scene-{{ loop.index }}">{{ j }}</a></li>{% endfor %}</ol>
+  </nav>{% endif %}
 </div></section>{% endif %}
 
 <div class="wrap"><div class="scrolly">
   <div class="steps">
     {% for s in scenes %}
-    <section class="step" data-scene="{{ loop.index0 }}">
+    <section class="step" id="scene-{{ loop.index }}" data-scene="{{ loop.index0 }}">
       <div class="num">{{ "%02d"|format(loop.index) }}</div>
       {% if s.heading %}<h2>{{ s.heading }}</h2>{% endif %}
       {% for p in s.text %}<p>{{ p }}</p>{% endfor %}
@@ -493,6 +538,11 @@ footer { background: var(--brand-deep); color: rgba(255,255,255,.82); font-size:
       if (!e.isIntersecting) return;
       var i = Number(e.target.dataset.scene);
       steps.forEach(function (s) { s.classList.toggle("on", s === e.target); });
+      // A scene that needs the room takes it. The column widths are part of the
+      // argument: a count of 174 units and a ranking of 17 are not the same picture
+      // and should not be given the same frame.
+      var deck = document.querySelector(".scrolly");
+      if (deck) { deck.classList.toggle("wide", !!SCENES[i].wide); }
       if (i !== state.scene) { state.scene = i; state.extra = {}; render(i); }
     });
   }, { rootMargin: "-45% 0px -45% 0px", threshold: 0 });
@@ -547,7 +597,13 @@ def build(spec, out_dir, figures) -> dict:
         title=spec.get("title", "Research story"),
         standfirst=spec.get("standfirst", ""),
         meta=spec.get("meta", ""),
+        hero_stat=spec.get("hero_stat", ""),
+        hero_stat_label=spec.get("hero_stat_label", ""),
         intro=[spec["intro"]] if isinstance(spec.get("intro"), str) else spec.get("intro", []),
+        # Only worth offering when there is more than one question to choose between,
+        # and only when the scenes are actually named.
+        jump=([t["heading"] for t in text] if spec.get("jump", True)
+              and len(text) > 2 and all(t["heading"] for t in text) else []),
         scenes=text,
         scenes_json=json.dumps(prepared, ensure_ascii=False),
         data=json.dumps(data, ensure_ascii=False),

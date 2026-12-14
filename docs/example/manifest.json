@@ -121,7 +121,7 @@
     },
     {
       "path": "assets/story/prices-story_1280_open.png",
-      "bytes": 178621
+      "bytes": 243413
     },
     {
       "path": "assets/story/prices-story_1280_scene01.png",
@@ -129,7 +129,7 @@
     },
     {
       "path": "assets/story/prices-story_1280_scene02.png",
-      "bytes": 136957
+      "bytes": 136985
     },
     {
       "path": "assets/story/prices-story_1280_scene03.png",
@@ -141,7 +141,7 @@
     },
     {
       "path": "assets/story/prices-story_1280_scene05.png",
-      "bytes": 134696
+      "bytes": 151312
     },
     {
       "path": "assets/story/prices-story_1280_scene06.png",
@@ -153,7 +153,7 @@
     },
     {
       "path": "assets/story/prices-story_420_open.png",
-      "bytes": 149518
+      "bytes": 161520
     },
     {
       "path": "assets/story/prices-story_420_scene01.png",
@@ -161,7 +161,7 @@
     },
     {
       "path": "assets/story/prices-story_420_scene02.png",
-      "bytes": 81440
+      "bytes": 81459
     },
     {
       "path": "assets/story/prices-story_420_scene03.png",
@@ -233,11 +233,11 @@
     },
     {
       "path": "documents/story/prices-story.html",
-      "bytes": 37122
+      "bytes": 40903
     },
     {
       "path": "documents/story/prices-story_print.pdf",
-      "bytes": 52936
+      "bytes": 53476
     },
     {
       "path": "figures/extremes.csv",
@@ -325,12 +325,12 @@
     },
     {
       "path": "manifest.json",
-      "bytes": 7910
+      "bytes": 7337
     },
     {
       "path": "README.md",
-      "bytes": 635
+      "bytes": 594
     }
   ],
-  "bytes": 11373764
+  "bytes": 11470928
 }

@@ -33,8 +33,19 @@
       "fig_head": "Annual consumer price inflation, 2024",
       "fig_sub": "Percent. The same seventeen economies, the same scale.",
       "controls": [
-        { "label": "Hold the 2022 order", "set": "sort", "value": "none" },
-        { "label": "Japan only", "set": "highlight", "value": ["Japan"] }
+        {
+          "label": "Hold the 2022 order",
+          "set": "sort",
+          "value": "none"
+        },
+        {
+          "label": "Show every economy",
+          "set": "highlight",
+          "value": []
+        }
+      ],
+      "highlight": [
+        "Japan"
       ]
     },
     {
@@ -61,14 +72,21 @@
       "fig_head": "Consumer prices in 2024, against their 2021 level",
       "fig_sub": "Percent change in the consumer price index, 2021 to 2024.",
       "controls": [
-        { "label": "China and Russia", "set": "highlight", "value": ["China", "Russian Federation"] }
+        {
+          "label": "China and Russia",
+          "set": "highlight",
+          "value": [
+            "China",
+            "Russian Federation"
+          ]
+        }
       ]
     },
     {
       "heading": "Not seventeen economies. One hundred and seventy-four.",
       "text": [
         "The G20 is where the data is cleanest, not where the pattern stops. Across every economy with a complete run of consumer price data for 2021, 2022 and 2024, the answer to the second question has no exceptions.",
-        "Each square is one economy. All 174 are shaded, because in all 174 consumer prices in 2024 stood above their 2021 level."
+        "Each dot is one economy. All 174 are shaded, because in all 174 consumer prices in 2024 stood above their 2021 level."
       ],
       "figure": "how_many",
       "view": "units",
@@ -76,7 +94,8 @@
       "on": 174,
       "columns": 22,
       "fig_head": "174 of 174 economies",
-      "fig_sub": "Consumer prices higher in 2024 than in 2021."
+      "fig_sub": "Consumer prices higher in 2024 than in 2021.",
+      "wide": true
     },
     {
       "heading": "What the counts look like side by side",
@@ -108,9 +127,20 @@
     "Three things to settle before quoting any of it. The indices are national, built by national statistical offices to their own methods and baskets, so a comparison across economies is a comparison of national measurements rather than one measurement applied twice. The figures are annual, which hides everything that happened inside a year. And rebasing to 2021 is a choice of starting point: the year before the episode, which makes it useful, but not neutral."
   ],
   "method": [
-    ["Source.", "World Bank, World Development Indicators: FP.CPI.TOTL.ZG and FP.CPI.TOTL, licensed CC BY 4.0, read through the public API on 13 December 2026."],
-    ["Method.", "The consumer price index, published on a 2010 base, is rebased to 2021 by division. An economy is counted only where 2021, 2022 and 2024 are all present."],
-    ["Limits.", "No standard errors are published with these series, so no difference here is a test of significance. Annual figures say nothing about where prices stood within a year."]
+    [
+      "Source.",
+      "World Bank, World Development Indicators: FP.CPI.TOTL.ZG and FP.CPI.TOTL, licensed CC BY 4.0, read through the public API on 13 December 2026."
+    ],
+    [
+      "Method.",
+      "The consumer price index, published on a 2010 base, is rebased to 2021 by division. An economy is counted only where 2021, 2022 and 2024 are all present."
+    ],
+    [
+      "Limits.",
+      "No standard errors are published with these series, so no difference here is a test of significance. Annual figures say nothing about where prices stood within a year."
+    ]
   ],
-  "footer": "Independently produced by Hanyu Wang with the Enterprise Research Communications Toolkit. Data: World Bank, CC BY 4.0. Not a publication of the World Bank Group."
+  "footer": "Independently produced by Hanyu Wang with the Enterprise Research Communications Toolkit. Data: World Bank, CC BY 4.0. Not a publication of the World Bank Group.",
+  "hero_stat": "174 of 174",
+  "hero_stat_label": "economies where consumer prices in 2024 still stood above their 2021 level"
 }

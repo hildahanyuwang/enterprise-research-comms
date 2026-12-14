@@ -49,20 +49,49 @@ body { background: var(--page); color: var(--ink-body);
 a { color: var(--link); }
 .wrap { max-width: 78rem; margin: 0 auto; padding: 0 1.5rem; }
 
+/* The opener is a band the width of the page, so it is laid out as one. A headline
+   capped at 20ch inside a 78rem wrap left two thirds of the band empty and read as a
+   column that had lost its neighbour. With an opening number the band is a pair; with
+   none, the headline is allowed the width it was already being given. */
 header.hero { background: var(--brand-deep); color: #fff; padding: 4.5rem 0 3.4rem; }
+header.hero .wrap.paired { display: grid; gap: 3.5rem; align-items: end;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); }
 header.hero .kicker { font-size: .72rem; letter-spacing: .19em; text-transform: uppercase;
   font-weight: 700; color: rgba(255,255,255,.8); }
 header.hero h1 { font-size: clamp(2rem, 1.1rem + 3vw, 3.3rem); line-height: 1.08;
-  letter-spacing: -.025em; font-weight: 700; margin: .5rem 0 .8rem; max-width: 20ch; }
+  letter-spacing: -.025em; font-weight: 700; margin: .5rem 0 .8rem; max-width: 26ch; }
+header.hero .wrap.paired h1 { max-width: 20ch; }
 header.hero p { font-size: clamp(1.02rem, .95rem + .3vw, 1.22rem); line-height: 1.45;
-  color: rgba(255,255,255,.93); max-width: 48ch; }
+  color: rgba(255,255,255,.93); max-width: 52ch; }
 header.hero .meta { margin-top: 1.6rem; font-size: .82rem; color: rgba(255,255,255,.75); }
+.hero-stat b { display: block; font-size: clamp(3rem, 1.4rem + 5.2vw, 5.6rem);
+  line-height: .94; font-weight: 700; letter-spacing: -.035em; color: #fff; }
+.hero-stat span { display: block; margin-top: .7rem; font-size: 1rem; line-height: 1.4;
+  color: rgba(255,255,255,.88); max-width: 32ch; }
 
+/* The intro keeps a reading measure and gives the width it does not need to a list of
+   the questions ahead, so a reader can go straight to the one they came for. */
 .intro { padding: 2.6rem 0 .6rem; }
-.intro p { max-width: var(--measure); font-size: 1.06rem; margin-bottom: 1rem; }
+.intro .wrap { display: grid; gap: 3.5rem; align-items: start;
+  grid-template-columns: minmax(0, var(--measure)) minmax(0, 1fr); }
+.intro .wrap.solo { grid-template-columns: minmax(0, var(--measure)); }
+.intro p { font-size: 1.06rem; margin-bottom: 1rem; }
+.jump { border-top: 2px solid var(--brand-deep); padding-top: .8rem; }
+.jump h2 { font-size: .7rem; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--brand-mid); margin-bottom: .6rem; }
+.jump ol { list-style: none; counter-reset: j; display: grid; gap: .45rem; }
+.jump a { counter-increment: j; display: grid; grid-template-columns: 1.9rem 1fr;
+  text-decoration: none; color: var(--ink-2); font-size: .9rem; line-height: 1.35; }
+.jump a::before { content: counter(j, decimal-leading-zero); color: var(--ink-muted);
+  font-size: .72rem; font-weight: 700; letter-spacing: .08em; padding-top: .18em; }
+.jump a:hover, .jump a:focus-visible { color: var(--link); }
 
 .scrolly { display: grid; grid-template-columns: minmax(0, 23rem) minmax(0, 1fr);
-  gap: 3.5rem; align-items: start; padding: 1rem 0 2rem; }
+  gap: 3.5rem; align-items: start; padding: 1rem 0 2rem;
+  transition: grid-template-columns 520ms var(--ease), gap 520ms var(--ease); }
+/* Set by a scene that declares `wide`. The text yields a few rem so a figure with
+   many units, or a long axis, is read at the size it needs. */
+.scrolly.wide { grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); gap: 2.5rem; }
 .steps { display: grid; gap: 0; }
 .step { min-height: 78vh; display: flex; flex-direction: column; justify-content: center;
   padding: 2.5rem 0; opacity: .34; transition: opacity 420ms var(--ease); }
@@ -122,7 +151,10 @@ footer { background: var(--brand-deep); color: rgba(255,255,255,.82); font-size:
   padding: 1.6rem 0; margin-top: 2.5rem; }
 
 @media (max-width: 900px) {
-  .scrolly { grid-template-columns: 1fr; gap: 0; }
+  header.hero .wrap.paired { grid-template-columns: 1fr; gap: 2rem; }
+  header.hero .wrap.paired h1 { max-width: 26ch; }
+  .intro .wrap { grid-template-columns: 1fr; gap: 2rem; }
+  .scrolly, .scrolly.wide { grid-template-columns: 1fr; gap: 0; }
   .stage { position: sticky; top: 0; height: 58vh; background: var(--page);
     z-index: 5; border-bottom: 1px solid var(--rule); padding-bottom: .6rem; }
   .steps { order: 2; }
@@ -138,71 +170,84 @@ footer { background: var(--brand-deep); color: rgba(255,255,255,.82); font-size:
   header.hero { background: none; color: var(--ink); padding: 0 0 1rem; }
   header.hero h1 { color: var(--ink); font-size: 20pt; }
   header.hero p, header.hero .meta { color: var(--ink-2); }
-  .scrolly { display: block; }
+  .scrolly, .scrolly.wide { display: block; }
   .stage { position: static; height: auto; break-inside: avoid; margin: 0 0 1rem; }
   .step { min-height: 0; opacity: 1 !important; padding: .4rem 0; break-inside: avoid; }
-  .controls, .tip { display: none !important; }
+  .controls, .tip, .jump { display: none !important; }
+  header.hero .wrap.paired, .intro .wrap { display: block; }
+  .hero-stat { margin-top: .8rem; }
+  .hero-stat b { font-size: 24pt; color: var(--ink); }
+  .hero-stat span { color: var(--ink-2); }
   footer { background: none; color: var(--ink-muted); }
 }
 </style></head>
 <body>
-<header class="hero"><div class="wrap">
-  <div class="kicker">World Development Indicators · 2021 to 2024</div>
-  <h1>Inflation came down almost everywhere. The price level came down nowhere.</h1>
-  <p>Across the 174 economies with consumer price data for 2021, 2022 and 2024, inflation was lower in 2024 than in 2022 in 155 of them, and below 3 percent in 87. In none of the 174 were consumer prices back to where they stood in 2021.</p>
-  <div class="meta">Hanyu Wang · 13 December 2026</div>
+<header class="hero"><div class="wrap paired">
+  <div>
+    <div class="kicker">World Development Indicators · 2021 to 2024</div>
+    <h1>Inflation came down almost everywhere. The price level came down nowhere.</h1>
+    <p>Across the 174 economies with consumer price data for 2021, 2022 and 2024, inflation was lower in 2024 than in 2022 in 155 of them, and below 3 percent in 87. In none of the 174 were consumer prices back to where they stood in 2021.</p>
+    <div class="meta">Hanyu Wang · 13 December 2026</div>
+  </div>
+  <div class="hero-stat">
+    <b>174 of 174</b><span>economies where consumer prices in 2024 still stood above their 2021 level</span>
+  </div>
 </div></header>
 
 <section class="intro"><div class="wrap">
-  <p>Inflation is a rate: how fast prices are rising. The price level is a stock: where they have got to. Three years of coverage have mostly reported the first, and readers have been left to infer the second.</p><p>The inference runs the wrong way. A falling rate reads as prices coming back down. Scroll to see what the data says about each question in turn.</p>
+  <div><p>Inflation is a rate: how fast prices are rising. The price level is a stock: where they have got to. Three years of coverage have mostly reported the first, and readers have been left to infer the second.</p><p>The inference runs the wrong way. A falling rate reads as prices coming back down. Scroll to see what the data says about each question in turn.</p></div>
+  <nav class="jump" aria-label="The questions in this story">
+    <h2>In this story</h2>
+    <ol><li><a href="#scene-1">Start with the rate</a></li><li><a href="#scene-2">Two years later</a></li><li><a href="#scene-3">Both years at once</a></li><li><a href="#scene-4">Now ask about the level</a></li><li><a href="#scene-5">Not seventeen economies. One hundred and seventy-four.</a></li><li><a href="#scene-6">What the counts look like side by side</a></li><li><a href="#scene-7">Where the extremes went</a></li></ol>
+  </nav>
 </div></section>
 
 <div class="wrap"><div class="scrolly">
   <div class="steps">
     
-    <section class="step" data-scene="0">
+    <section class="step" id="scene-1" data-scene="0">
       <div class="num">01</div>
       <h2>Start with the rate</h2>
       <p>Among the seventeen G20 economies whose inflation stays inside a readable range, 2022 was the peak year. Russia reached 13.7 percent, Brazil 9.3, Italy 8.2, the United States 8.0.</p><p>These are the numbers that made the news.</p>
       
     </section>
     
-    <section class="step" data-scene="1">
+    <section class="step" id="scene-2" data-scene="1">
       <div class="num">02</div>
       <h2>Two years later</h2>
       <p>By 2024 the same economies look different. Sixteen of the seventeen are lower than they were, ten are below 3 percent, and China is at 0.2.</p><p>Japan is the exception, and a small one: 2.5 percent in 2022 and 2.7 in 2024.</p>
       <p class="take">This is the disinflation most people have in mind.</p>
     </section>
     
-    <section class="step" data-scene="2">
+    <section class="step" id="scene-3" data-scene="2">
       <div class="num">03</div>
       <h2>Both years at once</h2>
       <p>Put the two together and the fall is the distance between the dots. Russia moved furthest in points, Italy furthest in proportion, and every line but one points the same way.</p>
       
     </section>
     
-    <section class="step" data-scene="3">
+    <section class="step" id="scene-4" data-scene="3">
       <div class="num">04</div>
       <h2>Now ask about the level</h2>
       <p>A rate falling to 2 percent does not undo three years of rises; it slows them. Set the same economies against their own 2021 prices and the picture inverts.</p><p>Consumer prices in 2024 ranged from 2.4 percent above their 2021 level in China to 30.6 percent above in Russia. Not one is below.</p>
       <p class="take">The rate came down. The level did not.</p>
     </section>
     
-    <section class="step" data-scene="4">
+    <section class="step" id="scene-5" data-scene="4">
       <div class="num">05</div>
       <h2>Not seventeen economies. One hundred and seventy-four.</h2>
-      <p>The G20 is where the data is cleanest, not where the pattern stops. Across every economy with a complete run of consumer price data for 2021, 2022 and 2024, the answer to the second question has no exceptions.</p><p>Each square is one economy. All 174 are shaded, because in all 174 consumer prices in 2024 stood above their 2021 level.</p>
+      <p>The G20 is where the data is cleanest, not where the pattern stops. Across every economy with a complete run of consumer price data for 2021, 2022 and 2024, the answer to the second question has no exceptions.</p><p>Each dot is one economy. All 174 are shaded, because in all 174 consumer prices in 2024 stood above their 2021 level.</p>
       
     </section>
     
-    <section class="step" data-scene="5">
+    <section class="step" id="scene-6" data-scene="5">
       <div class="num">06</div>
       <h2>What the counts look like side by side</h2>
       <p>Inflation was lower in 2024 than in 2022 in 155 of the 174, and below 3 percent in 87. The price level was higher in all of them.</p><p>The three bars share a denominator but not a question. The first two are about a rate; the third is about a level.</p>
       
     </section>
     
-    <section class="step" data-scene="6">
+    <section class="step" id="scene-7" data-scene="6">
       <div class="num">07</div>
       <h2>Where the extremes went</h2>
       <p>Argentina and Turkiye are G20 members and were left out of the earlier figures. On a shared axis the other seventeen collapse into a single band, and a figure that cannot be read is not a more complete figure.</p><p>Argentina's inflation was 72.4 percent in 2022 and 219.9 in 2024. Turkiye's fell from 72.3 to 58.5, and its consumer price index in 2024 stood at 420.2 against a 2021 base of 100.</p>
@@ -234,7 +279,7 @@ footer { background: var(--brand-deep); color: rgba(255,255,255,.82); font-size:
 (function () {
   "use strict";
   var DATA = {"extremes": {"id": "extremes", "type": "dumbbell", "title": "The two G20 economies left out of Figure 1, on their own scale", "subtitle": "Annual consumer price inflation, percent, 2022 and 2024", "unit": "%", "decimals": 1, "category_label": "economy", "series": ["2022", "2024"], "highlight": null, "labels": "auto", "height": 4.2, "total": null, "rows": [{"category": "Argentina", "values": {"2022": 72.43, "2024": 219.88}}, {"category": "Turkiye", "values": {"2022": 72.31, "2024": 58.51}}], "footer": ["Source: World Bank, World Development Indicators (FP.CPI.TOTL.ZG, FP.CPI.TOTL), CC BY 4.0 (accessed 2026-12-13)", "Shown separately because a shared axis with the other seventeen would compress them into a single band. The scale here is five times wider.", "This figure shows a selection. 178 other categories in the data are not in it."], "reference": null, "png": "chart.png", "svg": "chart.svg", "csv": "calculations.csv"}, "how_many": {"id": "how_many", "type": "barh", "title": "Out of 174 economies, the rate fell in 155 and the level fell in none", "subtitle": "Number of economies, of the 174 with consumer price data for 2021, 2022 and 2024", "unit": "", "decimals": 0, "category_label": "statement", "series": ["economies"], "highlight": null, "labels": "all", "height": 4.2, "total": 174.0, "rows": [{"category": "Consumer prices higher in 2024 than in 2021", "values": {"economies": 174.0}}, {"category": "Inflation lower in 2024 than in 2022", "values": {"economies": 155.0}}, {"category": "Inflation below 3 percent in 2024", "values": {"economies": 87.0}}], "footer": ["Source: World Bank, World Development Indicators (FP.CPI.TOTL.ZG, FP.CPI.TOTL), CC BY 4.0 (accessed 2026-12-13)", "Each row counts a different thing. The first is a price level over three years, the other two a rate in a single year."], "reference": null, "png": "chart.png", "svg": "chart.svg", "csv": "calculations.csv"}, "level": {"id": "level", "type": "barh", "title": "Consumer prices in 2024 stood above their 2021 level in every one of them", "subtitle": "Change in the consumer price index between 2021 and 2024, percent", "unit": "%", "decimals": 1, "category_label": "economy", "series": ["Change since 2021"], "highlight": null, "labels": "all", "height": 4.2, "total": null, "rows": [{"category": "Russian Federation", "values": {"Change since 2021": 30.57}}, {"category": "Brazil", "values": {"Change since 2021": 19.29}}, {"category": "Mexico", "values": {"Change since 2021": 19.24}}, {"category": "United Kingdom", "values": {"Change since 2021": 19.02}}, {"category": "South Africa", "values": {"Change since 2021": 18.49}}, {"category": "India", "values": {"Change since 2021": 18.31}}, {"category": "Australia", "values": {"Change since 2021": 16.12}}, {"category": "Germany", "values": {"Change since 2021": 15.78}}, {"category": "United States", "values": {"Change since 2021": 15.77}}, {"category": "Italy", "values": {"Change since 2021": 15.41}}, {"category": "Canada", "values": {"Change since 2021": 13.59}}, {"category": "France", "values": {"Change since 2021": 12.56}}, {"category": "Korea, Rep.", "values": {"Change since 2021": 11.4}}, {"category": "Indonesia", "values": {"Change since 2021": 10.39}}, {"category": "Japan", "values": {"Change since 2021": 8.75}}, {"category": "Saudi Arabia", "values": {"Change since 2021": 6.66}}, {"category": "China", "values": {"Change since 2021": 2.44}}], "footer": ["Source: World Bank, World Development Indicators (FP.CPI.TOTL.ZG, FP.CPI.TOTL), CC BY 4.0 (accessed 2026-12-13)", "A falling inflation rate means prices are rising more slowly. It does not mean they are falling, and a return to the 2021 level would require sustained deflation.", "Turkiye, left out here for the same reason as in Figure 1, is 320.2 percent above its 2021 level. Argentina publishes no index for both years, so no cumulative figure can be computed for it.", "This figure shows a selection. 162 other categories in the data are not in it."], "reference": null, "png": "chart.png", "svg": "chart.svg", "csv": "calculations.csv"}, "path": {"id": "path", "type": "heatmap", "title": "The same four years, economy by economy", "subtitle": "Annual consumer price inflation, percent, 2021 to 2024", "unit": "%", "decimals": 1, "category_label": "economy", "series": ["2021", "2022", "2023", "2024"], "highlight": null, "labels": "auto", "height": 4.2, "total": null, "rows": [{"category": "Australia", "values": {"2021": 2.863913, "2022": 6.594097, "2023": 5.597018, "2024": 3.166567}}, {"category": "Brazil", "values": {"2021": 8.30166, "2022": 9.280106, "2023": 4.593563, "2024": 4.367464}}, {"category": "Canada", "values": {"2021": 3.395193, "2022": 6.802801, "2023": 3.879002, "2024": 2.381584}}, {"category": "China", "values": {"2021": 0.981015, "2022": 1.973576, "2023": 0.234837, "2024": 0.218129}}, {"category": "France", "values": {"2021": 1.640906, "2022": 5.222941, "2023": 4.880002, "2024": 1.997426}}, {"category": "Germany", "values": {"2021": 3.066667, "2022": 6.872574, "2023": 5.946437, "2024": 2.256498}}, {"category": "India", "values": {"2021": 5.131407, "2022": 6.699034, "2023": 5.649143, "2024": 4.953036}}, {"category": "Indonesia", "values": {"2021": 1.560079, "2022": 4.209465, "2023": 3.669387, "2024": 2.181513}}, {"category": "Italy", "values": {"2021": 1.873783, "2022": 8.20129, "2023": 5.622193, "2024": 0.982375}}, {"category": "Japan", "values": {"2021": -0.233353, "2022": 2.497703, "2023": 3.268134, "2024": 2.738537}}, {"category": "Korea, Rep.", "values": {"2021": 2.498333, "2022": 5.089514, "2023": 3.597456, "2024": 2.321743}}, {"category": "Mexico", "values": {"2021": 5.689208, "2022": 7.896276, "2023": 5.527961, "2024": 4.722256}}, {"category": "Russian Federation", "values": {"2021": 6.694459, "2022": 13.74368, "2023": 5.865719, "2024": 8.434864}}, {"category": "Saudi Arabia", "values": {"2021": 3.129955, "2022": 2.544164, "2023": 2.473912, "2024": 1.500985}}, {"category": "South Africa", "values": {"2021": 4.618745, "2022": 7.039873, "2023": 6.075244, "2024": 4.361152}}, {"category": "United Kingdom", "values": {"2021": 2.518371, "2022": 7.922049, "2023": 6.793967, "2024": 3.271573}}, {"category": "United States", "values": {"2021": 4.697859, "2022": 8.0028, "2023": 4.116338, "2024": 2.949525}}], "footer": ["Source: World Bank, World Development Indicators (FP.CPI.TOTL.ZG, FP.CPI.TOTL), CC BY 4.0 (accessed 2026-12-13)", "Read across a row for one economy's path, and down a column to compare a year.", "The colour scale runs across the whole grid, so a pale cell in 2021 and a pale cell in 2024 are the same rate."], "reference": null, "png": "chart.png", "svg": "chart.svg", "csv": "calculations.csv"}, "rates": {"id": "rates", "type": "dumbbell", "title": "Inflation fell in sixteen of these seventeen G20 economies", "subtitle": "Annual consumer price inflation, percent, 2022 and 2024", "unit": "%", "decimals": 1, "category_label": "economy", "series": ["2022", "2024"], "highlight": "Japan", "labels": "auto", "height": 4.2, "total": null, "rows": [{"category": "Russian Federation", "values": {"2022": 13.74, "2024": 8.43}}, {"category": "Brazil", "values": {"2022": 9.28, "2024": 4.37}}, {"category": "Italy", "values": {"2022": 8.2, "2024": 0.98}}, {"category": "United States", "values": {"2022": 8.0, "2024": 2.95}}, {"category": "United Kingdom", "values": {"2022": 7.92, "2024": 3.27}}, {"category": "Mexico", "values": {"2022": 7.9, "2024": 4.72}}, {"category": "South Africa", "values": {"2022": 7.04, "2024": 4.36}}, {"category": "Germany", "values": {"2022": 6.87, "2024": 2.26}}, {"category": "Canada", "values": {"2022": 6.8, "2024": 2.38}}, {"category": "India", "values": {"2022": 6.7, "2024": 4.95}}, {"category": "Australia", "values": {"2022": 6.59, "2024": 3.17}}, {"category": "France", "values": {"2022": 5.22, "2024": 2.0}}, {"category": "Korea, Rep.", "values": {"2022": 5.09, "2024": 2.32}}, {"category": "Indonesia", "values": {"2022": 4.21, "2024": 2.18}}, {"category": "Saudi Arabia", "values": {"2022": 2.54, "2024": 1.5}}, {"category": "Japan", "values": {"2022": 2.5, "2024": 2.74}}, {"category": "China", "values": {"2022": 1.97, "2024": 0.22}}], "footer": ["Source: World Bank, World Development Indicators (FP.CPI.TOTL.ZG, FP.CPI.TOTL), CC BY 4.0 (accessed 2026-12-13)", "Argentina and Turkiye are G20 members and are left out of this figure. Their 2024 rates, 219.9 and 58.5 percent, are far outside the range of the rest and would compress every other economy into the left edge."], "reference": null, "png": "chart.png", "svg": "chart.svg", "csv": "calculations.csv"}};
-  var SCENES = [{"figure": "rates", "view": "bars", "series": "2022", "sort": "desc", "fig_head": "Annual consumer price inflation, 2022", "fig_sub": "Percent. Seventeen G20 economies; Argentina and Turkiye are shown later."}, {"figure": "rates", "view": "bars", "series": "2024", "sort": "desc", "fig_head": "Annual consumer price inflation, 2024", "fig_sub": "Percent. The same seventeen economies, the same scale.", "controls": [{"label": "Hold the 2022 order", "set": "sort", "value": "none"}, {"label": "Japan only", "set": "highlight", "value": ["Japan"]}]}, {"figure": "rates", "view": "dumbbell", "sort": "desc", "fig_head": "Inflation in 2022 and in 2024", "fig_sub": "Percent. The label on each row is the change in percentage points."}, {"figure": "level", "view": "bars", "sort": "desc", "fig_head": "Consumer prices in 2024, against their 2021 level", "fig_sub": "Percent change in the consumer price index, 2021 to 2024.", "controls": [{"label": "China and Russia", "set": "highlight", "value": ["China", "Russian Federation"]}]}, {"figure": "how_many", "view": "units", "total": 174, "on": 174, "columns": 22, "fig_head": "174 of 174 economies", "fig_sub": "Consumer prices higher in 2024 than in 2021."}, {"figure": "how_many", "view": "bars", "sort": "desc", "fig_head": "How far each statement goes", "fig_sub": "Number of economies, out of the 174 with a complete run of data."}, {"figure": "extremes", "view": "dumbbell", "fig_head": "The two left out, on their own scale", "fig_sub": "Annual consumer price inflation, percent, 2022 and 2024."}];
+  var SCENES = [{"figure": "rates", "view": "bars", "series": "2022", "sort": "desc", "fig_head": "Annual consumer price inflation, 2022", "fig_sub": "Percent. Seventeen G20 economies; Argentina and Turkiye are shown later."}, {"figure": "rates", "view": "bars", "series": "2024", "sort": "desc", "fig_head": "Annual consumer price inflation, 2024", "fig_sub": "Percent. The same seventeen economies, the same scale.", "controls": [{"label": "Hold the 2022 order", "set": "sort", "value": "none"}, {"label": "Show every economy", "set": "highlight", "value": []}], "highlight": ["Japan"]}, {"figure": "rates", "view": "dumbbell", "sort": "desc", "fig_head": "Inflation in 2022 and in 2024", "fig_sub": "Percent. The label on each row is the change in percentage points."}, {"figure": "level", "view": "bars", "sort": "desc", "fig_head": "Consumer prices in 2024, against their 2021 level", "fig_sub": "Percent change in the consumer price index, 2021 to 2024.", "controls": [{"label": "China and Russia", "set": "highlight", "value": ["China", "Russian Federation"]}]}, {"figure": "how_many", "view": "units", "total": 174, "on": 174, "columns": 22, "fig_head": "174 of 174 economies", "fig_sub": "Consumer prices higher in 2024 than in 2021.", "wide": true}, {"figure": "how_many", "view": "bars", "sort": "desc", "fig_head": "How far each statement goes", "fig_sub": "Number of economies, out of the 174 with a complete run of data."}, {"figure": "extremes", "view": "dumbbell", "fig_head": "The two left out, on their own scale", "fig_sub": "Annual consumer price inflation, percent, 2022 and 2024."}];
   var NS = "http://www.w3.org/2000/svg";
   var plot = document.getElementById("plot");
   var tip = document.getElementById("tip");
@@ -535,6 +580,11 @@ footer { background: var(--brand-deep); color: rgba(255,255,255,.82); font-size:
       if (!e.isIntersecting) return;
       var i = Number(e.target.dataset.scene);
       steps.forEach(function (s) { s.classList.toggle("on", s === e.target); });
+      // A scene that needs the room takes it. The column widths are part of the
+      // argument: a count of 174 units and a ranking of 17 are not the same picture
+      // and should not be given the same frame.
+      var deck = document.querySelector(".scrolly");
+      if (deck) { deck.classList.toggle("wide", !!SCENES[i].wide); }
       if (i !== state.scene) { state.scene = i; state.extra = {}; render(i); }
     });
   }, { rootMargin: "-45% 0px -45% 0px", threshold: 0 });

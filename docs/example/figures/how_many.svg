@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-14T10:58:18.934016</dc:date>
+    <dc:date>2026-12-14T11:27:26.276319</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -43,7 +43,7 @@ L 473.83617 73.505455
 L 473.83617 91.918569 
 L 195.312234 91.918569 
 z
-" clip-path="url(#p7cf5b4cec0)" style="fill: #e9ebed"/>
+" clip-path="url(#p7e41bfcad9)" style="fill: #e9ebed"/>
    </g>
    <g id="patch_4">
     <path d="M 195.312234 115.353443 
@@ -51,7 +51,7 @@ L 473.83617 115.353443
 L 473.83617 133.766557 
 L 195.312234 133.766557 
 z
-" clip-path="url(#p7cf5b4cec0)" style="fill: #e9ebed"/>
+" clip-path="url(#p7e41bfcad9)" style="fill: #e9ebed"/>
    </g>
    <g id="patch_5">
     <path d="M 195.312234 157.201431 
@@ -59,7 +59,7 @@ L 473.83617 157.201431
 L 473.83617 175.614545 
 L 195.312234 175.614545 
 z
-" clip-path="url(#p7cf5b4cec0)" style="fill: #e9ebed"/>
+" clip-path="url(#p7e41bfcad9)" style="fill: #e9ebed"/>
    </g>
    <g id="matplotlib.axis_1"/>
    <g id="matplotlib.axis_2">
@@ -88,7 +88,7 @@ L 473.83617 73.505455
 L 473.83617 91.918569 
 L 195.312234 91.918569 
 z
-" clip-path="url(#p7cf5b4cec0)" style="fill: #2a78d6"/>
+" clip-path="url(#p7e41bfcad9)" style="fill: #2a78d6"/>
    </g>
    <g id="patch_7">
     <path d="M 195.312234 115.353443 
@@ -96,7 +96,7 @@ L 443.422637 115.353443
 L 443.422637 133.766557 
 L 195.312234 133.766557 
 z
-" clip-path="url(#p7cf5b4cec0)" style="fill: #2a78d6"/>
+" clip-path="url(#p7e41bfcad9)" style="fill: #2a78d6"/>
    </g>
    <g id="patch_8">
     <path d="M 195.312234 157.201431 
@@ -104,7 +104,7 @@ L 334.574202 157.201431
 L 334.574202 175.614545 
 L 195.312234 175.614545 
 z
-" clip-path="url(#p7cf5b4cec0)" style="fill: #2a78d6"/>
+" clip-path="url(#p7e41bfcad9)" style="fill: #2a78d6"/>
    </g>
    <g id="text_4">
     <text style="font-size: 9.4px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans'; text-anchor: start; fill: #4a4f55" x="473.83617" y="85.110481" transform="rotate(-0 473.83617 85.110481)">  174</text>
@@ -130,7 +130,7 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="p7cf5b4cec0">
+  <clipPath id="p7e41bfcad9">
    <rect x="195.312234" y="68.4" width="323.087766" height="112.32"/>
   </clipPath>
  </defs>
