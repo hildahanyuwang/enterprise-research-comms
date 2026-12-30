@@ -1,7 +1,7 @@
 {
   "schema": "erct-findings/1",
-  "generated": "2026-12-29T22:49:51",
-  "command": "erct comms run PRODUCTION_BRIEF.md --only article",
+  "generated": "2026-12-30T17:42:17",
+  "command": "erct comms run PRODUCTION_BRIEF.md",
   "dataset": {
     "file": "wdi_prices_long.csv",
     "sheet": null,
@@ -210,6 +210,7 @@
         "The colour scale runs across the whole grid, so a pale cell in 2021 and a pale cell in 2024 are the same rate."
       ],
       "reference": null,
+      "derivation": null,
       "png": "chart.png",
       "svg": "chart.svg",
       "csv": "calculations.csv"

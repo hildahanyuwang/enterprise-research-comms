@@ -34,7 +34,8 @@ FLAGS = {"chart": "--chart", "category": "--category", "value": "--value",
          "source": "--source", "access_date": "--access-date", "sheet": "--sheet",
          "header_row": "--header-row", "width": "--width", "height": "--height",
          "dpi": "--dpi", "scale": "--scale", "mode": "--mode", "weight": "--weight",
-         "min_n": "--min-n", "reference": "--reference", "total": "--total"}
+         "min_n": "--min-n", "reference": "--reference", "total": "--total",
+         "derivation": "--derivation"}
 REPEATED = {"note": "--note", "finding": "--finding", "limitation": "--limitation",
             "filter": "--filter"}
 PAIRED = {"series_labels": "--series-label", "reference_value": "--reference-value"}
@@ -99,6 +100,40 @@ def _editorial_brief(plan, product, out_dir):
     return path
 
 
+def _check_products(plan, figures_dir):
+    """Run the prose check over every other product the brief asks for.
+
+    A card, a slide and a scene in a story make the same kind of factual statement an
+    article makes, against the same figures. Checking only the article left the rest
+    unexamined, which is how a ranking that no figure supports reached a published
+    page.
+    """
+    from ..contract import chart_index
+    from ._prose import product_prose
+    out = []
+    for product in plan.products:
+        if product["type"] in {"article", "brief"}:
+            continue
+        texts = product_prose(product, plan.dir)
+        if not texts:
+            continue
+        cache = {}
+        for text, figure in texts:
+            ids = ([figure] if figure in plan.figure_ids
+                   else (product.get("figures") or plan.figure_ids))
+            key = tuple(ids)
+            if key not in cache:
+                cache[key] = chart_index(
+                    [str(figures_dir / fid / "findings.json") for fid in ids])[0]
+            where = f"[{product['type']}" + (f"/{figure}]" if figure else "]")
+            for issue in linter.check_text(text, cache[key]):
+                if issue.level == "info":
+                    continue
+                issue.message = f"{where} {issue.message}"
+                out.append(issue)
+    return out
+
+
 def _findings_for(plan, product, figures_dir):
     ids = product.get("figures") or plan.figure_ids
     return [str(figures_dir / fid / "findings.json") for fid in ids]
@@ -144,13 +179,16 @@ def run(plan, out_dir, *, force=False, only=None, quiet=False) -> dict:
     # --- the prose check, once, before anything is exported ----------------------
     checked = None
     text_products = [p for p in plan.products if p["type"] in {"article", "brief"}]
-    if text_products:
+    if text_products or plan.products:
         step = Step("check", "check")
         started = time.perf_counter()
         try:
-            source = _editorial_brief(plan, text_products[0], out)
-            issues = linter.check_brief(source, _findings_for(plan, text_products[0],
-                                                              figures_dir))
+            issues = []
+            if text_products:
+                source = _editorial_brief(plan, text_products[0], out)
+                issues += linter.check_brief(
+                    source, _findings_for(plan, text_products[0], figures_dir))
+            issues += _check_products(plan, figures_dir)
             errors = [i for i in issues if i.level == "error"]
             checked = {"errors": len(errors), "warnings":
                        len([i for i in issues if i.level == "warn"]),

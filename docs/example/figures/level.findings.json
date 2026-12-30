@@ -1,7 +1,7 @@
 {
   "schema": "erct-findings/1",
-  "generated": "2026-12-29T22:49:39",
-  "command": "erct comms run PRODUCTION_BRIEF.md --only article",
+  "generated": "2026-12-30T17:41:55",
+  "command": "erct comms run PRODUCTION_BRIEF.md",
   "dataset": {
     "file": "wdi_prices_wide.csv",
     "sheet": null,
@@ -152,10 +152,11 @@
       "footer": [
         "Source: World Bank, World Development Indicators (FP.CPI.TOTL.ZG, FP.CPI.TOTL), CC BY 4.0 (accessed 2026-12-13)",
         "A falling inflation rate means prices are rising more slowly. It does not mean they are falling, and a return to the 2021 level would require sustained deflation.",
-        "Turkiye, left out here for the same reason as in Figure 1, is 320.2 percent above its 2021 level. Argentina publishes no index for both years, so no cumulative figure can be computed for it.",
+        "Turkiye, left out of the rate figures for the same reason, is 320.2 percent above its 2021 level. Argentina publishes no index for both years, so no cumulative figure can be computed for it.",
         "This figure shows a selection. 162 other categories in the data are not in it."
       ],
       "reference": null,
+      "derivation": null,
       "png": "chart.png",
       "svg": "chart.svg",
       "csv": "calculations.csv"
@@ -453,7 +454,7 @@
   ],
   "notes": [
     "A falling inflation rate means prices are rising more slowly. It does not mean they are falling, and a return to the 2021 level would require sustained deflation.",
-    "Turkiye, left out here for the same reason as in Figure 1, is 320.2 percent above its 2021 level. Argentina publishes no index for both years, so no cumulative figure can be computed for it."
+    "Turkiye, left out of the rate figures for the same reason, is 320.2 percent above its 2021 level. Argentina publishes no index for both years, so no cumulative figure can be computed for it."
   ],
   "limitations": [
     "Estimates are descriptive. No standard errors, confidence intervals or significance tests are reported.",

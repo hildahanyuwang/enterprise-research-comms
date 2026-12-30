@@ -1,7 +1,7 @@
 {
   "schema": "erct-findings/1",
-  "generated": "2026-12-29T22:49:48",
-  "command": "erct comms run PRODUCTION_BRIEF.md --only article",
+  "generated": "2026-12-30T17:42:12",
+  "command": "erct comms run PRODUCTION_BRIEF.md",
   "dataset": {
     "file": "wdi_prices_wide.csv",
     "sheet": null,
@@ -31,7 +31,7 @@
     {
       "id": "extremes",
       "type": "dumbbell",
-      "title": "The two G20 economies left out of Figure 1, on their own scale",
+      "title": "The two G20 economies left out of the earlier figures, on their own scale",
       "subtitle": "Annual consumer price inflation, percent, 2022 and 2024",
       "unit": "%",
       "decimals": 1,
@@ -66,6 +66,7 @@
         "This figure shows a selection. 178 other categories in the data are not in it."
       ],
       "reference": null,
+      "derivation": null,
       "png": "chart.png",
       "svg": "chart.svg",
       "csv": "calculations.csv"

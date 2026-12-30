@@ -1,40 +1,145 @@
-"""Count how many economies each statement is true of.
+"""Count how many economies each statement is true of, and record how each count was
+reached.
 
 Three counts, one denominator. The figures elsewhere show a readable subset of
-economies; this file is what lets the piece say how far the pattern goes without
-asking a reader to take it on trust.
+economies; this file is what lets the piece say how far the pattern goes.
 
-Nothing is estimated here. Each row is a comparison of two published numbers, counted.
+Nothing is estimated. Each row is a comparison of two published numbers, counted. The
+derivation file written beside the counts names, for every row, the predicate applied,
+the columns it used, the denominator, and which economies satisfied it, so a reader can
+go from "155" back to the economy-level rows without taking anything on trust.
+
+These counts are computed here. They are not published by the World Bank, and the
+derivation records that distinction.
 
     python data/prepare.py
 """
+import json
 import sys
 from pathlib import Path
 
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
+SOURCE = "wdi_prices_wide.csv"
+
+# Each row of the figure: the sentence, the test, and the columns the test reads.
+RULES = [
+    {
+        "id": "level_above_2021",
+        "statement": "Consumer prices higher in 2024 than in 2021",
+        "predicate": "cumulative_price_rise_pct > 0",
+        "columns": ["cumulative_price_rise_pct"],
+        "test": lambda d: d.cumulative_price_rise_pct > 0,
+    },
+    {
+        "id": "rate_lower_2024",
+        "statement": "Inflation lower in 2024 than in 2022",
+        "predicate": "inflation_2024 < inflation_2022",
+        "columns": ["inflation_2022", "inflation_2024"],
+        "test": lambda d: d.inflation_2024 < d.inflation_2022,
+    },
+    {
+        "id": "rate_below_3",
+        "statement": "Inflation below 3 percent in 2024",
+        "predicate": "inflation_2024 < 3",
+        "columns": ["inflation_2024"],
+        "test": lambda d: d.inflation_2024 < 3,
+    },
+]
+
+INCLUSION = ["inflation_2022", "inflation_2024", "cumulative_price_rise_pct"]
+
+# Summary statistics the text uses and no figure plots. Recorded with the method that
+# produced them, so a sentence quoting one can be checked rather than trusted.
+STATISTICS = [
+    {"id": "median_rise", "statement": "Median cumulative price rise, 2021 to 2024",
+     "column": "cumulative_price_rise_pct", "method": "median", "unit": "%"},
+    {"id": "min_rise", "statement": "Smallest cumulative price rise",
+     "column": "cumulative_price_rise_pct", "method": "min", "unit": "%"},
+    {"id": "max_rise", "statement": "Largest cumulative price rise",
+     "column": "cumulative_price_rise_pct", "method": "max", "unit": "%"},
+]
+
+# Economies the figures leave out and the text still names. A reader who sees 320.2 in
+# a footnote should be able to find where it came from; it is in the source file, not
+# in any chart.
+NAMED_OUTSIDE_THE_FIGURES = ["TUR", "ARG"]
 
 
 def main():
-    d = pd.read_csv(HERE / "wdi_prices_wide.csv")
-    complete = d.dropna(subset=["inflation_2022", "inflation_2024",
-                                "cumulative_price_rise_pct"])
+    source = HERE / SOURCE
+    raw = pd.read_csv(source)
+    complete = raw.dropna(subset=INCLUSION)
     n = len(complete)
-    rows = [
-        ("Consumer prices higher in 2024 than in 2021",
-         int((complete.cumulative_price_rise_pct > 0).sum())),
-        ("Inflation lower in 2024 than in 2022",
-         int((complete.inflation_2024 < complete.inflation_2022).sum())),
-        ("Inflation below 3 percent in 2024",
-         int((complete.inflation_2024 < 3).sum())),
-    ]
+    excluded = sorted(set(raw.economy) - set(complete.economy))
+
+    rows, derivations = [], []
+    for rule in RULES:
+        hit = complete[rule["test"](complete)]
+        rows.append((rule["statement"], len(hit)))
+        derivations.append({
+            "id": rule["id"],
+            "statement": rule["statement"],
+            "count": int(len(hit)),
+            "denominator": n,
+            "predicate": rule["predicate"],
+            "columns": rule["columns"],
+            "economies": sorted(hit.economy.tolist()),
+        })
+
     out = pd.DataFrame(rows, columns=["statement", "economies"])
     out["of"] = n
-    path = HERE / "how_many.csv"
-    out.to_csv(path, index=False, encoding="utf-8")
+    counts_path = HERE / "how_many.csv"
+    out.to_csv(counts_path, index=False, encoding="utf-8")
+
+    stats = []
+    for s in STATISTICS:
+        col = complete[s["column"]]
+        value = {"median": col.median, "min": col.min, "max": col.max}[s["method"]]()
+        stats.append({**s, "value": round(float(value), 2), "denominator": n,
+                      "statement": f"{s['statement']} ({s['method']} of "
+                                   f"{s['column']} over {n} economies)"})
+
+    outside = []
+    for iso in NAMED_OUTSIDE_THE_FIGURES:
+        row = raw[raw.iso3 == iso]
+        if row.empty:
+            continue
+        r = row.iloc[0]
+        outside.append({
+            "iso3": iso, "economy": str(r.economy),
+            "values": {c: (None if pd.isna(r[c]) else round(float(r[c]), 2))
+                       for c in INCLUSION},
+            "note": "Named in the text, left out of the figures.",
+        })
+
+    derivation = {
+        "schema": "erct-derivation/1",
+        "computed_here": True,
+        "note": ("Counted by this project from the economy-level file named below. "
+                 "These counts are not published by the World Bank."),
+        "source_file": SOURCE,
+        "source": ("World Bank, World Development Indicators "
+                   "(FP.CPI.TOTL.ZG, FP.CPI.TOTL), CC BY 4.0"),
+        "rows_in_source": int(len(raw)),
+        "denominator": n,
+        "inclusion": (f"An economy is counted only where all of {', '.join(INCLUSION)} "
+                      f"are present."),
+        "excluded_count": len(excluded),
+        "excluded": excluded,
+        "rules": derivations,
+        "statistics": stats,
+        "outside_the_figures": outside,
+    }
+    derivation_path = HERE / "how_many.derivation.json"
+    derivation_path.write_text(
+        json.dumps(derivation, indent=2, ensure_ascii=False), encoding="utf-8")
+
     print(out.to_string(index=False))
-    print(f"\n-> {path.name} ({n} economies with data for 2021, 2022 and 2024)")
+    print(f"\ndenominator {n} of {len(raw)} rows; {len(excluded)} excluded for missing "
+          f"values")
+    print(f"-> {counts_path.name}, {derivation_path.name}")
     return 0
 
 

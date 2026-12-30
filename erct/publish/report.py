@@ -91,7 +91,7 @@ def inline(s: str, claims=None, counter=None) -> str:
     if claims is not None:
         def swap(m):
             counter[0] += 1
-            text = m.group(2).strip()
+            text = m.group(3).strip()
             claim = claims.get(counter[0])
             return claim_span(text, claim) if claim else text
         s = ev_mod.CLAIM_PATTERN.sub(swap, s)
@@ -187,6 +187,27 @@ def markdown_to_html(body, figures, tables, sections, claims=None,
 
 # --- Figures ------------------------------------------------------------------------
 
+FIG_REF = re.compile(r"\[fig:([A-Za-z0-9_.-]+)\]")
+
+
+def resolve_figure_refs(text, numbers, strings):
+    """Turn `[fig:level]` into `Figure 3`, at the point where the numbers are known.
+
+    Figures are numbered by the order the piece places them, which is not the order
+    the brief defines them and changes whenever a figure moves. A sentence that writes
+    the number itself is correct until that happens and silently wrong afterwards,
+    which is how a note pointing at the rate chart came to say Figure 1.
+    """
+    def one(m):
+        key = m.group(1)
+        if key not in numbers:
+            raise KeyError(
+                f"a cross-reference points at figure {key!r}, which this piece does "
+                f"not place. It places: {', '.join(numbers)}")
+        return f"{strings['figure']} {numbers[key]}"
+    return FIG_REF.sub(one, text or "")
+
+
 def table_html(chart, number, strings, standalone=False):
     head, body = table_of(chart)
     caption = (f"{strings['table']} {number}. {html.escape(chart['title'])}" if standalone
@@ -245,7 +266,7 @@ def figure_html(chart, number, png_name, strings):
 
 def plain(s):
     """Word gets the sentence, not the claim markers around it."""
-    s = ev_mod.CLAIM_PATTERN.sub(lambda m: m.group(2).strip(), s)
+    s = ev_mod.CLAIM_PATTERN.sub(lambda m: m.group(3).strip(), s)
     return re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", r"\1 (\2)",
                   s.replace("**", "").replace("*", ""))
 
@@ -444,6 +465,12 @@ def build(brief_path, findings_files, out_dir, layout=None, lang=None, docx=True
     missing = [k for k in seen if k not in charts]
     if missing:
         raise KeyError(f"the brief refers to {missing}; available ids: {sorted(charts)}")
+
+    # Body text only. A figure's own caption travels with it into a story, a card and
+    # a slide deck, none of which number anything, so a caption that says "Figure 2"
+    # is wrong everywhere except the page it was written for. `erct chart` refuses
+    # one.
+    body = resolve_figure_refs(body, numbers, strings)
 
     static_figs = (layout or meta.get("layout", "editorial")) == "brief"
     pngs = {}

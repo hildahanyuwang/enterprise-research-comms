@@ -1,5 +1,5 @@
 ---
-title: Inflation came down almost everywhere. The price level came down nowhere.
+title: Inflation fell almost everywhere. Prices stayed above 2021 levels.
 standfirst: Across the 174 economies with consumer price data for 2021, 2022 and 2024,
   inflation was lower in 2024 than in 2022 in 155 of them, and below 3 percent in 87.
   In none of the 174 were consumer prices back to where they stood in 2021.
@@ -75,13 +75,14 @@ figures:
       - A falling inflation rate means prices are rising more slowly. It does not mean
         they are falling, and a return to the 2021 level would require sustained
         deflation.
-      - Turkiye, left out here for the same reason as in Figure 1, is 320.2 percent
+      - Turkiye, left out of the rate figures for the same reason, is 320.2 percent
         above its 2021 level. Argentina publishes no index for both years, so no
         cumulative figure can be computed for it.
 
   - id: how_many
     chart: barh
     file: data/how_many.csv
+    derivation: data/how_many.derivation.json
     category: statement
     value: economies
     decimals: 0
@@ -107,7 +108,7 @@ figures:
     unit: "%"
     decimals: 1
     sort: desc
-    title: The two G20 economies left out of Figure 1, on their own scale
+    title: The two G20 economies left out of the earlier figures, on their own scale
     subtitle: Annual consumer price inflation, percent, 2022 and 2024
     note:
       - Shown separately because a shared axis with the other seventeen would compress
@@ -143,7 +144,7 @@ products:
     figure: level
     sizes: [link, square, portrait]
     kicker: Prices, 2021 to 2024
-    title: Inflation came down almost everywhere. The price level came down nowhere.
+    title: Inflation fell almost everywhere. Prices stayed above 2021 levels.
     stats:
       - value: "155 of 174"
         label: economies where inflation was lower in 2024 than in 2022
@@ -171,9 +172,9 @@ the wrong way: a falling rate is often read as prices coming back down.
 
 The World Bank's World Development Indicators now carry consumer price data through
 2024 for 174 economies with a complete run from 2021. They give a plain answer.
-{{fell: Inflation was lower in 2024 than in 2022 in 155 of those 174 economies, and
+{{fell@how_many: Inflation was lower in 2024 than in 2022 in 155 of those 174 economies, and
 below 3 percent in 87 of them.}} On the second question the answer has no exceptions.
-{{level: In all 174, consumer prices in 2024 stood above their 2021 level.}}
+{{level@how_many: In all 174, consumer prices in 2024 stood above their 2021 level.}}
 
 [figure:how_many]
 
@@ -193,11 +194,11 @@ Set the same seventeen economies against their own 2021 prices and the picture i
 
 [figure:level]
 
-{{spread: Consumer prices in 2024 ranged from 2.4 percent above their 2021 level in
+{{spread@level: Consumer prices in 2024 ranged from 2.4 percent above their 2021 level in
 China to 30.6 percent above in Russia.}} Not one is below. For a household, the second
 figure is the one that describes the last three years: the shopping that cost 100 in
-2021 cost between 102 and 131 in 2024, and a rate falling back to 2 percent only means
-that number stops climbing quickly.
+2021 cost between 102 and 131 in 2024, and a falling rate only means that number
+stops climbing quickly.
 
 The two readings are not in conflict, and neither is wrong. They answer different
 questions. A central bank watching the rate has largely got what it was aiming at. A
@@ -214,9 +215,9 @@ their own scale instead.
 [figure:extremes]
 
 On the level, Turkiye's consumer price index in 2024 stood at 420.2 against a 2021 base
-of 100, which is the same statement as every row of Figure 2 and an order of magnitude
-larger. Argentina publishes no index for both of the years needed, so no cumulative
-comparison can be made for it at all: its rate is available and its level is not.
+of 100, which is the same statement as every row of [fig:level] and an order of
+magnitude larger. Argentina publishes no index for both of the years needed, so
+no cumulative comparison can be made for it at all: its rate is available and its level is not.
 
 ## Reading this data
 

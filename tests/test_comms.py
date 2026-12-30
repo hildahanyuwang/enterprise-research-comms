@@ -220,6 +220,82 @@ def t_story(tmp):
     assert "\"rates\"" in text and "\"level\"" in text
 
 
+@case("a wrong sentence in a story spec stops the build, not only the article")
+def t_product_prose(tmp):
+    from erct.comms import produce
+    (tmp / "data.csv").write_text(CSV, encoding="utf-8")
+    # The story names the figure its scene sits beside, and says something about it
+    # that the figure refutes. Before the check read product specs, this shipped.
+    (tmp / "story.json").write_text(json.dumps({
+        "id": "s", "scenes": [
+            {"heading": "Rates", "figure": "rates", "view": "dumbbell",
+             "text": ["Rates rose between 2022 and 2024 in every economy here."]}]}),
+        encoding="utf-8")
+    story_product = "\n".join(["  - type: story", "    file: story.json",
+                               "  - type: page"])
+    brief = BRIEF.replace("  - type: page", story_product)
+    (tmp / "S.md").write_text(brief, encoding="utf-8")
+    plan = Plan(tmp / "S.md")
+    manifest = produce.run(plan, tmp / "run", quiet=True)
+    assert not manifest["ok"], "a story scene the data refutes was published"
+    said = " ".join(manifest["check"]["issues"])
+    assert "[story/rates]" in said, said
+
+
+@case("a stat is checked together with the label that explains it")
+def t_stat_label(tmp):
+    from erct.comms._prose import product_prose
+    texts = product_prose({"type": "cards", "stats": [
+        {"value": "155", "total": 174,
+         "label": "economies where inflation was lower in 2024 than in 2022"}]},
+        tmp)
+    assert ("155 of 174 economies where inflation was lower in 2024 than in 2022",
+            None) in texts, texts
+
+
+@case("a cross-reference resolves to the number the piece gives that figure")
+def t_figure_refs(tmp):
+    from erct.comms import produce
+    (tmp / "data.csv").write_text(CSV, encoding="utf-8")
+    # The brief defines rates first and places it second. A sentence that wrote the
+    # number itself would say Figure 1 and point at the wrong chart.
+    body = "\n".join([
+        "[figure:level]",
+        "",
+        "{{a: Delta fell by 8 percentage points between 2022 and 2024, as "
+        "[fig:rates] shows.}}",
+        "",
+        "[figure:rates]",
+        "",
+        "{{b: The level rose by between 9.0 percent and 22.0 percent.}}",
+        "",
+    ])
+    brief = BRIEF.split("---\n", 2)
+    brief = "---\n" + brief[1] + "---\n\n" + body
+    (tmp / "R.md").write_text(brief, encoding="utf-8")
+    plan = Plan(tmp / "R.md")
+    manifest = produce.run(plan, tmp / "run", quiet=True)
+    assert manifest["ok"], manifest["stopped"] or manifest["check"]
+    page = (tmp / "run/products/article/index.html").read_text(encoding="utf-8")
+    assert "as Figure 2 shows" in page, re.findall(r"as Figure[^<]*", page)
+    assert "[fig:" not in page
+
+
+@case("a figure caption may not refer to a figure by number")
+def t_caption_refuses_a_number(tmp):
+    from erct.cli_chart import main as chart_main
+    (tmp / "data.csv").write_text(CSV, encoding="utf-8")
+    argv = [str(tmp / "data.csv"), "--chart", "barh", "--category", "economy",
+            "--value", "level_change", "--id", "x", "--out", str(tmp / "x"),
+            "--note", "Left out for the same reason as in Figure 1."]
+    try:
+        chart_main(argv)
+    except SystemExit as e:
+        assert "body text" in str(e.code), e.code
+        return
+    assert False, "a caption numbering a figure was accepted"
+
+
 def main():
     passed = 0
     for name, fn in CASES:

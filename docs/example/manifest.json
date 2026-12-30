@@ -1,23 +1,23 @@
 {
-  "title": "Inflation came down almost everywhere. The price level came down nowhere.",
+  "title": "Inflation fell almost everywhere. Prices stayed above 2021 levels.",
   "page": "index.html",
   "folder": "example",
   "files": [
     {
       "path": "assets/article/claims.json",
-      "bytes": 10482
+      "bytes": 7799
     },
     {
       "path": "assets/cards/card_link_1200x627.png",
-      "bytes": 60472
+      "bytes": 59131
     },
     {
       "path": "assets/cards/card_portrait_1080x1350.png",
-      "bytes": 84875
+      "bytes": 83533
     },
     {
       "path": "assets/cards/card_square_1080x1080.png",
-      "bytes": 75277
+      "bytes": 74193
     },
     {
       "path": "assets/cards/cards.json",
@@ -33,7 +33,7 @@
     },
     {
       "path": "assets/carousel/page_01_portrait_1080x1350.png",
-      "bytes": 91742
+      "bytes": 87052
     },
     {
       "path": "assets/carousel/page_02_portrait_1080x1350.png",
@@ -57,7 +57,7 @@
     },
     {
       "path": "assets/carousel/page_spec.json",
-      "bytes": 3212
+      "bytes": 3205
     },
     {
       "path": "assets/infographic/prices_portrait_1080x1350.png",
@@ -65,31 +65,31 @@
     },
     {
       "path": "assets/infographic/prices_poster_1200x1500.png",
-      "bytes": 362483
+      "bytes": 386618
     },
     {
       "path": "assets/infographic/prices_spec.json",
-      "bytes": 4390
+      "bytes": 4383
     },
     {
       "path": "assets/infographic/prices_square_1080x1080.png",
-      "bytes": 261392
+      "bytes": 255579
     },
     {
       "path": "documents/article/index.html",
-      "bytes": 55000
+      "bytes": 54925
     },
     {
       "path": "documents/article/report.docx",
-      "bytes": 806818
+      "bytes": 809568
     },
     {
       "path": "documents/article/report.pdf",
-      "bytes": 99654
+      "bytes": 99661
     },
     {
       "path": "documents/article/standalone.html",
-      "bytes": 1204566
+      "bytes": 1208119
     },
     {
       "path": "documents/infographic/prices_portrait.html",
@@ -97,39 +97,39 @@
     },
     {
       "path": "documents/infographic/prices_poster.html",
-      "bytes": 15048
+      "bytes": 15042
     },
     {
       "path": "documents/infographic/prices_square.html",
-      "bytes": 11888
+      "bytes": 11881
     },
     {
       "path": "documents/newsletter/newsletter.html",
-      "bytes": 120592
+      "bytes": 120578
     },
     {
       "path": "documents/newsletter/newsletter.txt",
-      "bytes": 1850
+      "bytes": 1836
     },
     {
       "path": "documents/newsletter/subject.txt",
-      "bytes": 73
+      "bytes": 66
     },
     {
       "path": "documents/preview/prices-social_preview.html",
-      "bytes": 2023692
+      "bytes": 2038597
     },
     {
       "path": "documents/slides/deck.pptx",
-      "bytes": 675775
+      "bytes": 677128
     },
     {
       "path": "documents/story/prices-story.html",
-      "bytes": 40903
+      "bytes": 48803
     },
     {
       "path": "documents/story/prices-story_print.pdf",
-      "bytes": 53476
+      "bytes": 53440
     },
     {
       "path": "figures/extremes.csv",
@@ -137,15 +137,15 @@
     },
     {
       "path": "figures/extremes.findings.json",
-      "bytes": 24069
+      "bytes": 24092
     },
     {
       "path": "figures/extremes.png",
-      "bytes": 142426
+      "bytes": 144793
     },
     {
       "path": "figures/extremes.svg",
-      "bytes": 10682
+      "bytes": 10693
     },
     {
       "path": "figures/how_many.csv",
@@ -153,7 +153,7 @@
     },
     {
       "path": "figures/how_many.findings.json",
-      "bytes": 3418
+      "bytes": 18890
     },
     {
       "path": "figures/how_many.png",
@@ -169,11 +169,11 @@
     },
     {
       "path": "figures/level.findings.json",
-      "bytes": 27166
+      "bytes": 27178
     },
     {
       "path": "figures/level.png",
-      "bytes": 307805
+      "bytes": 308159
     },
     {
       "path": "figures/level.svg",
@@ -185,7 +185,7 @@
     },
     {
       "path": "figures/path.findings.json",
-      "bytes": 27980
+      "bytes": 27992
     },
     {
       "path": "figures/path.png",
@@ -201,7 +201,7 @@
     },
     {
       "path": "figures/rates.findings.json",
-      "bytes": 26999
+      "bytes": 27011
     },
     {
       "path": "figures/rates.png",
@@ -213,8 +213,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 15616
+      "bytes": 15623
     }
   ],
-  "bytes": 8193756
+  "bytes": 8249503
 }

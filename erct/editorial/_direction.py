@@ -21,19 +21,29 @@ RISE = r"(?:rose|increased|grew|climbed|went up|higher|rise[sn]?)"
 FALL = r"(?:fell|declined|decreased|dropped|went down|lower|fall[sn]?)"
 
 
-def pairs(ev, hits, find_series):
+# "lower in 2024 than in 2022" compares the same two periods as "fell from 2022 to
+# 2024" and names them in the opposite order. Read by order of mention alone, the
+# sentence says values fell from 2024 to 2022, and the checker reports every correct
+# card label as contradicted.
+COMPARATIVE = re.compile(
+    rf"\b(?:{RISE}|{FALL})\b\s+(?:in|at|for)\b[^.]{{0,40}}?\bthan\b", re.I)
+
+
+def pairs(ev, hits, find_series, sent=""):
     """Every (chart, first series, second series) the sentence could be about.
 
     Kept in the order the sentence names them, so `between 2022 and 2024` is read as
-    2022 then 2024 whatever order the findings happen to store.
+    2022 then 2024 whatever order the findings happen to store, and reversed when the
+    sentence is a `lower in X than in Y` comparison, where Y comes first in time.
     """
+    reversed_order = bool(COMPARATIVE.search(sent))
     out = []
     for cid, chart in ev.charts.items():
         names = [str(s) for s in chart["series"]]
         named = [n for n in hits if n in names]
         if len(named) < 2:
             continue
-        s1, s2 = named[0], named[1]
+        s1, s2 = (named[1], named[0]) if reversed_order else (named[0], named[1])
         c1 = {cat: v for (c, s, cat), v in ev.values.items() if c == cid and s == s1}
         c2 = {cat: v for (c, s, cat), v in ev.values.items() if c == cid and s == s2}
         shared = set(c1) & set(c2)
@@ -52,7 +62,8 @@ def stated_counts(sent, word_number):
     alone swallows `in sixteen` whole, fails to parse it, and moves past the `sixteen`
     that would have parsed.
     """
-    out = [int(raw) for raw in re.findall(r"(?<![\w.])(\d+)(?![\d.%])", sent)]
+    out = [int(raw) for raw in re.findall(r"(?<![\w.])(\d+)(?![\d.%])", sent)
+           if not 1900 <= int(raw) <= 2100]     # "in 2024 than in 2022" counts nothing
     for raw in re.findall(r"[A-Za-z]+(?:-[A-Za-z]+)?", sent):
         n = word_number(raw.lower())
         if n is not None:
@@ -66,7 +77,7 @@ def check(sent, ev, issues, Issue, find_series, word_number):
     hits = find_series(sent, ev.series)
     if len(hits) < 2:
         return False
-    candidates = pairs(ev, hits, find_series)
+    candidates = pairs(ev, hits, find_series, sent)
     if not candidates:
         return False
 
@@ -90,6 +101,8 @@ def check(sent, ev, issues, Issue, find_series, word_number):
                                 "saying how many of each", sent))
             return True
         if _about_another_population(candidates, counts):
+            if _counted_elsewhere(ev, sent):
+                return False
             issues.append(Issue("warn", "needs a human", _other_population_message(
                 candidates, counts), sent))
             return True
@@ -116,6 +129,8 @@ def check(sent, ev, issues, Issue, find_series, word_number):
                                 f"{c['to']} in {c['chart']!r}", sent))
             return True
     if counts and _about_another_population(candidates, counts):
+        if _counted_elsewhere(ev, sent):
+            return False       # a derivation vouches for it; the count check will say so
         issues.append(Issue("warn", "needs a human",
                             _other_population_message(candidates, counts), sent))
         return True
@@ -141,6 +156,16 @@ def _about_another_population(candidates, counts):
     sizes |= {len(c["falling"]) for c in candidates}
     plausible = {n for n in counts if n > max(sizes)} if sizes else set(counts)
     return bool(plausible) and not (set(counts) & sizes)
+
+
+def _counted_elsewhere(ev, sent):
+    """True when a figure's derivation already accounts for every count stated.
+
+    Before derivations existed, a count no figure plotted could only be sent to a
+    person. Now it can be checked, and two verdicts on one sentence read as doubt.
+    """
+    from ._counts import resolves
+    return resolves(sent, ev)
 
 
 def _other_population_message(candidates, counts):

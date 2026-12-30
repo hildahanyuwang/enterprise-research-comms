@@ -30,6 +30,7 @@ from pathlib import Path
 
 from .contract import values_of
 from .editorial import linter
+from .editorial import _counts
 from .editorial.indicators import load_indicators
 
 CLAIM_PATTERN = linter.CLAIM_MARKS   # one definition, used by both
@@ -81,13 +82,14 @@ def extract(body: str):
     claims, n = [], 0
     for m in CLAIM_PATTERN.finditer(body):
         n += 1
-        claims.append({"id": m.group(1) or f"c{n}", "text": m.group(2).strip(),
-                       "span": m.span()})
+        named = [x for x in (m.group(2) or "").split(",") if x]
+        claims.append({"id": m.group(1) or f"c{n}", "figures": named,
+                       "text": m.group(3).strip(), "span": m.span()})
     return claims
 
 
 def strip_markers(body: str) -> str:
-    return CLAIM_PATTERN.sub(lambda m: m.group(2).strip(), body)
+    return CLAIM_PATTERN.sub(lambda m: m.group(3).strip(), body)
 
 
 def _survey_years(chart, source_meta):
@@ -109,8 +111,51 @@ def _coverage(chart):
     return f"{n} {plural.lower()} plotted" + (f"; {notes}" if notes else "")
 
 
-def _calculation(chart, issues):
+def _derived_count(chart, text):
+    """The counting rule a sentence invokes, written out so a reader can repeat it.
+
+    A figure of counts is not a figure of values: the number in the sentence was not
+    read off a bar, it was produced by applying a predicate to an economy-level file.
+    Reporting the largest bar minus the smallest, which is what the general case does,
+    describes arithmetic nobody performed.
+    """
+    d = chart.get("derivation") or {}
+    rules = d.get("rules") or []
+    if not rules:
+        return ""
+    # Which rules the sentence invokes, read the way the count checker reads them. A
+    # sentence that states two counts rests on two rules, and showing one of them is
+    # how the evidence panel came to describe a calculation the sentence never made.
+    said = [c for c, _ in _counts.stated(text)]
+    used = [r for n in said for r in rules if int(r["count"]) == n]
+    seen, chosen = set(), []
+    for r in used:
+        if r["id"] not in seen:
+            seen.add(r["id"])
+            chosen.append(r)
+    if not chosen:
+        return ""
+    where = (f"counted by this project from {d.get('source_file', 'the source file')}"
+             if d.get("computed_here") else "as published")
+    lines = []
+    for r in chosen:
+        cols = ", ".join(r.get("columns", []))
+        lines.append(f"{r['count']} of {r['denominator']} satisfy {r['predicate']}"
+                     + (f", reading {cols}" if cols else ""))
+    parts = ["; ".join(lines) + f" ({where})."]
+    if d.get("inclusion"):
+        parts.append(d["inclusion"])
+    if d.get("excluded_count"):
+        parts.append(f"{d['excluded_count']} of {d.get('rows_in_source', '?')} rows in "
+                     f"the source file are left out for missing values.")
+    return " ".join(parts)
+
+
+def _calculation(chart, issues, text=""):
     """What arithmetic, if any, the claim rests on, in words the reader can check."""
+    counted = _derived_count(chart, text)
+    if counted:
+        return counted
     for i in issues:
         if i.level == "info" and i.kind == "verified":
             return i.message
@@ -149,6 +194,15 @@ def build(brief_body: str, charts: dict, findings_files=None, registry=None) -> 
             if cid not in used and any(str(r["category"]).lower() in raw["text"].lower()
                                        for r in c["rows"]):
                 used.append(cid)
+        # An explicit binding wins. Word overlap is a fallback, and it was the reason
+        # a claim about 174 economies cited a chart of seventeen.
+        if raw.get("figures"):
+            unknown = [f for f in raw["figures"] if f not in charts]
+            if unknown:
+                raise KeyError(
+                    f"claim {raw['id']!r} names figure(s) {', '.join(unknown)}, which "
+                    f"this publication does not have. It has: {', '.join(charts)}")
+            used = list(raw["figures"])
         used = used or list(charts)[:1]
         chart = charts[used[0]]
         meta = chart.get("_source", {})
@@ -165,7 +219,7 @@ def build(brief_body: str, charts: dict, findings_files=None, registry=None) -> 
             survey_years=_survey_years(chart, meta),
             unit=chart.get("unit", ""),
             values={r["category"]: r["values"] for r in chart["rows"]},
-            calculation=_calculation(chart, issues),
+            calculation=_calculation(chart, issues, raw["text"]),
             source=meta.get("source", ""),
             access_date=meta.get("access_date", ""),
             coverage=_coverage(chart),

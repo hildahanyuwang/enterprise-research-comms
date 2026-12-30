@@ -147,6 +147,31 @@ class Evidence:
                     if a != b:
                         out.add(round(abs(a - b), d))
             out.add(float(len(col)))
+        out |= self.derived_numbers()
+        return out
+
+    def derived_numbers(self):
+        """Numbers a figure's derivation vouches for without plotting them.
+
+        A median over 174 economies, or the price rise in an economy a figure leaves
+        out, is as checkable as a bar: it was computed from the same file by a recorded
+        method. Treating it as unsupported pushed correct sentences into the error list,
+        and the way to clear that error would have been to delete the sentence.
+        """
+        out = set()
+        for chart in self.charts.values():
+            d = chart.get("derivation") or {}
+            for rule in d.get("rules", []):
+                out |= {float(rule["count"]), float(rule["denominator"]),
+                        float(rule["denominator"] - rule["count"])}
+            for stat in d.get("statistics", []):
+                if stat.get("value") is not None:
+                    out |= {round(float(stat["value"]), 6),
+                            round(float(stat["value"]), 1)}
+            for row in d.get("outside_the_figures", []):
+                for v in (row.get("values") or {}).values():
+                    if v is not None:
+                        out |= {round(float(v), 6), round(float(v), 1)}
         return out
 
 
@@ -210,7 +235,8 @@ def _find_series(text, names):
     return hits
 
 
-CLAIM_MARKS = re.compile(r"\{\{(?:([A-Za-z0-9_-]+):\s*)?(.+?)\}\}", re.S)
+CLAIM_MARKS = re.compile(
+    r"\{\{(?:([A-Za-z0-9_-]+)(?:@([A-Za-z0-9_,-]+))?:\s*)?(.+?)\}\}", re.S)
 
 
 def sentences(body: str):
@@ -222,7 +248,7 @@ def sentences(body: str):
     headings terminate, figure placeholders disappear, and claim markers are unwrapped
     before anything is read.
     """
-    body = CLAIM_MARKS.sub(lambda m: m.group(2), body)
+    body = CLAIM_MARKS.sub(lambda m: m.group(3), body)
     body = re.sub(r"\[(?:figure|table):[^\]]+\]", " ", body)
     body = re.sub(r"^\s*#{1,6}\s+(.*?)\s*$", lambda m: m.group(1).rstrip(".") + ".",
                   body, flags=re.M)
@@ -481,6 +507,15 @@ def check_relative_vs_pp(sent, ev, issues):
                                         f"{n:g} percent relative difference holds "
                                         f"between {a:g} and {b:g}", sent))
                     return True
+    # A figure does not have to plot a value for the value to be accounted for. The
+    # price rise in an economy a chart leaves out is in the derivation, with the
+    # column it came from, and sending it to a person would be asking for a second
+    # look at something already recorded.
+    if any(abs(n - k) < 0.051 for k in ev.derived_numbers()):
+        issues.append(Issue("info", "verified",
+                            f"{n:g} is a value the figure's derivation records",
+                            sent))
+        return True
     issues.append(Issue("warn", "needs a human",
                         f"a relative difference of {n:g} percent that the checker "
                         f"could not match to two values", sent))
@@ -516,6 +551,12 @@ def check_denominator(sent, ev, issues, registry):
                             f"{ind['denominator']}", sent))
         return True
     return False
+
+
+def check_counts(sent, ev, issues):
+    """`155 of those 174 economies`, against a figure's own derivation."""
+    from ._counts import check as run
+    return run(sent, ev, issues, Issue)
 
 
 def check_direction(sent, ev, issues):
@@ -568,7 +609,7 @@ def check_text(body: str, charts: dict, registry: dict | None = None) -> list[Is
         claimed = check_denominator(sent, ev, issues, registry)
         for check in (check_superlative_identity, check_superlative_entity,
                       check_range, check_gap, check_ratio, check_relative_vs_pp,
-                      check_direction):
+                      check_direction, check_counts):
             claimed = check(sent, ev, issues) or claimed
         check_numbers(sent, ev, issues, known)
         if not claimed and re.search(r"\d", sent) and re.search(

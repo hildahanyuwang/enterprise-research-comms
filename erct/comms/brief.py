@@ -23,7 +23,7 @@ FIGURE_KEYS = {
     "labels", "highlight", "benchmark", "reference", "reference_value", "series_labels", "title",
     "subtitle", "note", "finding", "limitation", "source", "access_date", "file",
     "sheet", "header_row", "width", "height", "dpi", "scale", "missing", "mode",
-    "weight", "min_n", "keep_codes", "total",
+    "weight", "min_n", "keep_codes", "derivation", "total",
 }
 REQUIRED_FIGURE = {"id", "category", "value"}
 
@@ -66,6 +66,12 @@ def _figure(raw, index, defaults, base_dir):
         raise BriefError(f"figure {fig['id']!r} reads {fig['file']}, which does not "
                          f"exist at {path}")
     fig["_path"] = path
+    if fig.get("derivation"):
+        d = (base_dir / str(fig["derivation"])).resolve()
+        if not d.exists():
+            raise BriefError(f"figure {fig['id']!r} names derivation "
+                             f"{fig['derivation']}, which does not exist at {d}")
+        fig["derivation"] = str(d)
     if isinstance(fig.get("value"), (list, tuple)):
         fig["value"] = ",".join(str(v) for v in fig["value"])
     if isinstance(fig.get("filter"), str):

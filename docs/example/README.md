@@ -1,4 +1,4 @@
-# Inflation came down almost everywhere. The price level came down nowhere.
+# Inflation fell almost everywhere. Prices stayed above 2021 levels.
 
 Open `index.html` for everything in this folder.
 

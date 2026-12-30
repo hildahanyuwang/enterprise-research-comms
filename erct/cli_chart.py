@@ -52,6 +52,9 @@ def build_parser():
     p.add_argument("--sort", choices=["desc", "asc", "category", "none"], default="desc")
     p.add_argument("--labels", choices=["auto", "all", "none"], default="auto")
     p.add_argument("--highlight")
+    p.add_argument("--derivation", metavar="FILE",
+                   help="a record of how the plotted counts were derived, carried into "
+                        "findings.json so a claim can show its own arithmetic")
     p.add_argument("--total", type=float, default=None,
                    help="shared denominator, drawn as a track behind each bar")
     p.add_argument("--series-label", action="append", default=[],
@@ -164,6 +167,18 @@ def main(argv=None):
                 seen.append(name)
         return "; ".join(seen[:5]) + ("" if len(seen) <= 5 else f" and {len(seen) - 5} more")
 
+    # A figure is numbered by the piece that places it, and the same figure goes into
+    # a story, a card and a slide deck that number nothing. A caption written against
+    # one of those numbers is wrong in all the other places the figure appears, so it
+    # belongs in the body text, where `[fig:id]` resolves to the right number.
+    for field, text in [("--title", args.title), ("--subtitle", args.subtitle),
+                        *[("--note", n) for n in args.note]]:
+        if text and ("[fig:" in text or re.search(r"\bFigure\s+\d", str(text))):
+            sys.exit(f"ERROR: {field} refers to a figure by number: {text!r}\n"
+                     f"       A figure's caption travels with it to products that do "
+                     f"not number figures.\n"
+                     f"       Put the cross-reference in the body text as [fig:id].")
+
     footer = []
     if args.source:
         footer.append(f"Source: {args.source}"
@@ -209,6 +224,13 @@ def main(argv=None):
     if args.mode == "micro":
         footer.append("Weighted estimates. Descriptive only: no significance testing.")
 
+    derivation = None
+    if args.derivation:
+        dpath = Path(args.derivation)
+        if not dpath.exists():
+            sys.exit(f"ERROR: --derivation {dpath} not found")
+        derivation = json.loads(dpath.read_text(encoding="utf-8"))
+
     chart_id = args.id or re.sub(r"[^A-Za-z0-9_-]", "_", out.name) or "chart"
     rows = []
     for cat in wide.index:
@@ -248,6 +270,7 @@ def main(argv=None):
         "highlight": args.highlight, "labels": args.labels, "height": args.height,
         "total": args.total,
         "rows": rows, "footer": footer, "reference": reference,
+        "derivation": derivation,
         "png": "chart.png", "svg": "chart.svg", "csv": "calculations.csv",
     }
 
