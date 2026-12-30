@@ -6,7 +6,6 @@ Open `index.html` for everything in this folder.
 - `assets/cards/`
 - `assets/carousel/`
 - `assets/infographic/`
-- `assets/story/`
 - `documents/article/`
 - `documents/infographic/`
 - `documents/newsletter/`

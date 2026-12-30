@@ -50,8 +50,13 @@ def _is_internal(path: Path) -> bool:
     return any(h in str(path) for h in HIDDEN)
 
 
-def gather(run_dir) -> dict:
-    """Every product file worth handing to someone, grouped by product."""
+def gather(run_dir, exclude=()) -> dict:
+    """Every product file worth handing to someone, grouped by product.
+
+    `exclude` holds substrings of the path relative to the products folder. It exists
+    for a publication that is a selection rather than everything: a portfolio, or a
+    folder sent to someone who should not be handed the working frames.
+    """
     run = Path(run_dir)
     products = run / "products"
     found = {}
@@ -59,7 +64,8 @@ def gather(run_dir) -> dict:
         return found
     for folder in sorted(p for p in products.iterdir() if p.is_dir()):
         files = [f for f in sorted(folder.rglob("*"))
-                 if f.is_file() and not _is_internal(f)]
+                 if f.is_file() and not _is_internal(f)
+                 and not any(s in f.relative_to(products).as_posix() for s in exclude)]
         if files:
             found[folder.name] = files
     return found
@@ -139,9 +145,11 @@ figcaption {{ margin-top: .5rem; font-size: .83rem; color: var(--muted);
   line-height: 1.5; }}
 figcaption b {{ color: var(--ink); font-weight: 700; }}
 .figrow {{ display: grid; gap: 1.6rem; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); }}
-.gallery {{ display: grid; gap: .9rem;
+/* `align-items: start` matters: a grid row stretches to its tallest item, and a
+   tinted link that stretches shows a block of empty colour under every short image. */
+.gallery {{ display: grid; gap: .9rem; align-items: start;
   grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }}
-.gallery a {{ display: block; border: 1px solid var(--rule); background: var(--tint); }}
+.gallery a {{ display: block; border: 1px solid var(--rule); background: var(--page); }}
 .gallery img {{ display: block; width: 100%; height: auto; }}
 .sourcebox {{ border-top: 2px solid var(--deep); padding-top: .9rem;
   font-size: .84rem; color: var(--ink-2); max-width: 78ch; }}
@@ -170,12 +178,22 @@ def _rel(path: Path, root: Path) -> str:
     return path.relative_to(root).as_posix()
 
 
+def _dimensions(path: Path) -> str:
+    """width and height attributes, so nothing reflows and nothing is stretched."""
+    try:
+        from PIL import Image
+        with Image.open(path) as im:
+            return f' width="{im.width}" height="{im.height}"'
+    except Exception:                                            # noqa: BLE001
+        return ""
+
+
 def _size(path: Path) -> str:
     n = path.stat().st_size
     return f"{n / 1_048_576:.1f} MB" if n >= 1_048_576 else f"{n / 1024:.0f} KB"
 
 
-def publication_page(plan, run_dir, out_dir=None) -> Path:
+def publication_page(plan, run_dir, out_dir=None, exclude=()) -> Path:
     """The page that shows what was made and opens each piece."""
     run = Path(run_dir)
     out = Path(out_dir or run / "publication")
@@ -186,7 +204,7 @@ def publication_page(plan, run_dir, out_dir=None) -> Path:
             shutil.rmtree(out / name, ignore_errors=True)
     out.mkdir(parents=True, exist_ok=True)
     figs = figures(run)
-    products = gather(run)
+    products = gather(run, exclude)
 
     parts = [f"<!DOCTYPE html>\n<html lang=\"{_e(plan.meta.get('language', 'en'))}\">",
              "<head><meta charset=\"utf-8\">",
@@ -226,7 +244,8 @@ def publication_page(plan, run_dir, out_dir=None) -> Path:
                     copied = _copy(f[key], out / "figures", f"{fid}{ext}")
                     links.append(f'<a href="{_rel(copied, out)}">{label}</a>')
             parts.append(
-                f'<figure><img src="{_rel(img, out)}" alt="{_e(f["title"])}">'
+                f'<figure><img src="{_rel(img, out)}" alt="{_e(f["title"])}"'
+                f'{_dimensions(img)}>'
                 f'<figcaption><b>{_e(f["title"])}</b>'
                 + (f'<br>{_e(f["subtitle"])}' if f["subtitle"] else "")
                 + "".join(f"<br>{_e(line)}" for line in f["footer"])
@@ -261,8 +280,10 @@ def publication_page(plan, run_dir, out_dir=None) -> Path:
             thumbs = []
             for f in imgs:
                 copied = _copy(f, out / "assets" / key)
-                thumbs.append(f'<a href="{_rel(copied, out)}">'
-                              f'<img src="{_rel(copied, out)}" alt="{_e(f.stem)}"></a>')
+                thumbs.append(
+                    f'<a href="{_rel(copied, out)}">'
+                    f'<img src="{_rel(copied, out)}" alt="{_e(f.stem)}"'
+                    f'{_dimensions(copied)} loading="lazy"></a>')
             galleries.append((heading, thumbs))
 
     if cards:
@@ -304,11 +325,11 @@ def publication_page(plan, run_dir, out_dir=None) -> Path:
     return page
 
 
-def assemble(plan, run_dir, out_dir=None) -> dict:
+def assemble(plan, run_dir, out_dir=None, exclude=()) -> dict:
     """Copy the products into a flat publication folder and index them."""
     run = Path(run_dir)
     out = Path(out_dir or run / "publication")
-    page = publication_page(plan, run, out)
+    page = publication_page(plan, run, out, exclude)
     files = sorted(p for p in out.rglob("*") if p.is_file())
     manifest = {
         "title": plan.title,

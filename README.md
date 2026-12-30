@@ -133,6 +133,18 @@ English is held to, the command reference, and a note on composition.
 - Average a missing-value code. It stops and tells you which codes it found.
 - Send anything anywhere. No account, no key, no external request at runtime.
 
+## The public page
+
+`docs/` is generated, not edited. `docs/featured.json` is an allowlist: a product
+reaches the page only by being named there, and one that is held back is named too,
+with the reason. The build checks that each held-back product was still produced, so
+"not shown" and "broken" cannot look the same.
+
+```bash
+python tools/build_site.py          # stage docs/ and write docs/index.html
+python tools/build_site.py --check  # verify the allowlist, write nothing
+```
+
 ## Tests
 
 ```bash

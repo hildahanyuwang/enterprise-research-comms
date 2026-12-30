@@ -1,47 +1,11 @@
 {
   "title": "Inflation came down almost everywhere. The price level came down nowhere.",
   "page": "index.html",
-  "folder": "publication",
+  "folder": "example",
   "files": [
     {
       "path": "assets/article/claims.json",
       "bytes": 10482
-    },
-    {
-      "path": "assets/article/extremes.csv",
-      "bytes": 114
-    },
-    {
-      "path": "assets/article/extremes.png",
-      "bytes": 142631
-    },
-    {
-      "path": "assets/article/how_many.csv",
-      "bytes": 216
-    },
-    {
-      "path": "assets/article/how_many.png",
-      "bytes": 135210
-    },
-    {
-      "path": "assets/article/level.csv",
-      "bytes": 556
-    },
-    {
-      "path": "assets/article/level.png",
-      "bytes": 308401
-    },
-    {
-      "path": "assets/article/rates.csv",
-      "bytes": 599
-    },
-    {
-      "path": "assets/article/rates.png",
-      "bytes": 277198
-    },
-    {
-      "path": "assets/cards/_contact.png",
-      "bytes": 65630
     },
     {
       "path": "assets/cards/card_link_1200x627.png",
@@ -66,10 +30,6 @@
     {
       "path": "assets/cards/chart.svg",
       "bytes": 13809
-    },
-    {
-      "path": "assets/carousel/_contact.png",
-      "bytes": 113869
     },
     {
       "path": "assets/carousel/page_01_portrait_1080x1350.png",
@@ -100,10 +60,6 @@
       "bytes": 3212
     },
     {
-      "path": "assets/infographic/_contact.png",
-      "bytes": 392683
-    },
-    {
       "path": "assets/infographic/prices_portrait_1080x1350.png",
       "bytes": 238524
     },
@@ -118,70 +74,6 @@
     {
       "path": "assets/infographic/prices_square_1080x1080.png",
       "bytes": 261392
-    },
-    {
-      "path": "assets/story/prices-story_1280_open.png",
-      "bytes": 243413
-    },
-    {
-      "path": "assets/story/prices-story_1280_scene01.png",
-      "bytes": 137561
-    },
-    {
-      "path": "assets/story/prices-story_1280_scene02.png",
-      "bytes": 136985
-    },
-    {
-      "path": "assets/story/prices-story_1280_scene03.png",
-      "bytes": 142403
-    },
-    {
-      "path": "assets/story/prices-story_1280_scene04.png",
-      "bytes": 159714
-    },
-    {
-      "path": "assets/story/prices-story_1280_scene05.png",
-      "bytes": 151312
-    },
-    {
-      "path": "assets/story/prices-story_1280_scene06.png",
-      "bytes": 70669
-    },
-    {
-      "path": "assets/story/prices-story_1280_scene07.png",
-      "bytes": 75925
-    },
-    {
-      "path": "assets/story/prices-story_420_open.png",
-      "bytes": 161520
-    },
-    {
-      "path": "assets/story/prices-story_420_scene01.png",
-      "bytes": 80794
-    },
-    {
-      "path": "assets/story/prices-story_420_scene02.png",
-      "bytes": 81459
-    },
-    {
-      "path": "assets/story/prices-story_420_scene03.png",
-      "bytes": 82464
-    },
-    {
-      "path": "assets/story/prices-story_420_scene04.png",
-      "bytes": 103804
-    },
-    {
-      "path": "assets/story/prices-story_420_scene05.png",
-      "bytes": 82522
-    },
-    {
-      "path": "assets/story/prices-story_420_scene06.png",
-      "bytes": 53427
-    },
-    {
-      "path": "assets/story/prices-story_420_scene07.png",
-      "bytes": 62616
     },
     {
       "path": "documents/article/index.html",
@@ -321,16 +213,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 18165
-    },
-    {
-      "path": "manifest.json",
-      "bytes": 7337
-    },
-    {
-      "path": "README.md",
-      "bytes": 594
+      "bytes": 15616
     }
   ],
-  "bytes": 11470928
+  "bytes": 8196753
 }

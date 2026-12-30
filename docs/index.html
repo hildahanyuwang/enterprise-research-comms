@@ -2,236 +2,243 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>Enterprise Research Communications Toolkit</title>
-<meta name="description" content="Research material in, finished publication out. An open-source workflow that computes findings once and produces an article, figures, an infographic, an interactive story, social assets and a newsletter from the same numbers.">
+<title>Inflation came down almost everywhere. The price level came down nowhere. — Enterprise Research Communications Toolkit</title>
+<meta name="description" content="Across the 174 economies with consumer price data for 2021, 2022 and 2024, inflation was lower in 2024 than in 2022 in 155 of them, and below 3 percent in 87. In none of the 174 we">
 <style>
-:root {
-  --page: #ffffff; --tint: #e8f2f9; --plane: #f4f6f8;
-  --rule: #d1d5d8; --ink: #1d2024; --ink-body: #333333; --ink-2: #4a4f55;
-  --muted: #6b7076; --deep: #0c2d4f; --mid: #15609f; --link: #0b5ea8;
-  --editorial: #c0391f;
+:root{
+  --page:#fff; --plane:#f5f7f9; --tint:#e8f2f9; --rule:#dcdfe2;
+  --ink:#1a1d21; --body:#333; --ink-2:#4a4f55; --muted:#6b7076;
+  --deep:#0c2d4f; --mid:#15609f; --nav:#1769ad; --link:#0b5ea8;
+  --tap:44px;
 }
-* { box-sizing: border-box; margin: 0; }
-body { background: var(--page); color: var(--ink-body);
-  font: 17px/1.62 "Open Sans","Segoe UI",system-ui,Arial,sans-serif;
-  -webkit-font-smoothing: antialiased; }
-a { color: var(--link); }
-code, pre { font-family: "Cascadia Mono",Consolas,"SF Mono",Menlo,monospace; }
-.wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.5rem; }
-header { background: var(--deep); color: #fff; padding: 4rem 0 3.2rem; }
-header .kicker { font-size: .72rem; letter-spacing: .19em; text-transform: uppercase;
-  font-weight: 700; color: rgba(255,255,255,.78); }
-header h1 { font-size: clamp(2rem, 1.2rem + 2.6vw, 3rem); line-height: 1.08;
-  letter-spacing: -.025em; font-weight: 700; margin: .5rem 0 .9rem; max-width: 20ch; }
-header p { font-size: 1.1rem; line-height: 1.45; color: rgba(255,255,255,.93);
-  max-width: 50ch; }
-header .links { margin-top: 1.8rem; display: flex; flex-wrap: wrap; gap: .6rem; }
-header .links a { display: inline-block; padding: .5rem 1rem; border-radius: 2px;
-  font-size: .88rem; font-weight: 700; text-decoration: none; }
-header .links a.primary { background: #fff; color: var(--deep); }
-header .links a.ghost { border: 1px solid rgba(255,255,255,.45); color: #fff; }
-main { padding: 3rem 0 4rem; }
-section { margin-bottom: 3.2rem; }
-h2 { font-size: 1.45rem; font-weight: 700; color: var(--ink); letter-spacing: -.012em;
-  border-bottom: 2px solid var(--deep); padding-bottom: .5rem; }
-h2 + p { margin-top: .9rem; }
-p { max-width: 68ch; margin-bottom: .9rem; }
-h3 { font-size: 1.05rem; color: var(--ink); margin: 1.4rem 0 .4rem; }
-pre { background: var(--plane); border-left: 3px solid var(--mid); padding: .9rem 1.1rem;
-  overflow-x: auto; font-size: .84rem; line-height: 1.6; margin: .9rem 0 1.2rem; }
-ul { margin: 0 0 1rem 1.2rem; }
-li { margin-bottom: .35rem; }
-.grid { display: grid; gap: 1.1rem; margin-top: 1.4rem;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
-.card { border: 1px solid var(--rule); border-top: 3px solid var(--mid);
-  padding: 1rem 1.1rem 1.2rem; }
-.card h3 { margin: 0 0 .35rem; font-size: 1rem; }
-.card p { font-size: .86rem; color: var(--muted); margin: 0 0 .6rem; }
-.card a { font-size: .86rem; font-weight: 700; }
-.shot { display: block; width: 100%; height: auto; border: 1px solid var(--rule);
-  margin-top: 1.2rem; }
-.two { display: grid; gap: 1.6rem; grid-template-columns: repeat(auto-fit, minmax(300px,1fr)); }
-.note { background: var(--tint); padding: 1rem 1.2rem; font-size: .88rem;
-  line-height: 1.55; color: var(--ink-2); }
-.note b { color: var(--ink); }
-table { border-collapse: collapse; width: 100%; font-size: .9rem; margin: .8rem 0 1rem; }
-th, td { text-align: left; padding: .45rem .6rem; border-bottom: 1px solid var(--rule);
-  vertical-align: top; }
-th { color: var(--ink); }
-footer { background: var(--deep); color: rgba(255,255,255,.8); padding: 2rem 0;
-  font-size: .82rem; }
-footer a { color: #cfe0f2; }
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--page);color:var(--body);
+  font:17px/1.65 "Open Sans","Segoe UI",system-ui,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased}
+a{color:var(--link)}
+img{max-width:100%}
+code,pre{font-family:"Cascadia Mono",Consolas,"SF Mono",Menlo,monospace}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.6rem}
+:focus-visible{outline:3px solid var(--nav);outline-offset:2px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:1rem;top:.5rem;z-index:20;background:#fff;color:var(--deep);
+  padding:.6rem 1rem;font-weight:700}
+
+.masthead{border-bottom:1px solid var(--rule)}
+.masthead .wrap{padding-top:1.1rem;padding-bottom:.95rem}
+.masthead b{font-size:1.05rem;color:var(--deep);letter-spacing:-.012em;font-weight:700}
+.navband{background:var(--nav);position:relative}
+.navband::after{content:"";position:absolute;right:0;top:0;bottom:0;width:2.2rem;
+  pointer-events:none;background:linear-gradient(90deg,rgba(23,105,173,0),var(--nav))}
+@media (min-width:860px){.navband::after{display:none}}
+.navband ul{display:flex;list-style:none;margin:0;padding:0;overflow-x:auto;
+  scrollbar-width:none}
+.navband ul::-webkit-scrollbar{display:none}
+.navband a{display:flex;align-items:center;min-height:var(--tap);padding:0 1.05rem;
+  color:#fff;text-decoration:none;font-size:.76rem;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.navband a[aria-current]{background:var(--deep)}
+.navband a:hover{background:rgba(0,0,0,.14)}
+
+.band{background:linear-gradient(100deg,var(--mid) 0%,var(--deep) 62%);color:#fff;
+  padding:4.2rem 0 3.8rem}
+.band .kicker{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;
+  font-weight:700;color:rgba(255,255,255,.76)}
+.band h1{font-size:clamp(1.85rem,1.1rem+2.6vw,3rem);line-height:1.08;
+  letter-spacing:-.026em;font-weight:700;margin:.7rem 0 1rem;max-width:19ch}
+.band .stand{font-size:clamp(1rem,.95rem+.3vw,1.1rem);line-height:1.52;
+  color:rgba(255,255,255,.94);max-width:52ch}
+.band .meta{margin-top:1.9rem;font-size:.79rem;color:rgba(255,255,255,.72)}
+.cta{margin-top:1.1rem;display:flex;flex-wrap:wrap;gap:.6rem}
+.cta a{display:inline-flex;align-items:center;justify-content:center;
+  min-height:var(--tap);padding:0 1.2rem;border-radius:2px;font-size:.87rem;
+  font-weight:700;text-decoration:none}
+.cta a.go{background:#fff;color:var(--deep)}
+.cta a.ghost{border:1px solid rgba(255,255,255,.5);color:#fff}
+
+.hero{background:var(--plane);padding:3rem 0 2.4rem;border-bottom:1px solid var(--rule)}
+.hero img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--rule)}
+.hero p{margin-top:.9rem;font-size:.78rem;line-height:1.5;color:var(--muted);max-width:76ch}
+
+main{padding:4rem 0 3.5rem}
+section{margin-bottom:4.5rem;scroll-margin-top:1rem}
+section:last-child{margin-bottom:1rem}
+h2{font-size:clamp(1.15rem,1.02rem+.4vw,1.28rem);font-weight:700;color:var(--ink);
+  letter-spacing:-.012em;border-bottom:2px solid var(--deep);padding-bottom:.5rem;
+  margin-bottom:1.8rem}
+p{max-width:66ch;margin-bottom:.9rem}
+
+.work{display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  align-items:start}
+.work article{display:flex;flex-direction:column}
+.work article.lead{grid-column:1/-1;flex-direction:row;gap:2.2rem;align-items:center}
+.work .shot{display:block;background:var(--plane);border:1px solid var(--rule);
+  overflow:hidden}
+.work article.lead .shot{flex:0 0 50%}
+.work .shot img{display:block;width:100%;height:100%;object-fit:cover;
+  object-position:top center}
+.work .text{padding:.95rem 0 0}
+.work article.lead .text{padding:0;flex:1}
+.work h3{font-size:1.02rem;font-weight:700;color:var(--ink);margin:0 0 .35rem;
+  line-height:1.3}
+.work article.lead h3{font-size:1.4rem;letter-spacing:-.014em;margin-bottom:.6rem}
+.work p{font-size:.88rem;line-height:1.55;color:var(--ink-2);margin:0 0 .6rem;
+  max-width:46ch}
+.work article.lead p{font-size:1rem;max-width:40ch}
+.work .open{display:inline-flex;align-items:center;min-height:2rem;font-size:.85rem;
+  font-weight:700;text-decoration:none}
+.work .open::after{content:" \2192";padding-left:.35em}
+
+.studio{display:flex;gap:1.6rem;align-items:center;flex-wrap:wrap;background:var(--tint);
+  border-left:4px solid var(--deep);padding:1.6rem 1.8rem}
+.studio p{flex:1 1 20rem;font-size:.97rem;color:var(--ink-2);margin:0;max-width:52ch}
+.studio a{display:inline-flex;align-items:center;justify-content:center;
+  min-height:var(--tap);padding:0 1.2rem;background:var(--deep);color:#fff;
+  font-size:.86rem;font-weight:700;text-decoration:none;border-radius:2px}
+
+pre{background:var(--plane);border-left:3px solid var(--mid);padding:.9rem 1.1rem;
+  overflow-x:auto;font-size:.83rem;line-height:1.6;margin:0}
+.cols{display:grid;gap:2.4rem;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));
+  align-items:start}
+.small{font-size:.85rem;color:var(--muted);margin-top:.8rem}
+.more{display:flex;flex-wrap:wrap;gap:.5rem}
+.more a{display:inline-flex;align-items:center;min-height:var(--tap);padding:0 1.05rem;
+  border:1px solid var(--rule);font-size:.85rem;text-decoration:none;color:var(--link);
+  background:#fff}
+details{margin-top:1.8rem;font-size:.85rem;color:var(--muted);max-width:70ch}
+details summary{cursor:pointer;color:var(--link);font-weight:700;min-height:2rem;
+  display:flex;align-items:center}
+details ul{margin:.7rem 0 0 1.1rem}
+details li{margin-bottom:.4rem}
+details b{color:var(--ink-2)}
+.notes{border-top:2px solid var(--deep);padding-top:1.1rem;font-size:.84rem;
+  line-height:1.62;color:var(--ink-2);max-width:74ch}
+.notes p{margin-bottom:.55rem;max-width:none}
+.notes b{color:var(--ink)}
+footer{background:var(--deep);color:rgba(255,255,255,.82);padding:2.2rem 0;font-size:.79rem}
+footer a{color:#cfe0f2}
+
+@media (max-width:860px){
+  .work article.lead{flex-direction:column;gap:1rem;align-items:stretch}
+  .work article.lead .shot{flex:none}
+  .work article.lead h3{font-size:1.1rem}
+  .work article.lead p{font-size:.88rem;max-width:46ch}
+  .work article.lead .text{padding:.95rem 0 0}
+}
+@media (max-width:620px){
+  body{font-size:16px}
+  .wrap{padding:0 1.15rem}
+  .band{padding:2.6rem 0 2.4rem}
+  .band h1{max-width:none}
+  .band .meta{margin-top:1.4rem}
+  .cta{display:grid;grid-template-columns:1fr;gap:.5rem}
+  .hero{padding:1.8rem 0 1.5rem}
+  main{padding:2.4rem 0 2.4rem}
+  section{margin-bottom:3rem}
+  h2{margin-bottom:1.3rem}
+  .work{gap:1.8rem}
+  .studio{padding:1.2rem 1.3rem;gap:1rem}
+  .studio a,.more a{width:100%;justify-content:center}
+}
+@media print{
+  .navband,.cta,.more,details{display:none}
+  .band{background:none;color:var(--ink)}
+  .band .kicker,.band .stand,.band .meta{color:var(--ink-2)}
+  footer{background:none;color:var(--muted)}
+  .work article{break-inside:avoid}
+}
 </style></head>
 <body>
-<header><div class="wrap">
-  <div class="kicker">Open source · MIT</div>
-  <h1>Research material in, finished publication out.</h1>
-  <p>A workflow that reads a dataset, computes the findings once, and produces an
-     article, figures, an editorial infographic, an interactive story,
-     carousel frames, social cards, a newsletter and a slide deck from the same
-     numbers.</p>
-  <div class="links">
-    <a class="primary" href="example/index.html">See what it produced</a>
-    <a class="ghost" href="example/documents/story/prices-story.html">Open the interactive story</a>
-    <a class="ghost" href="https://github.com/hildahanyuwang/enterprise-research-comms">Code on GitHub</a>
+<a class="skip" href="#work">Skip to the work</a>
+
+<div class="masthead"><div class="wrap"><b>Enterprise Research Communications Toolkit</b></div></div>
+<nav class="navband" aria-label="Sections"><div class="wrap" style="padding:0">
+  <ul><li><a href="#work" aria-current="page">The work</a></li><li><a href="#method">How it was made</a></li><li><a href="#all">Everything else</a></li><li><a href="https://github.com/hildahanyuwang/enterprise-research-comms">GitHub</a></li></ul>
+</div></nav>
+
+<div class="band"><div class="wrap">
+  <p class="kicker">World Development Indicators · 2021 to 2024</p>
+  <h1>Inflation came down almost everywhere. The price level came down nowhere.</h1>
+  <p class="stand">Across the 174 economies with consumer price data for 2021, 2022 and 2024, inflation was lower in 2024 than in 2022 in 155 of them, and below 3 percent in 87. In none of the 174 were consumer prices back to where they stood in 2021.</p>
+  <p class="meta">Hanyu Wang · 13 December 2026</p>
+  <div class="cta">
+    <a class="go" href="example/documents/story/prices-story.html">Open the interactive story</a>
+    <a class="ghost" href="https://studio.hanyuwang.work/">Communications Studio</a>
   </div>
-</div></header>
+</div></div>
+
+<div class="hero"><div class="wrap">
+  <picture><source media="(max-width: 620px)" srcset="thumbs/hero_narrow.png"><img src="example/figures/how_many.png" alt="Bar chart. Of the 174 economies with consumer price data for 2021, 2022 and 2024, consumer prices were higher in 2024 than in 2021 in all 174; inflation was lower in 2024 than in 2022 in 155; and inflation was below 3 percent in 2024 in 87." width="2250" height="947"></picture>
+  <p>World Bank, World Development Indicators (FP.CPI.TOTL.ZG, FP.CPI.TOTL), licensed CC BY 4.0, read through the public API on 13 December 2026.</p>
+</div></div>
 
 <main><div class="wrap">
 
-<section>
-  <h2>What it is</h2>
-  <p>Communicating research means producing the same finding in six shapes for six
-     audiences, and the usual failure is that the shapes drift apart. A number is
-     retyped into a slide, a figure is rebuilt for a newsletter, and by the time anyone
-     notices, three versions of one statistic are in public.</p>
-  <p>This package computes each figure once and writes it to a findings file. Every
-     product reads that file. A number that appears in five places was calculated in
-     one, and if the data changes they all change together or none of them do.</p>
-  <p>Before the Word file is written, the prose is checked back against the data.
-     Superlatives, ranges, directions, differences in percentage points and claims that
-     tie two indicators together are read out of the text and evaluated. A sentence the
-     data contradicts stops the build and names itself.</p>
-</section>
-
-<section>
-  <h2>The worked example on this site</h2>
-  <p>Everything under <a href="example/index.html">the example</a> was produced by one
-     command from one brief, in about forty-five seconds, from World Bank World
-     Development Indicators data retrieved through the public API. Nothing in it was
-     drawn or typed by hand.</p>
-  <div class="note">
-    <b>The finding.</b> Across the 174 economies with consumer price data for 2021,
-    2022 and 2024, inflation was lower in 2024 than in 2022 in 155 of them and below 3
-    percent in 87. In none of the 174 were consumer prices back to their 2021 level.
-    Inflation is a rate; the price level is a stock, and three years of coverage have
-    mostly reported the first.
-  </div>
-  <img class="shot" src="example/figures/how_many.png"
-       alt="Bar chart: of 174 economies, consumer prices were higher in 2024 than 2021 in 174, inflation was lower in 2024 than 2022 in 155, and inflation was below 3 percent in 2024 in 87.">
-  <div class="grid">
-    <div class="card"><h3>Interactive story</h3>
-      <p>One self-contained HTML file. Scrolling narrative, a graphic that reorganises
-         itself at each claim. No network, no framework, no build step.</p>
-      <a href="example/documents/story/prices-story.html">Open it</a></div>
-    <div class="card"><h3>Research article</h3>
-      <p>Six pages. HTML, Word and a print PDF, with the evidence behind each claim
-         openable on screen.</p>
-      <a href="example/documents/article/report.pdf">PDF</a> ·
-      <a href="example/documents/article/index.html">web</a></div>
-    <div class="card"><h3>Infographic</h3>
-      <p>A designed composition, laid out again for each size rather than rescaled.</p>
-      <a href="example/assets/infographic/prices_poster_1200x1500.png">Poster</a> ·
-      <a href="example/assets/infographic/prices_square_1080x1080.png">square</a> ·
-      <a href="example/assets/infographic/prices_portrait_1080x1350.png">portrait</a></div>
-    <div class="card"><h3>Carousel</h3>
-      <p>Six frames, one step of the argument each.</p>
-      <a href="example/assets/carousel/_contact.png">Contact sheet</a></div>
-    <div class="card"><h3>Social preview</h3>
-      <p>The cards, the carousel and the newsletter in feed-shaped frames, so the crop
-         and the first two lines can be judged before anything goes out. One file.</p>
-      <a href="example/documents/preview/prices-social_preview.html">Open it</a></div>
-    <div class="card"><h3>Newsletter</h3>
-      <p>An email edition in HTML and plain text, written from the same blocks rather
-         than stripped out of the markup.</p>
-      <a href="example/documents/newsletter/newsletter.html">HTML</a> ·
-      <a href="example/documents/newsletter/newsletter.txt">text</a></div>
+<section id="work">
+  <h2>The work</h2>
+  <div class="work">
+    <article class="lead"><a class="shot" style="aspect-ratio:2472/1540" href="example/documents/story/prices-story.html" tabindex="-1" aria-hidden="true"><img src="thumbs/story.png" alt="" width="2472" height="1540" loading="lazy"></a><div class="text"><h3>Interactive story</h3><p>Seven scenes. The graphic reorganises itself as the argument moves.</p><a class="open" href="example/documents/story/prices-story.html">Open</a></div></article>
+    <article><a class="shot" style="aspect-ratio:1904/1922" href="example/documents/article/standalone.html" tabindex="-1" aria-hidden="true"><img src="thumbs/article.png" alt="" width="1904" height="1922" loading="lazy"></a><div class="text"><h3>Research article</h3><p>The full piece, with the evidence behind each claim openable where it sits.</p><a class="open" href="example/documents/article/standalone.html">Open</a></div></article><article><a class="shot" style="aspect-ratio:2400/3000" href="example/assets/infographic/prices_poster_1200x1500.png" tabindex="-1" aria-hidden="true"><img src="example/assets/infographic/prices_poster_1200x1500.png" alt="" width="2400" height="3000" loading="lazy"></a><div class="text"><h3>Infographic, poster</h3><p>1200 × 1500. Every economy is one square.</p><a class="open" href="example/assets/infographic/prices_poster_1200x1500.png">Open</a></div></article><article><a class="shot" style="aspect-ratio:2160/2700" href="example/assets/infographic/prices_portrait_1080x1350.png" tabindex="-1" aria-hidden="true"><img src="example/assets/infographic/prices_portrait_1080x1350.png" alt="" width="2160" height="2700" loading="lazy"></a><div class="text"><h3>Infographic, portrait</h3><p>1080 × 1350. Composed again for a narrower canvas, not rescaled.</p><a class="open" href="example/assets/infographic/prices_portrait_1080x1350.png">Open</a></div></article>
   </div>
 </section>
 
-<section>
-  <h2>Run it yourself</h2>
-  <p>The example in this repository reproduces byte for byte: the data files it reads
-     are committed, so it runs without a network.</p>
-<pre>git clone https://github.com/hildahanyuwang/enterprise-research-comms
-cd enterprise-research-comms
-pip install -e ".[render]"
-python -m playwright install chromium
+<section id="studio">
+  <h2>Communications Studio</h2>
+  <div class="studio">
+    <p>One study, several audiences, with the evidence kept beside the products.</p>
+    <a href="https://studio.hanyuwang.work/">Open the studio</a>
+  </div>
+</section>
 
-cd examples/prices
+<section id="method">
+  <h2>How it was made</h2>
+  <div class="cols">
+    <div>
+      <p>One brief names the figures and the products. Each figure is computed once and
+         written to a findings file that every product reads, so no number is retyped.
+         The prose is checked against that file before anything is exported.</p>
+      <p>The figure above is drawn twice, once for this page and once for a narrow
+         column. A chart made wide and then scaled to a phone is not a small chart.</p>
+    </div>
+    <div>
+<pre>cd examples/prices
 python -m erct comms run PRODUCTION_BRIEF.md</pre>
-  <p>That writes <code>run/</code>, which records how each file was made, and
-     <code>publication/</code>, which is what you hand to someone. Refresh the data
-     first with <code>python data/fetch_wdi.py</code>.</p>
-
-  <h3>On your own material</h3>
-<pre>python -m erct comms inspect  &lt;folder&gt;      # what is in it, and what will break
-python -m erct comms propose  &lt;file&gt; --category C --value V
-python -m erct comms template               # a brief to fill in
-python -m erct comms run      PRODUCTION_BRIEF.md</pre>
-  <p><code>inspect</code> reports the structure and the traps: a header that is not on
-     row 1, values stored as text, a long-format sheet, mixed survey years, missing
-     codes. <code>propose</code> computes every comparison the table supports, with the
-     arithmetic already done, and deliberately does not rank them. Which one matters is
-     editorial work.</p>
-</section>
-
-<section>
-  <h2>With Claude Code</h2>
-  <p>The repository ships a skill. Install it, start Claude Code in a folder holding
-     research material, and ask in plain language for what you need.</p>
-<pre>python skills/install.py</pre>
-  <p>The skill reads the material, brings back candidate findings with their evidence,
-     agrees an editorial line with you, and then calls the commands above. It does not
-     compute values, draw charts or write HTML: those stay in tested code, where they
-     can be checked. The commands all work without it.</p>
-</section>
-
-<section>
-  <h2>What it does and does not do</h2>
-  <div class="two">
-    <div>
-      <h3>It does</h3>
-      <ul>
-        <li>Read xlsx, csv, PDF, Word and Markdown, and report what is in them</li>
-        <li>Nine chart forms, chosen from the comparison rather than from habit</li>
-        <li>Maps from a release record, on a public-domain basemap</li>
-        <li>Check prose against the data before anything is exported</li>
-        <li>Carry source and access date onto every figure</li>
-        <li>Keep the editable originals: SVG, CSV, HTML, the specs</li>
-      </ul>
-    </div>
-    <div>
-      <h3>It does not</h3>
-      <ul>
-        <li>Decide what the story is</li>
-        <li>Recompute a number after the analysis step</li>
-        <li>Fill a gap in the data with an estimate</li>
-        <li>Claim significance without standard errors</li>
-        <li>Send anything anywhere, or need an account or a key</li>
-      </ul>
+      <p class="small">Five figures, ten products, about forty-five seconds. The data
+         is committed, so it runs without a network.</p>
     </div>
   </div>
 </section>
 
+<section id="all">
+  <h2>Everything else</h2>
+  <div class="more">
+    <a href="example/index.html">Every file this run produced</a>
+    <a href="https://github.com/hildahanyuwang/enterprise-research-comms">Source and tests</a>
+    <a href="https://github.com/hildahanyuwang/enterprise-research-comms/blob/main/docs/THIRD_PARTY.md">Third-party audit</a>
+  </div>
+  <details>
+    <summary>Produced but not shown above</summary>
+    <ul><li><b>article pdf.</b> Pagination. Two seventeen-row figures each take a full page, leaving page 3 at 0.4 percent ink and page 6 at 0.4 percent. Featured again once the print layout is fixed.</li><li><b>infographic square.</b> Superseded. The portrait edition carries the same finding in a better composition.</li><li><b>cards.</b> Not reviewed.</li><li><b>carousel.</b> Not reviewed.</li><li><b>newsletter.</b> Not reviewed.</li><li><b>preview.</b> The platform frames are approximations drawn here, not real renderings, and should not be shown as if they were.</li><li><b>slides.</b> Not reviewed.</li></ul>
+  </details>
+</section>
+
 <section>
-  <h2>Sources and licences</h2>
-  <table>
-    <tr><th>This package</th><td>MIT. See <a href="https://github.com/hildahanyuwang/enterprise-research-comms/blob/main/LICENSE">LICENSE</a>.</td></tr>
-    <tr><th>Example data</th><td>World Bank, World Development Indicators
-      (FP.CPI.TOTL.ZG, FP.CPI.TOTL), licensed
-      <a href="https://datacatalog.worldbank.org/public-licenses">CC BY 4.0</a>, read
-      through the public API on 13 December 2026. The retrieval script, the exact API
-      calls and the access date are committed beside the data.</td></tr>
-    <tr><th>Basemap</th><td>Natural Earth 1:110m admin 0, public domain. Boundaries and
-      names are shown for illustrative purposes and do not imply any position on legal
-      status or territorial claims.</td></tr>
-    <tr><th>Dependencies</th><td>pandas, numpy, matplotlib, Jinja2, python-docx,
-      python-pptx, Pillow, PyYAML, and optionally Playwright and pypdfium2. All
-      permissive; the full audit is in
-      <a href="https://github.com/hildahanyuwang/enterprise-research-comms/blob/main/docs/THIRD_PARTY.md">docs/THIRD_PARTY.md</a>.</td></tr>
-    <tr><th>Fonts</th><td>None bundled. The stylesheets name Open Sans and fall back to
-      the system sans.</td></tr>
-  </table>
-  <p>No third-party text, figure or photograph is reproduced anywhere in this
-     repository. Published statistics are quoted as facts with attribution, and every
-     chart is drawn here from those values.</p>
+  <div class="notes">
+    <p><b>Source.</b> World Bank, World Development Indicators (FP.CPI.TOTL.ZG, FP.CPI.TOTL), licensed CC BY 4.0, read through the public API on 13 December 2026.</p>
+    <p><b>Method.</b> The consumer price index, published on a 2010 base, is rebased here to 2021 by division; both the published index and the rebased one are in the data file. An economy is counted only where 2021, 2022 and 2024 are all present.</p>
+    <p><b>Limits.</b> These are annual national consumer price indices compiled by statistical offices to their own methods, and the basket differs between them. No standard errors are published with these series, so no difference here is a test of significance.</p>
+    <p>Figures were drawn from the published values by the author. No third-party text,
+       figure or photograph is reproduced here. Maps use the Natural Earth 1:110m
+       basemap, public domain; boundaries and names do not imply any position on legal
+       status or territorial claims.</p>
+  </div>
 </section>
 
 </div></main>
 
 <footer><div class="wrap">
-  Enterprise Research Communications Toolkit · built and maintained by Hanyu Wang ·
+  Enterprise Research Communications Toolkit · Hanyu Wang ·
   <a href="https://github.com/hildahanyuwang/enterprise-research-comms">github.com/hildahanyuwang/enterprise-research-comms</a><br>
   An independent open-source project. Not affiliated with, endorsed by, or a publication
   of the World Bank Group or any other institution named as a data source.

@@ -1,0 +1,282 @@
+"""Build the public page from an allowlist.
+
+The toolkit's own `comms assemble` writes an index of everything a run produced. That
+is the right behaviour for someone who just ran it and wants their files. It is the
+wrong behaviour for a portfolio, where the question is not "what exists" but "what is
+worth someone's attention", and where a product added next month should not appear in
+public because it happened to build.
+
+So the public page is generated from `docs/featured.json` and nothing else. A product
+reaches the page by being named. One that is held back is named too, with the reason,
+and the build checks it was still produced: a product withheld and a product broken
+must not look the same from outside.
+
+    python tools/build_site.py            # stage docs/ and write docs/index.html
+    python tools/build_site.py --check    # verify the allowlist, write nothing
+    python tools/build_site.py --no-thumbs
+
+Thumbnails of the two HTML products are photographed with a local browser when one is
+available. Without it the committed thumbnails are kept, and the build says so.
+"""
+
+from __future__ import annotations
+
+import argparse
+import html
+import json
+import shutil
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+ROOT = Path(__file__).resolve().parents[1]
+DOCS = ROOT / "docs"
+PUBLICATION = ROOT / "examples/prices/publication"
+RUN_PRODUCTS = ROOT / "examples/prices/run/products"
+SPEC = DOCS / "featured.json"
+
+# Product folder names in the run, so `withheld` can be checked against reality.
+PRODUCT_DIR = {"article_pdf": "article", "infographic_square": "infographic",
+               "cards": "cards", "carousel": "carousel", "newsletter": "newsletter",
+               "preview": "preview", "slides": "slides"}
+
+
+def load_spec():
+    if not SPEC.exists():
+        sys.exit(f"ERROR: no allowlist at {SPEC}")
+    return json.loads(SPEC.read_text(encoding="utf-8"))
+
+
+# --- staging -------------------------------------------------------------------------
+
+def stage(spec, problems):
+    """Assemble the publication straight into docs/example, minus what is excluded.
+
+    Assembling with an exclusion list rather than copying everything and then deleting
+    means the catalogue page is generated against what is actually there. Deleting
+    afterwards leaves an index pointing at files that are gone.
+    """
+    from erct.comms.assemble import assemble
+    from erct.comms.brief import Plan
+
+    brief = ROOT / "examples/prices/PRODUCTION_BRIEF.md"
+    run = ROOT / "examples/prices/run"
+    if not (run / "products").exists():
+        problems.append(f"no run at {run}; `comms run` the example first")
+        return 0
+    dest = DOCS / "example"
+    shutil.rmtree(dest, ignore_errors=True)
+    manifest = assemble(Plan(brief), run, dest,
+                        exclude=tuple(spec.get("exclude_from_catalogue", [])))
+
+    # A fallback thumbnail for when no browser is available. It must not overwrite the
+    # framed shot, which is better and which `shoot_thumbs` owns.
+    frame = run / "products/story/prices-story_1280_scene04.png"
+    thumb = DOCS / "thumbs/story.png"
+    if frame.exists() and not thumb.exists():
+        thumb.parent.mkdir(exist_ok=True)
+        shutil.copy2(frame, thumb)
+    (DOCS / ".nojekyll").touch()
+    return len(manifest["files"])
+
+
+def render_hero_variants(spec, problems):
+    """A second rendering of the hero figure, composed for a narrow column.
+
+    A chart made for a 1280px page and then scaled to 358px is not a small chart; it is
+    an unreadable one. The findings file is the figure, so the figure can simply be
+    drawn again at the width it will be read at. That is the whole argument for keeping
+    numbers in a findings file rather than in an image.
+    """
+    fid = spec["case"]["hero"].get("findings")
+    if not fid:
+        return None
+    findings = ROOT / f"examples/prices/run/figures/{fid}/findings.json"
+    if not findings.exists():
+        problems.append(f"hero variant: no findings at {findings}")
+        return None
+    from erct.charts import static
+    from erct.contract import load_findings
+    chart = load_findings(findings)["charts"][0]
+    out = DOCS / "thumbs"
+    out.mkdir(exist_ok=True)
+    png, _svg = static.render(chart, out / "_hero_narrow", width=4.3, dpi=220)
+    target = out / "hero_narrow.png"
+    shutil.copy2(png, target)
+    shutil.rmtree(out / "_hero_narrow", ignore_errors=True)
+    return target
+
+
+def shoot_thumbs(spec, problems):
+    """Photograph the two HTML products, so a card shows the thing it opens."""
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        problems.append("Playwright is not installed; kept the committed thumbnails")
+        return []
+    # Framed on the content, not on the viewport. A screenshot of the whole window is
+    # mostly the margin either side of a reading column, which makes a thumbnail that
+    # shows almost nothing. Each entry names the element to frame and how much of it to
+    # take, in its own coordinates.
+    shots = [
+        ("article", DOCS / "example/documents/article/standalone.html",
+         {"scroll": 0, "frame": ".sheet", "take": 0.72, "pad": 0}),
+        # The union of the step that is lit and the graphic beside it. Framing the
+        # whole scrolly column instead catches the empty space the sticky graphic is
+        # centred in, which is most of the picture.
+        ("story", DOCS / "example/documents/story/prices-story.html",
+         {"scroll": 2750, "frame": ".step.on, .stage svg", "take": 1.0, "pad": 18}),
+    ]
+    out = DOCS / "thumbs"
+    out.mkdir(exist_ok=True)
+    written = []
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch()
+        for name, page_path, frame in shots:
+            if not page_path.exists():
+                problems.append(f"cannot photograph {name}: {page_path} is missing")
+                continue
+            ctx = browser.new_context(viewport={"width": 1280, "height": 1000},
+                                      device_scale_factor=2, color_scheme="light")
+            page = ctx.new_page()
+            page.goto(page_path.resolve().as_uri(), wait_until="load")
+            page.wait_for_timeout(1200)
+            if frame["scroll"]:
+                page.evaluate(f"window.scrollTo(0, {frame['scroll']})")
+                page.wait_for_timeout(1300)
+            box = page.evaluate(
+                "s => { const es = [...document.querySelectorAll(s)];"
+                " if (!es.length) return null;"
+                " const rs = es.map(e => e.getBoundingClientRect());"
+                " const x = Math.min(...rs.map(r => r.left));"
+                " const y = Math.min(...rs.map(r => r.top));"
+                " const r2 = Math.max(...rs.map(r => r.right));"
+                " const b2 = Math.max(...rs.map(r => r.bottom));"
+                " return {x, y, width: r2 - x, height: b2 - y}; }",
+                frame["frame"])
+            if not box:
+                problems.append(f"{name}: no element matching {frame['frame']!r}")
+                ctx.close()
+                continue
+            pad = frame["pad"]
+            vw, vh = 1280, 1000
+            clip = {
+                "x": max(0.0, box["x"] - pad),
+                "y": max(0.0, box["y"] - pad),
+                "width": min(box["width"] + pad * 2, vw - max(0.0, box["x"] - pad)),
+                "height": min(box["height"] * frame["take"] + pad * 2,
+                              vh - max(0.0, box["y"] - pad)),
+            }
+            page.screenshot(path=str(out / f"{name}.png"), clip=clip)
+            written.append(out / f"{name}.png")
+            ctx.close()
+        browser.close()
+    return written
+
+
+# --- checking ------------------------------------------------------------------------
+
+def check(spec, problems):
+    for item in spec["featured"]:
+        for key in ("href", "thumb"):
+            ref = item.get(key)
+            if not ref or ref.startswith("http"):
+                continue
+            if not (DOCS / ref).exists():
+                problems.append(f"featured {item['id']!r}: {key} {ref} does not exist")
+    for key in ("hero",):
+        ref = spec["case"][key]["src"]
+        if not (DOCS / ref).exists():
+            problems.append(f"case {key}: {ref} does not exist")
+    cat = spec["catalogue"]["href"]
+    if not (DOCS / cat).exists():
+        problems.append(f"catalogue: {cat} does not exist")
+
+    # A withheld product must still have been produced.
+    for name, reason in spec.get("withheld", {}).items():
+        folder = RUN_PRODUCTS / PRODUCT_DIR.get(name, name)
+        if not folder.exists() or not any(folder.iterdir()):
+            problems.append(
+                f"withheld {name!r} was not produced by the last run. Withheld means "
+                f"'made, not shown'. Fix the run or drop it from the allowlist.")
+        if not str(reason).strip():
+            problems.append(f"withheld {name!r} has no reason given")
+    return problems
+
+
+# --- the page ------------------------------------------------------------------------
+
+def _e(x):
+    return html.escape(str(x or ""))
+
+
+def _dim(rel):
+    """Real pixel size, so the browser reserves the right box and nothing is stretched."""
+    try:
+        from PIL import Image
+        with Image.open(DOCS / rel) as im:
+            return im.size
+    except Exception:                                            # noqa: BLE001
+        return None, None
+
+
+def _all_images(spec):
+    """Every image the page uses, so each can carry its real width and height."""
+    paths = [spec["case"]["hero"]["src"]]
+    paths += [f["thumb"] for f in spec["featured"]]
+    dims = {}
+    for rel in paths:
+        dims[rel] = _dim(rel)
+    return dims
+
+
+def render(spec):
+    import _page
+    held = "".join(f"<li><b>{_page.e(k.replace('_', ' '))}.</b> {_page.e(v)}</li>"
+                   for k, v in spec.get("withheld", {}).items())
+    return _page.render(spec, _all_images(spec), held)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--check", action="store_true", help="verify only, write nothing")
+    ap.add_argument("--no-thumbs", action="store_true", dest="no_thumbs")
+    a = ap.parse_args()
+
+    spec = load_spec()
+    problems = []
+
+    if not a.check:
+        copied = stage(spec, problems)
+        print(f"staged {copied} file(s) into docs/example")
+        if not a.no_thumbs:
+            for p in shoot_thumbs(spec, problems):
+                print(f"  thumbnail {p.relative_to(DOCS)}")
+            narrow = render_hero_variants(spec, problems)
+            if narrow:
+                print(f"  hero, narrow column {narrow.relative_to(DOCS)}")
+
+    check(spec, problems)
+
+    if problems:
+        print("\nproblems:")
+        for p in problems:
+            print(f"  ! {p}")
+        if any("does not exist" in p or "was not produced" in p for p in problems):
+            return 1
+
+    if not a.check:
+        page = render(spec)
+        (DOCS / "index.html").write_text(page, encoding="utf-8")
+        print(f"wrote docs/index.html ({len(page) / 1024:.0f} KB)")
+        print(f"featured: {', '.join(f['id'] for f in spec['featured'])}")
+        print(f"withheld: {', '.join(spec.get('withheld', {}))}")
+    else:
+        print("allowlist checks passed" if not problems else "allowlist has problems")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

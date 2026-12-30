@@ -1,0 +1,117 @@
+{
+  "_comment": [
+    "The allowlist for the public page. Nothing reaches docs/index.html unless it is",
+    "named here. A run that starts producing a new product does not get a place on the",
+    "page by existing; someone has to look at the output and add it.",
+    "",
+    "`withheld` is checked too: the build asserts each named product was still produced.",
+    "A product that is held back and a product that is broken must not look the same."
+  ],
+  "case": {
+    "kicker": "World Development Indicators · 2021 to 2024",
+    "headline": "Inflation came down almost everywhere. The price level came down nowhere.",
+    "standfirst": "Across the 174 economies with consumer price data for 2021, 2022 and 2024, inflation was lower in 2024 than in 2022 in 155 of them, and below 3 percent in 87. In none of the 174 were consumer prices back to where they stood in 2021.",
+    "byline": "Hanyu Wang",
+    "date": "13 December 2026",
+    "hero": {
+      "src": "example/figures/how_many.png",
+      "alt": "Bar chart. Of the 174 economies with consumer price data for 2021, 2022 and 2024, consumer prices were higher in 2024 than in 2021 in all 174; inflation was lower in 2024 than in 2022 in 155; and inflation was below 3 percent in 2024 in 87.",
+      "narrow": "thumbs/hero_narrow.png",
+      "findings": "how_many"
+    },
+    "source": "World Bank, World Development Indicators (FP.CPI.TOTL.ZG, FP.CPI.TOTL), licensed CC BY 4.0, read through the public API on 13 December 2026.",
+    "method": "The consumer price index, published on a 2010 base, is rebased here to 2021 by division; both the published index and the rebased one are in the data file. An economy is counted only where 2021, 2022 and 2024 are all present.",
+    "limits": "These are annual national consumer price indices compiled by statistical offices to their own methods, and the basket differs between them. No standard errors are published with these series, so no difference here is a test of significance."
+  },
+  "featured": [
+    {
+      "id": "story",
+      "label": "Interactive story",
+      "href": "example/documents/story/prices-story.html",
+      "blurb": "Seven scenes. The graphic reorganises itself as the argument moves.",
+      "thumb": "thumbs/story.png",
+      "primary": true
+    },
+    {
+      "id": "article_html",
+      "label": "Research article",
+      "href": "example/documents/article/standalone.html",
+      "blurb": "The full piece, with the evidence behind each claim openable where it sits.",
+      "thumb": "thumbs/article.png"
+    },
+    {
+      "id": "infographic_poster",
+      "label": "Infographic, poster",
+      "href": "example/assets/infographic/prices_poster_1200x1500.png",
+      "blurb": "1200 × 1500. Every economy is one square.",
+      "thumb": "example/assets/infographic/prices_poster_1200x1500.png"
+    },
+    {
+      "id": "infographic_portrait",
+      "label": "Infographic, portrait",
+      "href": "example/assets/infographic/prices_portrait_1080x1350.png",
+      "blurb": "1080 × 1350. Composed again for a narrower canvas, not rescaled.",
+      "thumb": "example/assets/infographic/prices_portrait_1080x1350.png"
+    }
+  ],
+  "studio": {
+    "label": "Communications Studio",
+    "href": "https://studio.hanyuwang.work/",
+    "blurb": "One study, several audiences, with the evidence kept beside the products."
+  },
+  "catalogue": {
+    "label": "Every file this run produced",
+    "href": "example/index.html",
+    "blurb": "Every file this run produced, including the products not shown above."
+  },
+  "withheld": {
+    "article_pdf": "Pagination. Two seventeen-row figures each take a full page, leaving page 3 at 0.4 percent ink and page 6 at 0.4 percent. Featured again once the print layout is fixed.",
+    "infographic_square": "Superseded. The portrait edition carries the same finding in a better composition.",
+    "cards": "Not reviewed.",
+    "carousel": "Not reviewed.",
+    "newsletter": "Not reviewed.",
+    "preview": "The platform frames are approximations drawn here, not real renderings, and should not be shown as if they were.",
+    "slides": "Not reviewed."
+  },
+  "exclude_from_catalogue": [
+    "story/prices-story_1280_",
+    "story/prices-story_420_",
+    "article/rates.",
+    "article/level.",
+    "article/how_many.",
+    "article/extremes.",
+    "_contact.png"
+  ],
+  "_exclude_note": [
+    "Substrings of each file's path inside the run's `products` folder. Removed from",
+    "the published snapshot, not from the toolkit: a local `comms run` still writes",
+    "every one of them.",
+    "",
+    "The story stills duplicate a story that is live and interactive on this site. The",
+    "article folder's chart copies duplicate the same PNGs already indexed under",
+    "`figures`. Contact sheets are a working aid, not a product."
+  ],
+  "site": {
+    "wordmark": "Enterprise Research Communications Toolkit",
+    "nav": [
+      {
+        "label": "The work",
+        "href": "#work",
+        "current": true
+      },
+      {
+        "label": "How it was made",
+        "href": "#method"
+      },
+      {
+        "label": "Everything else",
+        "href": "#all"
+      },
+      {
+        "label": "GitHub",
+        "href": "https://github.com/hildahanyuwang/enterprise-research-comms"
+      }
+    ],
+    "repo": "https://github.com/hildahanyuwang/enterprise-research-comms"
+  }
+}

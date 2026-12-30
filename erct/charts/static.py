@@ -25,6 +25,7 @@ from matplotlib.lines import Line2D
 from matplotlib.ticker import FuncFormatter, MaxNLocator
 
 from .. import palette as P
+from . import _labels
 
 SURFACE = P.PAGE
 
@@ -143,58 +144,49 @@ def _titled(chart):
 
 
 def _text_inches(text, size):
-    """How wide a string actually is in the figure font, in inches.
+    return _labels.text_inches(text, size, available_fonts())
 
-    Measured rather than estimated from a character count. A guess that is 10 per cent
-    low clips the longest label, and the clipping only shows up after the figure has
-    been placed in a document.
-    """
-    from matplotlib.font_manager import FontProperties
-    from matplotlib.textpath import TextPath
-    try:
-        path = TextPath((0, 0), str(text), size=size,
-                        prop=FontProperties(family=available_fonts(), size=size))
-        return path.get_extents().width / 72
-    except Exception:                                            # noqa: BLE001
-        return len(str(text)) * size * 0.55 / 72
+
+def _wrapped_lines(text, inches, size):
+    return _labels.wrapped_lines(text, inches, size, available_fonts())
+
+
+def _fit_labels(cats, width, size=None):
+    return _labels.fit(cats, width, size or P.TYPE["tick"], available_fonts())
 
 
 def _label_inches(cats, width, floor=1.4, cap=0.42):
     """Room for the longest category label, rather than a fixed guess.
 
     A fixed left margin clips "Consumer prices higher in 2024 than in 2021" and wastes
-    half the panel on "China". The cap stops one runaway label from squeezing the plot
-    into a strip; when it binds, the label is shortened rather than cut.
-    """
-    size = P.TYPE["tick"]
-    widest = max((_text_inches(c, size) for c in cats), default=0.0)
-    return min(max(widest + 0.22, floor), width * cap)
+    half the panel on "China"."""
+    return _labels.gutter_inches(cats, width, P.TYPE["tick"], available_fonts(),
+                                 floor=floor, cap=cap)
 
 
-def _fit_labels(cats, width, size=None):
-    """Category labels, shortened only if the widest cannot fit the capped margin."""
-    size = size or P.TYPE["tick"]
-    room = width * 0.42 - 0.22
-    out = []
-    for c in cats:
-        s = str(c)
-        if _text_inches(s, size) <= room:
-            out.append(s)
-            continue
-        while len(s) > 6 and _text_inches(s + "...", size) > room:
-            s = s[:-1]
-        out.append(s.rstrip() + "...")
-    return out
+def _row_pitch(cats, width, base):
+    return _labels.row_pitch(cats, width, P.TYPE["tick"], available_fonts(), base)
 
 
 def _frame(chart, plot_h, width, legend_rows=0):
     """Title block on top, footnotes at the bottom, plot in between. Inches throughout,
     so nothing collides when a title wraps or a footnote is added.
 
+    The title band is measured rather than assumed. At a narrow width a title wraps to
+    two or three lines, and a fixed band puts the subtitle underneath it.
+
     A figure rendered without a title keeps no room for one. Briefs and web pages set
     the caption in the page's own type, and the reserved band would read as a gap."""
     if _titled(chart):
-        top = (0.95 if chart.get("subtitle") else 0.66) + 0.26 * legend_rows
+        title_lines = _wrapped_lines(chart.get("title", ""), width - 0.2,
+                                     P.TYPE["figure_title"])
+        sub_lines = _wrapped_lines(chart.get("subtitle", ""), width - 0.2,
+                                   P.TYPE["figure_subtitle"])
+        top = (0.30
+               + title_lines * P.TYPE["figure_title"] * 1.32 / 72
+               + sub_lines * P.TYPE["figure_subtitle"] * 1.38 / 72
+               + (0.10 if sub_lines else 0.0)
+               + 0.26 * legend_rows)
     else:
         top = 0.12 + 0.26 * legend_rows
     bottom = 0.34 + 0.155 * len(_footer_lines(chart, width))
@@ -204,19 +196,26 @@ def _frame(chart, plot_h, width, legend_rows=0):
 
 def _legend_y(chart, fig):
     """Just under the title block, or at the top edge when there is no title block."""
-    h = fig.get_figheight()
+    h, w = fig.get_figheight(), fig.get_figwidth()
     if not _titled(chart):
         return 1 - 0.18 / h
-    return 1 - (0.76 if chart.get("subtitle") else 0.48) / h
+    lines = (_wrapped_lines(chart.get("title", ""), w - 0.2, P.TYPE["figure_title"])
+             * P.TYPE["figure_title"] * 1.32 / 72)
+    if chart.get("subtitle"):
+        lines += (_wrapped_lines(chart["subtitle"], w - 0.2, P.TYPE["figure_subtitle"])
+                  * P.TYPE["figure_subtitle"] * 1.38 / 72) + 0.08
+    return 1 - (0.26 + lines) / h
 
 
 def _title_and_footer(fig, chart, bottom):
-    h = fig.get_figheight()
+    h, w = fig.get_figheight(), fig.get_figwidth()
     y = 1 - 0.28 / h
     fig.text(0.02, y, chart["title"], ha="left", va="top", color=P.INK,
              fontsize=P.TYPE["figure_title"], fontweight="semibold", wrap=True)
     if chart.get("subtitle"):
-        fig.text(0.02, y - 0.30 / h, chart["subtitle"], ha="left", va="top",
+        lines = _wrapped_lines(chart["title"], w - 0.2, P.TYPE["figure_title"])
+        drop = max(0.30, lines * P.TYPE["figure_title"] * 1.32 / 72 + 0.04)
+        fig.text(0.02, y - drop / h, chart["subtitle"], ha="left", va="top",
                  color=P.INK_2, fontsize=P.TYPE["figure_subtitle"], wrap=True)
     fy = (bottom - 0.10) / h
     for line in _footer_lines(chart, fig.get_figwidth()):
@@ -259,7 +258,8 @@ def _bars(chart, width, horizontal):
     ncols = max(1, min(n_s, int((width - 0.3) // entry))) if n_s > 1 else 1
     rows_of_legend = -(-n_s // ncols) if n_s > 1 else 0
 
-    plot_h = (max(1.5, n_c * (0.52 if n_s == 1 else 0.28 * n_s + 0.22)) if horizontal
+    pitch = _row_pitch(cats, width, 1.0) if horizontal else 1.0
+    plot_h = (max(1.5, n_c * pitch * (0.52 if n_s == 1 else 0.28 * n_s + 0.22)) if horizontal
               else chart.get("height", 4.2))
     fig, top, bottom = _frame(chart, plot_h, width, rows_of_legend)
     left = (_label_inches(cats, width) if horizontal else 0.80) / width
@@ -303,7 +303,7 @@ def _bars(chart, width, horizontal):
                             fontsize=P.TYPE["value_label"], color=P.INK_2, zorder=4)
 
     if horizontal:
-        ax.set_yticks(range(n_c), cats)
+        ax.set_yticks(range(n_c), _fit_labels(cats, width))
         ax.invert_yaxis()
         ax.margins(x=0.16 if labelled else 0.04)
     else:
@@ -360,7 +360,7 @@ def _dumbbell(chart, width):
     left_s, right_s = series
     colors = [P.series_color(0), P.series_color(1)]
     n_c = len(cats)
-    plot_h = max(1.05, n_c * 0.52)
+    plot_h = max(1.05, n_c * _row_pitch(cats, width, 0.52))
     fig, top, bottom = _frame(chart, plot_h, width, 1)
     left = _label_inches(cats, width) / width
     ax = fig.add_axes([left, bottom / fig.get_figheight(),
@@ -404,7 +404,7 @@ def _dumbbell(chart, width):
                     va="center", fontsize=P.TYPE["value_label"],
                     color=P.ACCENT_MARK if on else P.INK_2,
                     fontweight="semibold" if on else "normal")
-    ax.set_yticks(range(n_c), cats)
+    ax.set_yticks(range(n_c), _fit_labels(cats, width))
     if focus is not None:
         for tick, c in zip(ax.get_yticklabels(), cats):
             if str(c) == str(focus):
@@ -429,7 +429,7 @@ def _dot(chart, width):
     cats, series, vals = matrix(chart)
     colors = [P.series_color(i) for i in range(len(series))]
     n_c = len(cats)
-    plot_h = max(1.05, n_c * 0.46)
+    plot_h = max(1.05, n_c * _row_pitch(cats, width, 0.46))
     fig, top, bottom = _frame(chart, plot_h, width, 1 if len(series) > 1 else 0)
     left = _label_inches(cats, width) / width
     ax = fig.add_axes([left, bottom / fig.get_figheight(),
@@ -449,7 +449,7 @@ def _dot(chart, width):
                 ax.annotate(fmt(v, chart["decimals"], chart["unit"]), (v, i),
                             xytext=(10, 0), textcoords="offset points", va="center",
                             fontsize=P.TYPE["value_label"], color=P.INK_2)
-    ax.set_yticks(range(n_c), cats)
+    ax.set_yticks(range(n_c), _fit_labels(cats, width))
     ax.set_ylim(n_c - 0.5, -0.5)
     _tidy(ax, True, chart["unit"], False, "x")
     ax.margins(x=0.14)
@@ -571,7 +571,8 @@ def _heatmap(chart, width):
     ax.set_xlim(0, len(series))
     ax.set_ylim(len(cats), 0)
     ax.set_xticks([j + 0.5 for j in range(len(series))], series)
-    ax.set_yticks([i + 0.5 for i in range(len(cats))], cats)
+    ax.set_yticks([i + 0.5 for i in range(len(cats))],
+                  _fit_labels(cats, width))
     ax.xaxis.set_ticks_position("top")
     ax.tick_params(axis="both", length=0, pad=6)
     ax.tick_params(axis="x", labelsize=8.8)
