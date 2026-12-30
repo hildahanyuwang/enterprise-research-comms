@@ -42,7 +42,16 @@ code,pre{font-family:"Cascadia Mono",Consolas,"SF Mono",Menlo,monospace}
 .navband a:hover{background:rgba(0,0,0,.14)}
 
 .band{background:linear-gradient(100deg,var(--mid) 0%,var(--deep) 62%);color:#fff;
-  padding:4.2rem 0 3.8rem}
+  padding:3.4rem 0 3.2rem}
+/* The finding and the figure it rests on, in the same view. A reader should not have
+   to scroll past a headline to find out whether anything stands behind it. */
+.band .inner{display:grid;gap:2.6rem;align-items:center}
+@media (min-width:980px){
+  .band .inner{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+  .band h1{max-width:none}
+}
+.band figure{margin:0;background:#fff;padding:1rem 1.1rem;border-radius:2px}
+.band figure img{display:block;width:100%;height:auto}
 .band .kicker{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;
   font-weight:700;color:rgba(255,255,255,.76)}
 .band h1{font-size:clamp(1.85rem,1.1rem+2.6vw,3rem);line-height:1.08;
@@ -88,11 +97,16 @@ p{max-width:66ch;margin-bottom:.9rem}
 .work article.lead p{font-size:1rem;max-width:40ch}
 .work .open{display:inline-flex;align-items:center;min-height:2rem;font-size:.85rem;
   font-weight:700;text-decoration:none}
+.work .open.alt{margin-left:1.3rem}
 .work .open::after{content:" \2192";padding-left:.35em}
 
-.studio{display:flex;gap:1.6rem;align-items:center;flex-wrap:wrap;background:var(--tint);
+.studio{display:flex;gap:1.8rem;align-items:center;flex-wrap:wrap;background:var(--tint);
   border-left:4px solid var(--deep);padding:1.6rem 1.8rem}
-.studio p{flex:1 1 20rem;font-size:.97rem;color:var(--ink-2);margin:0;max-width:52ch}
+.studio .studio-text{flex:1 1 16rem}
+.studio .shot{flex:1 1 min(34rem,100%);display:block;border:1px solid var(--rule);
+  background:#fff;overflow:hidden}
+.studio .shot img{display:block;width:100%;height:auto}
+.studio p{font-size:.97rem;color:var(--ink-2);margin:0 0 1rem;max-width:52ch}
 .studio a{display:inline-flex;align-items:center;justify-content:center;
   min-height:var(--tap);padding:0 1.2rem;background:var(--deep);color:#fff;
   font-size:.86rem;font-weight:700;text-decoration:none;border-radius:2px}
@@ -109,7 +123,8 @@ pre{background:var(--plane);border-left:3px solid var(--mid);padding:.9rem 1.1re
 details{margin-top:1.8rem;font-size:.85rem;color:var(--muted);max-width:70ch}
 details summary{cursor:pointer;color:var(--link);font-weight:700;min-height:2rem;
   display:flex;align-items:center}
-details ul{margin:.7rem 0 0 1.1rem}
+details p{margin:.7rem 0 0;max-width:none;color:var(--muted)}
+details ul{margin:.6rem 0 0 1.1rem}
 details li{margin-bottom:.4rem}
 details b{color:var(--ink-2)}
 .notes{border-top:2px solid var(--deep);padding-top:1.1rem;font-size:.84rem;
@@ -154,40 +169,43 @@ footer a{color:#cfe0f2}
 
 <div class="masthead"><div class="wrap"><b>Enterprise Research Communications Toolkit</b></div></div>
 <nav class="navband" aria-label="Sections"><div class="wrap" style="padding:0">
-  <ul><li><a href="#work" aria-current="page">The work</a></li><li><a href="#method">How it was made</a></li><li><a href="#all">Everything else</a></li><li><a href="https://github.com/hildahanyuwang/enterprise-research-comms">GitHub</a></li></ul>
+  <ul><li><a href="#work" aria-current="page">The work</a></li><li><a href="#method">How it was made</a></li><li><a href="#all">Technical archive</a></li><li><a href="https://github.com/hildahanyuwang/enterprise-research-comms">GitHub</a></li></ul>
 </div></nav>
 
-<div class="band"><div class="wrap">
-  <p class="kicker">World Development Indicators · 2021 to 2024</p>
-  <h1>Inflation fell almost everywhere. Prices stayed above 2021 levels.</h1>
-  <p class="stand">Across the 174 economies with consumer price data for 2021, 2022 and 2024, inflation was lower in 2024 than in 2022 in 155 of them, and below 3 percent in 87. In none of the 174 were consumer prices back to where they stood in 2021.</p>
-  <p class="meta">Hanyu Wang · 13 December 2026</p>
-  <div class="cta">
-    <a class="go" href="example/documents/story/prices-story.html">Open the interactive story</a>
-    <a class="ghost" href="https://studio.hanyuwang.work/">Communications Studio</a>
+<div class="band"><div class="wrap"><div class="inner">
+  <div>
+    <p class="kicker">World Development Indicators · 2021 to 2024</p>
+    <h1>Inflation fell almost everywhere. Prices stayed above 2021 levels.</h1>
+    <p class="stand">Across the 174 economies with consumer price data for 2021, 2022 and 2024, inflation was lower in 2024 than in 2022 in 155 of them, and below 3 percent in 87. In none of the 174 were consumer prices back to where they stood in 2021.</p>
+    <p class="meta">Hanyu Wang · 13 December 2026</p>
+    <div class="cta">
+      <a class="go" href="example/documents/story/prices-story.html">Open the interactive story</a>
+      <a class="ghost" href="https://studio.hanyuwang.work/">Communications Studio</a>
+    </div>
   </div>
-</div></div>
-
-<div class="hero"><div class="wrap">
-  <picture><source media="(max-width: 620px)" srcset="thumbs/hero_narrow.png"><img src="example/figures/how_many.png" alt="Bar chart. Of the 174 economies with consumer price data for 2021, 2022 and 2024, consumer prices were higher in 2024 than in 2021 in all 174; inflation was lower in 2024 than in 2022 in 155; and inflation was below 3 percent in 2024 in 87." width="2250" height="908"></picture>
-  <p>World Bank, World Development Indicators (FP.CPI.TOTL.ZG, FP.CPI.TOTL), licensed CC BY 4.0, read through the public API on 13 December 2026.</p>
-</div></div>
+  <figure>
+    <picture><source media="(max-width: 620px)" srcset="thumbs/hero_narrow.png"><img src="example/figures/how_many.png" alt="Bar chart. Of the 174 economies with consumer price data for 2021, 2022 and 2024, consumer prices were higher in 2024 than in 2021 in all 174; inflation was lower in 2024 than in 2022 in 155; and inflation was below 3 percent in 2024 in 87." width="2250" height="908"></picture>
+  </figure>
+</div></div></div>
 
 <main><div class="wrap">
 
 <section id="work">
   <h2>The work</h2>
   <div class="work">
-    <article class="lead"><a class="shot" style="aspect-ratio:2472/1540" href="example/documents/story/prices-story.html" tabindex="-1" aria-hidden="true"><img src="thumbs/story.png" alt="" width="2472" height="1540" loading="lazy"></a><div class="text"><h3>Interactive story</h3><p>Seven scenes. The graphic reorganises itself as the argument moves.</p><a class="open" href="example/documents/story/prices-story.html">Open</a></div></article>
-    <article><a class="shot" style="aspect-ratio:1904/1922" href="example/documents/article/standalone.html" tabindex="-1" aria-hidden="true"><img src="thumbs/article.png" alt="" width="1904" height="1922" loading="lazy"></a><div class="text"><h3>Research article</h3><p>The full piece, with the evidence behind each claim openable where it sits.</p><a class="open" href="example/documents/article/standalone.html">Open</a><a class="open alt" href="example/documents/article/report.pdf">PDF, 4 pages</a></div></article><article><a class="shot" style="aspect-ratio:2400/3008" href="example/assets/infographic/prices_poster_1200x1500.png" tabindex="-1" aria-hidden="true"><img src="example/assets/infographic/prices_poster_1200x1500.png" alt="" width="2400" height="3008" loading="lazy"></a><div class="text"><h3>Infographic, poster</h3><p>1200 × 1500. Every economy is one square.</p><a class="open" href="example/assets/infographic/prices_poster_1200x1500.png">Open</a></div></article><article><a class="shot" style="aspect-ratio:2160/2700" href="example/assets/infographic/prices_portrait_1080x1350.png" tabindex="-1" aria-hidden="true"><img src="example/assets/infographic/prices_portrait_1080x1350.png" alt="" width="2160" height="2700" loading="lazy"></a><div class="text"><h3>Infographic, portrait</h3><p>1080 × 1350. Composed again for a narrower canvas, not rescaled.</p><a class="open" href="example/assets/infographic/prices_portrait_1080x1350.png">Open</a></div></article>
+    <article class="lead"><a class="shot" style="aspect-ratio:2300/1762" href="example/documents/story/prices-story.html" tabindex="-1" aria-hidden="true"><img src="thumbs/story.png" alt="" width="2300" height="1762" loading="lazy"></a><div class="text"><h3>Interactive story</h3><p>Seven scenes. The graphic reorganises itself as the argument moves.</p><a class="open" href="example/documents/story/prices-story.html">Open</a></div></article>
+    <article><a class="shot" style="aspect-ratio:1904/1384" href="example/documents/article/standalone.html" tabindex="-1" aria-hidden="true"><img src="thumbs/article.png" alt="" width="1904" height="1384" loading="lazy"></a><div class="text"><h3>Research article</h3><p>The full piece, with the evidence behind each claim openable where it sits.</p><a class="open" href="example/documents/article/standalone.html">Open</a><a class="open alt" href="example/documents/article/report.pdf">PDF, 4 pages</a></div></article><article><a class="shot" style="aspect-ratio:2400/3008" href="example/assets/infographic/prices_poster_1200x1500.png" tabindex="-1" aria-hidden="true"><img src="example/assets/infographic/prices_poster_1200x1500.png" alt="" width="2400" height="3008" loading="lazy"></a><div class="text"><h3>Infographic, poster</h3><p>1200 × 1500. Every economy is one square.</p><a class="open" href="example/assets/infographic/prices_poster_1200x1500.png">Open</a></div></article><article><a class="shot" style="aspect-ratio:2160/2700" href="example/assets/infographic/prices_portrait_1080x1350.png" tabindex="-1" aria-hidden="true"><img src="example/assets/infographic/prices_portrait_1080x1350.png" alt="" width="2160" height="2700" loading="lazy"></a><div class="text"><h3>Infographic, portrait</h3><p>1080 × 1350. Composed again for a narrower canvas, not rescaled.</p><a class="open" href="example/assets/infographic/prices_portrait_1080x1350.png">Open</a></div></article>
   </div>
 </section>
 
 <section id="studio">
   <h2>Communications Studio</h2>
   <div class="studio">
-    <p>One study, several audiences, with the evidence kept beside the products.</p>
-    <a href="https://studio.hanyuwang.work/">Open the studio</a>
+    <a class="shot" href="https://studio.hanyuwang.work/" tabindex="-1" aria-hidden="true"><img src="thumbs/studio.png" alt="The Communications Studio in a browser: a workspace with a source-evidence panel beside a list of publications." loading="lazy"></a>
+    <div class="studio-text">
+      <p>One study, several audiences, with the evidence kept beside the products.</p>
+      <a href="https://studio.hanyuwang.work/">Open the studio</a>
+    </div>
   </div>
 </section>
 
@@ -204,22 +222,22 @@ footer a{color:#cfe0f2}
     <div>
 <pre>cd examples/prices
 python -m erct comms run PRODUCTION_BRIEF.md</pre>
-      <p class="small">Five figures, ten products, about forty-five seconds. The data
-         is committed, so it runs without a network.</p>
+      <p class="small">5 figures, 9 products, about 79 seconds. The data is committed, so it runs without a
+         network.</p>
     </div>
   </div>
 </section>
 
 <section id="all">
-  <h2>Everything else</h2>
+  <h2>Technical archive</h2>
   <div class="more">
     <a href="example/index.html">Every file this run produced</a>
     <a href="https://github.com/hildahanyuwang/enterprise-research-comms">Source and tests</a>
     <a href="https://github.com/hildahanyuwang/enterprise-research-comms/blob/main/docs/THIRD_PARTY.md">Third-party audit</a>
   </div>
   <details>
-    <summary>Produced but not shown above</summary>
-    <ul><li><b>infographic square.</b> Superseded. The portrait edition carries the same finding in a better composition.</li><li><b>cards.</b> Not reviewed.</li><li><b>carousel.</b> Not reviewed.</li><li><b>newsletter.</b> Not reviewed.</li><li><b>preview.</b> The platform frames are approximations drawn here, not real renderings, and should not be shown as if they were.</li><li><b>slides.</b> Not reviewed.</li></ul>
+    <summary>What this page leaves out, and why (6)</summary>
+    <ul><li><b>infographic square.</b> Superseded. The portrait edition carries the same finding in a better composition.</li><li><b>cards, carousel, newsletter, slides.</b> In the full catalogue.</li><li><b>preview.</b> The platform frames are approximations drawn here, not real renderings, and should not be shown as if they were.</li></ul>
   </details>
 </section>
 

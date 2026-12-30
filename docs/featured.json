@@ -61,7 +61,9 @@
   "studio": {
     "label": "Communications Studio",
     "href": "https://studio.hanyuwang.work/",
-    "blurb": "One study, several audiences, with the evidence kept beside the products."
+    "blurb": "One study, several audiences, with the evidence kept beside the products.",
+    "thumb": "thumbs/studio.png",
+    "alt": "The Communications Studio in a browser: a workspace with a source-evidence panel beside a list of publications."
   },
   "catalogue": {
     "label": "Every file this run produced",
@@ -70,11 +72,11 @@
   },
   "withheld": {
     "infographic_square": "Superseded. The portrait edition carries the same finding in a better composition.",
-    "cards": "Not reviewed.",
-    "carousel": "Not reviewed.",
-    "newsletter": "Not reviewed.",
+    "cards": "In the full catalogue.",
+    "carousel": "In the full catalogue.",
+    "newsletter": "In the full catalogue.",
     "preview": "The platform frames are approximations drawn here, not real renderings, and should not be shown as if they were.",
-    "slides": "Not reviewed."
+    "slides": "In the full catalogue."
   },
   "exclude_from_catalogue": [
     "story/prices-story_1280_",
@@ -107,7 +109,7 @@
         "href": "#method"
       },
       {
-        "label": "Everything else",
+        "label": "Technical archive",
         "href": "#all"
       },
       {

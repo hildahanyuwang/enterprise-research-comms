@@ -122,17 +122,22 @@ def shoot_thumbs(spec, problems):
     shots = [
         ("article", DOCS / "example/documents/article/standalone.html",
          {"scroll": 0, "frame": ".sheet", "take": 0.72, "pad": 0}),
-        # The union of the step that is lit and the graphic beside it. Framing the
-        # whole scrolly column instead catches the empty space the sticky graphic is
-        # centred in, which is most of the picture.
+        # The union of the step that is lit and the marks drawn beside it. Framing the
+        # svg element instead catches the empty space the sticky graphic is centred
+        # in, which is most of the picture; framing the marks catches the chart. The
+        # scene is the one that shows all 174 economies, because a dot grid beside a
+        # scrolling column is what this product is and a bar chart is not.
         ("story", DOCS / "example/documents/story/prices-story.html",
-         {"scroll": 2750, "frame": ".step.on, .stage svg", "take": 1.0, "pad": 18}),
+         {"scroll": 4023, "take": 1.0, "pad": 22,
+          "frame": ".step.on, .stage svg text, .stage svg circle, .stage svg rect, "
+                   ".stage svg path"}),
     ]
     out = DOCS / "thumbs"
     out.mkdir(exist_ok=True)
     written = []
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
+        written += shoot_studio(spec, browser, out, problems)
         for name, page_path, frame in shots:
             if not page_path.exists():
                 problems.append(f"cannot photograph {name}: {page_path} is missing")
@@ -145,15 +150,21 @@ def shoot_thumbs(spec, problems):
             if frame["scroll"]:
                 page.evaluate(f"window.scrollTo(0, {frame['scroll']})")
                 page.wait_for_timeout(1300)
+            # Only what is on screen. A sticky graphic is taller than the window, so
+            # its own rectangle starts above the top of it and the frame ends up
+            # mostly margin.
             box = page.evaluate(
-                "s => { const es = [...document.querySelectorAll(s)];"
-                " if (!es.length) return null;"
-                " const rs = es.map(e => e.getBoundingClientRect());"
-                " const x = Math.min(...rs.map(r => r.left));"
-                " const y = Math.min(...rs.map(r => r.top));"
-                " const r2 = Math.max(...rs.map(r => r.right));"
-                " const b2 = Math.max(...rs.map(r => r.bottom));"
-                " return {x, y, width: r2 - x, height: b2 - y}; }",
+                "s => { const vh = window.innerHeight, vw = window.innerWidth;"
+                " const rs = [...document.querySelectorAll(s)]"
+                "   .map(e => e.getBoundingClientRect())"
+                "   .filter(r => r.width > 1 && r.height > 1 && r.bottom > 0"
+                "                && r.top < vh && r.right > 0 && r.left < vw);"
+                " if (!rs.length) return null;"
+                " const x = Math.max(0, Math.min(...rs.map(r => r.left)));"
+                " const y = Math.max(0, Math.min(...rs.map(r => r.top)));"
+                " return {x, y,"
+                "   width: Math.min(vw, Math.max(...rs.map(r => r.right))) - x,"
+                "   height: Math.min(vh, Math.max(...rs.map(r => r.bottom))) - y}; }",
                 frame["frame"])
             if not box:
                 problems.append(f"{name}: no element matching {frame['frame']!r}")
@@ -173,6 +184,32 @@ def shoot_thumbs(spec, problems):
             ctx.close()
         browser.close()
     return written
+
+
+def shoot_studio(spec, browser, out, problems):
+    """Photograph the Studio as a visitor finds it, not as it is on this machine.
+
+    The card links to a running site. A picture taken from a local build would show
+    whatever is unpushed here, which is not what the link opens.
+    """
+    studio = spec.get("studio", {})
+    url, thumb = studio.get("href"), studio.get("thumb")
+    if not url or not thumb:
+        return []
+    ctx = browser.new_context(viewport={"width": 1180, "height": 800},
+                              device_scale_factor=2, color_scheme="light")
+    page = ctx.new_page()
+    try:
+        page.goto(url, wait_until="networkidle", timeout=25000)
+        page.wait_for_timeout(1800)
+        page.screenshot(path=str(DOCS / thumb), clip={"x": 0, "y": 0,
+                                                      "width": 1180, "height": 690})
+    except Exception as e:                                       # noqa: BLE001
+        problems.append(f"could not photograph the studio at {url}: {e}")
+        ctx.close()
+        return []
+    ctx.close()
+    return [DOCS / thumb]
 
 
 # --- checking ------------------------------------------------------------------------
@@ -231,11 +268,39 @@ def _all_images(spec):
     return dims
 
 
+MANIFEST = ROOT / "examples/prices/run/manifest.json"
+
+
+def run_facts():
+    """What the last run actually made, so the page does not have to be told.
+
+    The page said ten products and the brief asks for nine. A count kept by hand in
+    prose is a count that goes wrong the first time the brief changes.
+    """
+    if not MANIFEST.exists():
+        return {}
+    m = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    steps = m.get("steps", [])
+    return {
+        "figures": sum(1 for s in steps if s.get("kind") == "figure"),
+        "products": sum(1 for s in steps if s.get("kind") == "product"),
+        "seconds": round(m.get("seconds") or sum(s.get("seconds", 0) for s in steps)),
+    }
+
+
+def held_list(spec):
+    """Withheld products, grouped by reason. The same sentence four times is noise."""
+    import _page
+    groups = {}
+    for name, reason in spec.get("withheld", {}).items():
+        groups.setdefault(str(reason), []).append(name.replace("_", " "))
+    return "".join(f"<li><b>{_page.e(', '.join(names))}.</b> {_page.e(reason)}</li>"
+                   for reason, names in groups.items())
+
+
 def render(spec):
     import _page
-    held = "".join(f"<li><b>{_page.e(k.replace('_', ' '))}.</b> {_page.e(v)}</li>"
-                   for k, v in spec.get("withheld", {}).items())
-    return _page.render(spec, _all_images(spec), held)
+    return _page.render(spec, _all_images(spec), held_list(spec), run_facts())
 
 
 def main():

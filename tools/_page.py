@@ -59,7 +59,16 @@ code,pre{font-family:"Cascadia Mono",Consolas,"SF Mono",Menlo,monospace}
 .navband a:hover{background:rgba(0,0,0,.14)}
 
 .band{background:linear-gradient(100deg,var(--mid) 0%,var(--deep) 62%);color:#fff;
-  padding:4.2rem 0 3.8rem}
+  padding:3.4rem 0 3.2rem}
+/* The finding and the figure it rests on, in the same view. A reader should not have
+   to scroll past a headline to find out whether anything stands behind it. */
+.band .inner{display:grid;gap:2.6rem;align-items:center}
+@media (min-width:980px){
+  .band .inner{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+  .band h1{max-width:none}
+}
+.band figure{margin:0;background:#fff;padding:1rem 1.1rem;border-radius:2px}
+.band figure img{display:block;width:100%;height:auto}
 .band .kicker{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;
   font-weight:700;color:rgba(255,255,255,.76)}
 .band h1{font-size:clamp(1.85rem,1.1rem+2.6vw,3rem);line-height:1.08;
@@ -105,11 +114,16 @@ p{max-width:66ch;margin-bottom:.9rem}
 .work article.lead p{font-size:1rem;max-width:40ch}
 .work .open{display:inline-flex;align-items:center;min-height:2rem;font-size:.85rem;
   font-weight:700;text-decoration:none}
+.work .open.alt{margin-left:1.3rem}
 .work .open::after{content:" \\2192";padding-left:.35em}
 
-.studio{display:flex;gap:1.6rem;align-items:center;flex-wrap:wrap;background:var(--tint);
+.studio{display:flex;gap:1.8rem;align-items:center;flex-wrap:wrap;background:var(--tint);
   border-left:4px solid var(--deep);padding:1.6rem 1.8rem}
-.studio p{flex:1 1 20rem;font-size:.97rem;color:var(--ink-2);margin:0;max-width:52ch}
+.studio .studio-text{flex:1 1 16rem}
+.studio .shot{flex:1 1 min(34rem,100%);display:block;border:1px solid var(--rule);
+  background:#fff;overflow:hidden}
+.studio .shot img{display:block;width:100%;height:auto}
+.studio p{font-size:.97rem;color:var(--ink-2);margin:0 0 1rem;max-width:52ch}
 .studio a{display:inline-flex;align-items:center;justify-content:center;
   min-height:var(--tap);padding:0 1.2rem;background:var(--deep);color:#fff;
   font-size:.86rem;font-weight:700;text-decoration:none;border-radius:2px}
@@ -126,7 +140,8 @@ pre{background:var(--plane);border-left:3px solid var(--mid);padding:.9rem 1.1re
 details{margin-top:1.8rem;font-size:.85rem;color:var(--muted);max-width:70ch}
 details summary{cursor:pointer;color:var(--link);font-weight:700;min-height:2rem;
   display:flex;align-items:center}
-details ul{margin:.7rem 0 0 1.1rem}
+details p{margin:.7rem 0 0;max-width:none;color:var(--muted)}
+details ul{margin:.6rem 0 0 1.1rem}
 details li{margin-bottom:.4rem}
 details b{color:var(--ink-2)}
 .notes{border-top:2px solid var(--deep);padding-top:1.1rem;font-size:.84rem;
@@ -193,9 +208,17 @@ def nav(items):
         for n in items)
 
 
-def render(spec, dims, held_html):
+def render(spec, dims, held_html, run=None):
     case = spec["case"]
     site = spec["site"]
+    run = run or {}
+    made = (f"{run['figures']} figures, {run['products']} products, "
+            f"about {run['seconds']} seconds."
+            if run else "Five figures and every product in the brief.")
+    # No arithmetic here. Four cards and six held-back entries do not add up to the
+    # product count, because one infographic product makes three canvases and the
+    # article makes a page and a PDF. The run's own numbers are in "How it was made".
+    held_count = len(spec.get("withheld", {}))
     featured = spec["featured"]
     lead = next((f for f in featured if f.get("primary")), featured[0])
     rest = [f for f in featured if f is not lead]
@@ -209,6 +232,15 @@ def render(spec, dims, held_html):
     picture = (f'<picture><source media="(max-width: 620px)" '
                f'srcset="{e(hero["narrow"])}">{img}</picture>'
                if hero.get("narrow") else img)
+
+    # A link to a running interface is easier to trust when you can see it first.
+    sw, sh = dims.get(studio.get("thumb"), (None, None))
+    studio_shot = ""
+    if studio.get("thumb"):
+        size = f' width="{sw}" height="{sh}"' if sw else ""
+        studio_shot = (f'<a class="shot" href="{e(studio["href"])}" tabindex="-1" '
+                       f'aria-hidden="true"><img src="{e(studio["thumb"])}" '
+                       f'alt="{e(studio.get("alt", ""))}"{size} loading="lazy"></a>')
 
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
@@ -225,21 +257,21 @@ def render(spec, dims, held_html):
   <ul>{nav(site['nav'])}</ul>
 </div></nav>
 
-<div class="band"><div class="wrap">
-  <p class="kicker">{e(case['kicker'])}</p>
-  <h1>{e(case['headline'])}</h1>
-  <p class="stand">{e(case['standfirst'])}</p>
-  <p class="meta">{e(case['byline'])} · {e(case['date'])}</p>
-  <div class="cta">
-    <a class="go" href="{e(lead['href'])}">Open the {e(lead['label']).lower()}</a>
-    <a class="ghost" href="{e(studio['href'])}">{e(studio['label'])}</a>
+<div class="band"><div class="wrap"><div class="inner">
+  <div>
+    <p class="kicker">{e(case['kicker'])}</p>
+    <h1>{e(case['headline'])}</h1>
+    <p class="stand">{e(case['standfirst'])}</p>
+    <p class="meta">{e(case['byline'])} · {e(case['date'])}</p>
+    <div class="cta">
+      <a class="go" href="{e(lead['href'])}">Open the {e(lead['label']).lower()}</a>
+      <a class="ghost" href="{e(studio['href'])}">{e(studio['label'])}</a>
+    </div>
   </div>
-</div></div>
-
-<div class="hero"><div class="wrap">
-  {picture}
-  <p>{e(case['source'])}</p>
-</div></div>
+  <figure>
+    {picture}
+  </figure>
+</div></div></div>
 
 <main><div class="wrap">
 
@@ -254,8 +286,11 @@ def render(spec, dims, held_html):
 <section id="studio">
   <h2>{e(studio['label'])}</h2>
   <div class="studio">
-    <p>{e(studio['blurb'])}</p>
-    <a href="{e(studio['href'])}">Open the studio</a>
+    {studio_shot}
+    <div class="studio-text">
+      <p>{e(studio['blurb'])}</p>
+      <a href="{e(studio['href'])}">Open the studio</a>
+    </div>
   </div>
 </section>
 
@@ -272,21 +307,21 @@ def render(spec, dims, held_html):
     <div>
 <pre>cd examples/prices
 python -m erct comms run PRODUCTION_BRIEF.md</pre>
-      <p class="small">Five figures, ten products, about forty-five seconds. The data
-         is committed, so it runs without a network.</p>
+      <p class="small">{made} The data is committed, so it runs without a
+         network.</p>
     </div>
   </div>
 </section>
 
 <section id="all">
-  <h2>Everything else</h2>
+  <h2>Technical archive</h2>
   <div class="more">
     <a href="{e(cat['href'])}">{e(cat['label'])}</a>
     <a href="{e(repo)}">Source and tests</a>
     <a href="{e(repo)}/blob/main/docs/THIRD_PARTY.md">Third-party audit</a>
   </div>
   <details>
-    <summary>Produced but not shown above</summary>
+    <summary>What this page leaves out, and why ({held_count})</summary>
     <ul>{held_html}</ul>
   </details>
 </section>
