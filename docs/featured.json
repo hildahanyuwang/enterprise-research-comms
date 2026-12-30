@@ -37,7 +37,11 @@
       "label": "Research article",
       "href": "example/documents/article/standalone.html",
       "blurb": "The full piece, with the evidence behind each claim openable where it sits.",
-      "thumb": "thumbs/article.png"
+      "thumb": "thumbs/article.png",
+      "also": {
+        "label": "PDF, 4 pages",
+        "href": "example/documents/article/report.pdf"
+      }
     },
     {
       "id": "infographic_poster",
@@ -65,7 +69,6 @@
     "blurb": "Every file this run produced, including the products not shown above."
   },
   "withheld": {
-    "article_pdf": "Pagination. Two seventeen-row figures each take a full page, leaving page 3 at 0.4 percent ink and page 6 at 0.4 percent. Featured again once the print layout is fixed.",
     "infographic_square": "Superseded. The portrait edition carries the same finding in a better composition.",
     "cards": "Not reviewed.",
     "carousel": "Not reviewed.",

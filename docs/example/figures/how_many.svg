@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="540pt" height="227.52pt" viewBox="0 0 540 227.52" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="540pt" height="217.944pt" viewBox="0 0 540 217.944" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-14T11:27:26.276319</dc:date>
+    <dc:date>2026-12-29T22:49:44.311917</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -21,8 +21,8 @@
  </defs>
  <g id="figure_1">
   <g id="patch_1">
-   <path d="M 0 227.52 
-L 540 227.52 
+   <path d="M 0 217.944 
+L 540 217.944 
 L 540 0 
 L 0 0 
 z
@@ -30,108 +30,108 @@ z
   </g>
   <g id="axes_1">
    <g id="patch_2">
-    <path d="M 195.312234 180.72 
-L 518.4 180.72 
-L 518.4 68.4 
-L 195.312234 68.4 
+    <path d="M 195.312234 171.144 
+L 518.4 171.144 
+L 518.4 58.824 
+L 195.312234 58.824 
 z
 " style="fill: #ffffff"/>
    </g>
    <g id="patch_3">
-    <path d="M 195.312234 73.505455 
-L 473.83617 73.505455 
-L 473.83617 91.918569 
-L 195.312234 91.918569 
+    <path d="M 195.312234 63.929455 
+L 473.83617 63.929455 
+L 473.83617 82.342569 
+L 195.312234 82.342569 
 z
-" clip-path="url(#p7e41bfcad9)" style="fill: #e9ebed"/>
+" clip-path="url(#p34a3393501)" style="fill: #e9ebed"/>
    </g>
    <g id="patch_4">
-    <path d="M 195.312234 115.353443 
-L 473.83617 115.353443 
-L 473.83617 133.766557 
-L 195.312234 133.766557 
+    <path d="M 195.312234 105.777443 
+L 473.83617 105.777443 
+L 473.83617 124.190557 
+L 195.312234 124.190557 
 z
-" clip-path="url(#p7e41bfcad9)" style="fill: #e9ebed"/>
+" clip-path="url(#p34a3393501)" style="fill: #e9ebed"/>
    </g>
    <g id="patch_5">
-    <path d="M 195.312234 157.201431 
-L 473.83617 157.201431 
-L 473.83617 175.614545 
-L 195.312234 175.614545 
+    <path d="M 195.312234 147.625431 
+L 473.83617 147.625431 
+L 473.83617 166.038545 
+L 195.312234 166.038545 
 z
-" clip-path="url(#p7e41bfcad9)" style="fill: #e9ebed"/>
+" clip-path="url(#p34a3393501)" style="fill: #e9ebed"/>
    </g>
    <g id="matplotlib.axis_1"/>
    <g id="matplotlib.axis_2">
     <g id="ytick_1">
      <g id="line2d_1"/>
      <g id="text_1">
-      <text style="font-size: 9.2px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans'; text-anchor: end; fill: #4a4f55" x="189.312234" y="86.117449" transform="rotate(-0 189.312234 86.117449)">Consumer prices higher in 2024 than in 2021</text>
+      <text style="font-size: 9.2px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans'; text-anchor: end; fill: #4a4f55" x="189.312234" y="76.541449" transform="rotate(-0 189.312234 76.541449)">Consumer prices higher in 2024 than in 2021</text>
      </g>
     </g>
     <g id="ytick_2">
      <g id="line2d_2"/>
      <g id="text_2">
-      <text style="font-size: 9.2px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans'; text-anchor: end; fill: #4a4f55" x="189.312234" y="127.965437" transform="rotate(-0 189.312234 127.965437)">Inflation lower in 2024 than in 2022</text>
+      <text style="font-size: 9.2px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans'; text-anchor: end; fill: #4a4f55" x="189.312234" y="118.389437" transform="rotate(-0 189.312234 118.389437)">Inflation lower in 2024 than in 2022</text>
      </g>
     </g>
     <g id="ytick_3">
      <g id="line2d_3"/>
      <g id="text_3">
-      <text style="font-size: 9.2px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans'; text-anchor: end; fill: #4a4f55" x="189.312234" y="169.862301" transform="rotate(-0 189.312234 169.862301)">Inflation below 3 percent in 2024</text>
+      <text style="font-size: 9.2px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans'; text-anchor: end; fill: #4a4f55" x="189.312234" y="160.286301" transform="rotate(-0 189.312234 160.286301)">Inflation below 3 percent in 2024</text>
      </g>
     </g>
    </g>
    <g id="patch_6">
-    <path d="M 195.312234 73.505455 
-L 473.83617 73.505455 
-L 473.83617 91.918569 
-L 195.312234 91.918569 
+    <path d="M 195.312234 63.929455 
+L 473.83617 63.929455 
+L 473.83617 82.342569 
+L 195.312234 82.342569 
 z
-" clip-path="url(#p7e41bfcad9)" style="fill: #2a78d6"/>
+" clip-path="url(#p34a3393501)" style="fill: #2a78d6"/>
    </g>
    <g id="patch_7">
-    <path d="M 195.312234 115.353443 
-L 443.422637 115.353443 
-L 443.422637 133.766557 
-L 195.312234 133.766557 
+    <path d="M 195.312234 105.777443 
+L 443.422637 105.777443 
+L 443.422637 124.190557 
+L 195.312234 124.190557 
 z
-" clip-path="url(#p7e41bfcad9)" style="fill: #2a78d6"/>
+" clip-path="url(#p34a3393501)" style="fill: #2a78d6"/>
    </g>
    <g id="patch_8">
-    <path d="M 195.312234 157.201431 
-L 334.574202 157.201431 
-L 334.574202 175.614545 
-L 195.312234 175.614545 
+    <path d="M 195.312234 147.625431 
+L 334.574202 147.625431 
+L 334.574202 166.038545 
+L 195.312234 166.038545 
 z
-" clip-path="url(#p7e41bfcad9)" style="fill: #2a78d6"/>
+" clip-path="url(#p34a3393501)" style="fill: #2a78d6"/>
    </g>
    <g id="text_4">
-    <text style="font-size: 9.4px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans'; text-anchor: start; fill: #4a4f55" x="473.83617" y="85.110481" transform="rotate(-0 473.83617 85.110481)">  174</text>
+    <text style="font-size: 9.4px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans'; text-anchor: start; fill: #4a4f55" x="473.83617" y="75.534481" transform="rotate(-0 473.83617 75.534481)">  174</text>
    </g>
    <g id="text_5">
-    <text style="font-size: 9.4px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans'; text-anchor: start; fill: #4a4f55" x="443.422637" y="126.958469" transform="rotate(-0 443.422637 126.958469)">  155</text>
+    <text style="font-size: 9.4px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans'; text-anchor: start; fill: #4a4f55" x="443.422637" y="117.382469" transform="rotate(-0 443.422637 117.382469)">  155</text>
    </g>
    <g id="text_6">
-    <text style="font-size: 9.4px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans'; text-anchor: start; fill: #4a4f55" x="334.574202" y="168.806457" transform="rotate(-0 334.574202 168.806457)">  87</text>
+    <text style="font-size: 9.4px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans'; text-anchor: start; fill: #4a4f55" x="334.574202" y="159.230457" transform="rotate(-0 334.574202 159.230457)">  87</text>
    </g>
   </g>
   <g id="text_7">
    <text style="font-weight: 600; font-size: 12.5px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans'; text-anchor: start; fill: #1d2024" x="10.8" y="29.413906" transform="rotate(-0 10.8 29.413906)">Out of 174 economies, the rate fell in 155 and the level fell in none</text>
   </g>
   <g id="text_8">
-   <text style="font-size: 9.8px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans'; text-anchor: start; fill: #4a4f55" x="10.8" y="49.119188" transform="rotate(-0 10.8 49.119188)">Number of economies, of the 174 with consumer price data for 2021, 2022 and 2024</text>
+   <text style="font-size: 9.8px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans'; text-anchor: start; fill: #4a4f55" x="10.8" y="49.119187" transform="rotate(-0 10.8 49.119187)">Number of economies, of the 174 with consumer price data for 2021, 2022 and 2024</text>
   </g>
   <g id="text_9">
-   <text style="font-size: 8px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans'; text-anchor: start; fill: #6b7076" x="10.8" y="205.0025" transform="rotate(-0 10.8 205.0025)">Source: World Bank, World Development Indicators (FP.CPI.TOTL.ZG, FP.CPI.TOTL), CC BY 4.0 (accessed 2026-12-13)</text>
+   <text style="font-size: 8px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans'; text-anchor: start; fill: #6b7076" x="10.8" y="195.4265" transform="rotate(-0 10.8 195.4265)">Source: World Bank, World Development Indicators (FP.CPI.TOTL.ZG, FP.CPI.TOTL), CC BY 4.0 (accessed 2026-12-13)</text>
   </g>
   <g id="text_10">
-   <text style="font-size: 8px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans'; text-anchor: start; fill: #6b7076" x="10.8" y="216.2475" transform="rotate(-0 10.8 216.2475)">Each row counts a different thing. The first is a price level over three years, the other two a rate in a single year.</text>
+   <text style="font-size: 8px; font-family: 'Segoe UI', 'Arial', 'DejaVu Sans'; text-anchor: start; fill: #6b7076" x="10.8" y="206.6715" transform="rotate(-0 10.8 206.6715)">Each row counts a different thing. The first is a price level over three years, the other two a rate in a single year.</text>
   </g>
  </g>
  <defs>
-  <clipPath id="p7e41bfcad9">
-   <rect x="195.312234" y="68.4" width="323.087766" height="112.32"/>
+  <clipPath id="p34a3393501">
+   <rect x="195.312234" y="58.824" width="323.087766" height="112.32"/>
   </clipPath>
  </defs>
 </svg>

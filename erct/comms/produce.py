@@ -175,6 +175,13 @@ def run(plan, out_dir, *, force=False, only=None, quiet=False) -> dict:
 
     # --- products ---------------------------------------------------------------
     wanted = set(only) if only else None
+    if wanted:
+        # Silently producing nothing is the worst answer to a typo, or to a product
+        # that was removed from the brief since the command was last used.
+        missing = sorted(wanted - {p["type"] for p in plan.products})
+        if missing:
+            say(f"  not in this brief: {', '.join(missing)}. It asks for "
+                f"{', '.join(p['type'] for p in plan.products)}.")
     for product in plan.products:
         kind = product["type"]
         if wanted and kind not in wanted:

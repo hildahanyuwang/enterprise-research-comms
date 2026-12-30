@@ -227,11 +227,16 @@ footer.page { max-width: var(--frame); margin: 0 auto; padding: 1.4rem 1.25rem 3
   figure.fig { margin: .8rem 0; break-inside: avoid; page-break-inside: avoid; }
   .fig-title { font-size: 10pt; }
   .fig-sub, .fig-foot { font-size: 7.6pt; }
-  /* A tall figure printed at 78mm is a figure nobody can read. It takes the column
-     width and whatever height that implies; `break-inside: avoid` on the figure then
-     gives it a page of its own when it needs one. Setting `width: auto` instead lets a
-     7.5in figure overflow a 180mm column and lose its left-hand labels. */
-  .chart svg, .chart img { width: 100%; height: auto; max-width: 100%; }
+  /* A seventeen-row figure at full column width is 265mm tall, which is more than an
+     A4 text block, so it takes a page of its own and strands whatever came before it.
+     Capped at 200mm it still reads at roughly 12mm a row and leaves room for a heading
+     and a paragraph above it. Width follows, so nothing is squashed. */
+  .chart svg, .chart img { width: auto; height: auto; max-width: 100%;
+                           max-height: 200mm; }
+  .chart { text-align: left; }
+  /* A tail block alone on a last page is a page nobody wanted. */
+  .related, .methods { break-before: avoid; page-break-before: avoid; }
+  p { orphans: 2; widows: 2; }
   .methods { margin: 1rem 0 0; padding: .6rem .8rem; font-size: 8pt;
              background: #f2f6fa !important; }
   .methods li { margin: 0 0 .15rem; }

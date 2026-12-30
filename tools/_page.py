@@ -181,7 +181,9 @@ def card(item, dims, lead=False):
         f'<div class="text"><h3>{e(item["label"])}</h3>'
         f'<p>{e(item["blurb"])}</p>'
         f'<a class="open" href="{e(item["href"])}">Open</a>'
-        f"</div></article>")
+        + (f'<a class="open alt" href="{e(item["also"]["href"])}">'
+           f'{e(item["also"]["label"])}</a>' if item.get("also") else "")
+        + "</div></article>")
 
 
 def nav(items):
