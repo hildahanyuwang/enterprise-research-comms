@@ -21,9 +21,9 @@ household, that second number is what the last three years felt like.
 
 BOTH READINGS ARE RIGHT
 
-They answer different questions. A central bank watching the rate has
-largely got what it aimed at. A reader asking whether things are back to
-normal is asking about the level, and the level says no.
+They answer different questions. A central bank's target is the rate, and
+the rate has come down. A reader asking whether things are back to normal
+is asking about the level, and the level says no.
 
   - The indices are national, built to each statistical office's own methods and basket.
   - The figures are annual, so they hide everything that happened inside a year.
@@ -31,7 +31,7 @@ normal is asking about the level, and the level says no.
 
 ------------------------------------------------------------
 
-Read the full research note: https://hanyuwang.work
+Read the full research note: https://hildahanyuwang.github.io/enterprise-research-comms/
 
 ------------------------------------------------------------
 Sent by Hanyu Wang. Data from the World Bank's World Development

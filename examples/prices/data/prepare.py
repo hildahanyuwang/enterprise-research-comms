@@ -46,6 +46,17 @@ RULES = [
         "columns": ["inflation_2024"],
         "test": lambda d: d.inflation_2024 < 3,
     },
+    {
+        # Counted but not drawn. The figure answers one question in three rows; this
+        # count appears in a sentence elsewhere, and a sentence that states a count
+        # needs a rule behind it whether or not the count is on a chart.
+        "id": "falling_prices_2024",
+        "statement": "Prices falling in 2024",
+        "predicate": "inflation_2024 < 0",
+        "columns": ["inflation_2024"],
+        "test": lambda d: d.inflation_2024 < 0,
+        "plot": False,
+    },
 ]
 
 INCLUSION = ["inflation_2022", "inflation_2024", "cumulative_price_rise_pct"]
@@ -77,7 +88,8 @@ def main():
     rows, derivations = [], []
     for rule in RULES:
         hit = complete[rule["test"](complete)]
-        rows.append((rule["statement"], len(hit)))
+        if rule.get("plot", True):
+            rows.append((rule["statement"], len(hit)))
         derivations.append({
             "id": rule["id"],
             "statement": rule["statement"],

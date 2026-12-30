@@ -474,6 +474,23 @@
         "United States",
         "Vanuatu"
       ]
+    },
+    {
+      "id": "falling_prices_2024",
+      "statement": "Prices falling in 2024",
+      "count": 5,
+      "denominator": 174,
+      "predicate": "inflation_2024 < 0",
+      "columns": [
+        "inflation_2024"
+      ],
+      "economies": [
+        "Afghanistan",
+        "Brunei Darussalam",
+        "Costa Rica",
+        "Sri Lanka",
+        "St. Lucia"
+      ]
     }
   ],
   "statistics": [

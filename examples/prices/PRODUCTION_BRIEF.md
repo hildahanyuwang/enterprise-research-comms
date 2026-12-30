@@ -7,7 +7,7 @@ kicker: Research note
 byline: Hanyu Wang
 byline_role: Research, Data and Communications
 date: 13 December 2026
-contact: hanyuwang.work
+contact: https://hildahanyuwang.github.io/enterprise-research-comms/
 layout: editorial
 language: en
 tags: Prices, Inflation, G20, World Development Indicators
@@ -201,7 +201,7 @@ figure is the one that describes the last three years: the shopping that cost 10
 stops climbing quickly.
 
 The two readings are not in conflict, and neither is wrong. They answer different
-questions. A central bank watching the rate has largely got what it was aiming at. A
+questions. A central bank's target is the rate, and the rate has come down. A
 reader asking whether things are back to normal is asking about the level, and the
 level says no.
 

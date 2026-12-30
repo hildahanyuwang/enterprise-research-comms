@@ -74,10 +74,29 @@ def plotted_counts(ev):
 LEADING = re.compile(r"^(\d{1,6})\s+(?=[A-Za-z])")
 
 
+def in_digits(sent):
+    """The sentence with its number words written as numerals.
+
+    "Five of the 174" is the same claim as "5 of 174" and was going unchecked, because
+    the patterns below read digits only. Editorial style spells small numbers out, so
+    the counts most likely to be written in words are the ones a checker most needs.
+    """
+    from .linter import word_number
+
+    def one(m):
+        n = word_number(m.group(0))
+        return f"{int(n)}" if n is not None and float(n).is_integer() else m.group(0)
+    return re.sub(r"\b[A-Za-z]+(?:-[A-Za-z]+)?\b", one, sent)
+
+
 def stated(sent):
     """Count and denominator pairs the sentence asserts."""
+    raw, sent = sent, in_digits(sent)
     pairs = []
-    lead = LEADING.match(sent)
+    # Read from the sentence as written. A card label begins with its numeral; prose
+    # beginning "Three years of coverage" begins with a word, and treating that word
+    # as a count is how a sentence about journalism became a sentence about economies.
+    lead = LEADING.match(raw)
     if lead and not OF_PAIR.match(sent):
         pairs.append((int(lead.group(1)), None))
     for m in OF_PAIR.finditer(sent):
@@ -89,6 +108,23 @@ def stated(sent):
     for m in NONE_OF.finditer(sent):
         pairs.append((0, int(m.group(1))))
     return pairs
+
+
+def populations(ev):
+    """Group sizes a sentence may legitimately count within, besides a derivation's.
+
+    "Ten of the seventeen were below 3 percent" counts inside a figure of seventeen
+    rows. The derivation knows nothing about that group, and reporting its denominator
+    as wrong would be the checker mistaking the one population it can see for the only
+    one there is.
+    """
+    sizes = set()
+    for chart in ev.charts.values():
+        sizes.add(len(chart["rows"]))
+        total = chart.get("total")
+        if total is not None and float(total).is_integer():
+            sizes.add(int(total))
+    return sizes
 
 
 def _known(ev):
@@ -130,21 +166,30 @@ def check(sent, ev, issues, Issue):
     if not rules and not counts:
         return False
 
+    groups = populations(ev)
     handled = False
     for count, denom in pairs:
-        handled = True
         if denom is not None and count > denom:
+            handled = True
             issues.append(Issue("error", "impossible count",
                                 f"{count} of {denom} counts more than the population "
                                 f"it counts within", sent))
             continue
-        if denom is not None and denominators and denom not in denominators:
+        if denom is not None and denom not in denominators:
+            if denom in groups:
+                # A figure's own rows. Whatever the sentence says about them is for
+                # the value checks to settle; this one has nothing to add.
+                continue
+            handled = True
             issues.append(Issue(
                 "error", "wrong denominator",
-                f"{denom} is not the population any figure here counts within; the "
-                f"derivation gives {', '.join(str(d) for d in sorted(denominators))}",
+                f"{denom} is not a population any figure here holds or counts within; "
+                f"the derivation gives "
+                f"{', '.join(str(d) for d in sorted(denominators)) or 'none'} and the "
+                f"figures hold {', '.join(str(g) for g in sorted(groups))}",
                 sent))
             continue
+        handled = True
         if count in counts or count in complements:
             match = next((r for r in rules if r["count"] == count), None)
             if match is None and count in complements:

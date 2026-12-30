@@ -80,7 +80,7 @@ CASES = [
      "error", "not a count"),
     ("denominator nothing counts within",
      "Inflation was lower in 155 of those 180 economies.",
-     "error", "not the population"),
+     "error", "not a population"),
     ("count larger than its denominator",
      "Inflation was lower in 200 of those 174 economies.",
      "error", "more than the population"),
@@ -106,6 +106,17 @@ def case_results():
         hit = any(i.level == level and word.lower() in i.message.lower()
                   for i in issues)
         yield name, hit, issues
+
+
+def a_figures_own_rows_are_a_population():
+    """`one of the two economies here` counts inside a chart, not inside a derivation.
+
+    The derivation knows one population, of 174. Reading its denominator as the only
+    legitimate one turns a sentence about a two-row figure into a reported error.
+    """
+    issues = check("Inflation was lower in 2024 in one of the two economies here.")
+    wrong = [i for i in issues if i.kind in {"wrong denominator", "impossible count"}]
+    return not wrong, issues
 
 
 def no_duplicate_verdicts():
@@ -167,6 +178,8 @@ def main():
                 print("        got nothing at all")
 
     for name, (ok, detail) in [
+            ("a figure's own rows are a population too",
+             a_figures_own_rows_are_a_population()),
             ("one verdict per stated count", no_duplicate_verdicts()),
             ("claim bound to the figure it names", bound_to_the_named_figure()),
             ("calculation names its source file", calculation_names_its_source()),
@@ -177,7 +190,7 @@ def main():
             failures += 1
             print(f"        got {detail}")
 
-    total = len(CASES) + 5
+    total = len(CASES) + 6
     print(f"\n{total - failures}/{total} count cases passed")
     return 1 if failures else 0
 

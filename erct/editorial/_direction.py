@@ -85,6 +85,13 @@ def check(sent, ev, issues, Issue, find_series, word_number):
     says_down = bool(re.search(rf"\b{FALL}\b", sent, re.I))
     counts = set(stated_counts(sent, word_number))
 
+    # "Among its seventeen members ... fell in sixteen" names the size of the group it
+    # is about. A two-row figure where one rose and one fell satisfies the sentence's
+    # counts by coincidence; naming the group rules it out.
+    sized = [c for c in candidates if c["n"] in counts]
+    if sized:
+        candidates = sized
+
     if says_up and says_down:
         # A mixed claim. It is verified when some figure splits the way the sentence
         # says it splits, and left to a person when the sentence states no counts.

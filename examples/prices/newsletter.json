@@ -25,7 +25,7 @@
     },
     {
       "type": "text",
-      "text": "They answer different questions. A central bank watching the rate has largely got what it aimed at. A reader asking whether things are back to normal is asking about the level, and the level says no."
+      "text": "They answer different questions. A central bank's target is the rate, and the rate has come down. A reader asking whether things are back to normal is asking about the level, and the level says no."
     },
     {
       "type": "list",
@@ -39,7 +39,7 @@
     {
       "type": "cta",
       "label": "Read the full research note",
-      "url": "https://hanyuwang.work"
+      "url": "https://hildahanyuwang.github.io/enterprise-research-comms/"
     }
   ],
   "footer": "Sent by Hanyu Wang. Data from the World Bank's World Development Indicators under CC BY 4.0. Independently produced; not a publication of the World Bank Group."
