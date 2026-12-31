@@ -12,19 +12,34 @@ in a document.
 
 from __future__ import annotations
 
+from functools import lru_cache
+
 NEWLINE = "\n"
 
 
-def text_inches(text, size, fonts):
-    """How wide a string actually is in the figure font, in inches."""
+@lru_cache(maxsize=20000)
+def _measure(text, size, fonts):
     from matplotlib.font_manager import FontProperties
     from matplotlib.textpath import TextPath
     try:
-        path = TextPath((0, 0), str(text), size=size,
-                        prop=FontProperties(family=fonts, size=size))
+        path = TextPath((0, 0), text, size=size,
+                        prop=FontProperties(family=list(fonts), size=size))
         return path.get_extents().width / 72
     except Exception:                                            # noqa: BLE001
-        return len(str(text)) * size * 0.55 / 72
+        return len(text) * size * 0.55 / 72
+
+
+def text_inches(text, size, fonts):
+    """How wide a string actually is in the figure font, in inches.
+
+    Measured by laying the glyphs out, which is the only way to know, and cached
+    because it is not cheap: wrapping one label asks for a measurement per word, and
+    an animation draws the same chart thirty times. Without the cache a twenty-frame
+    animation spent minutes in bezier arithmetic for answers it already had.
+    """
+    if isinstance(fonts, str):
+        fonts = (fonts,)
+    return _measure(str(text), float(size), tuple(fonts))
 
 
 def wrapped_lines(text, inches, size, fonts):
