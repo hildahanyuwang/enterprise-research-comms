@@ -25,6 +25,9 @@ dependencies = [
 # and is what the rendering checks photograph. Without it the HTML and Word files
 # still build and the commands say which outputs were skipped.
 render = ["playwright>=1.40", "pypdfium2>=4.0"]
+# The slide deck is written as a .pptx. Without this the other eight products build
+# and the slides step says what it skipped.
+slides = ["python-pptx>=0.6"]
 maps = ["geopandas>=1.0", "shapely>=2.0"]
 legacy = ["xlrd>=2.0"]
 

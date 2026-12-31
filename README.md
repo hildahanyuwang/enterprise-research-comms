@@ -53,7 +53,7 @@ it.
 ## Install
 
 ```bash
-pip install -e ".[render]"
+pip install -e ".[render,slides]"
 python -m playwright install chromium     # PDFs, social cards, compositions
 ```
 
