@@ -116,7 +116,7 @@ def render_hero_variants(spec, problems):
     return made
 
 
-def shoot_thumbs(spec, problems):
+def shoot_thumbs(spec, problems, studio_url=None):
     """Photograph the two HTML products, so a card shows the thing it opens."""
     try:
         from playwright.sync_api import sync_playwright
@@ -145,7 +145,7 @@ def shoot_thumbs(spec, problems):
     written = []
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
-        written += shoot_studio(spec, browser, out, problems)
+        written += shoot_studio(spec, browser, out, problems, studio_url)
         for name, page_path, frame in shots:
             if not page_path.exists():
                 problems.append(f"cannot photograph {name}: {page_path} is missing")
@@ -194,14 +194,17 @@ def shoot_thumbs(spec, problems):
     return written
 
 
-def shoot_studio(spec, browser, out, problems):
-    """Photograph the Studio as a visitor finds it, not as it is on this machine.
+def shoot_studio(spec, browser, out, problems, url=None):
+    """Photograph the Studio.
 
-    The card links to a running site. A picture taken from a local build would show
-    whatever is unpushed here, which is not what the link opens.
+    By default from the running site, because that is what the card opens: a picture
+    taken from an unpushed local build shows something a visitor cannot see. Pass
+    --studio-url to photograph a local build instead, which is the right thing to do
+    in the window between changing the Studio and deploying it. Whichever is used,
+    re-run this after a Studio deploy or the card drifts from the site again.
     """
     studio = spec.get("studio", {})
-    url, thumb = studio.get("href"), studio.get("thumb")
+    url, thumb = url or studio.get("href"), studio.get("thumb")
     if not url or not thumb:
         return []
     ctx = browser.new_context(viewport={"width": 1180, "height": 800},
@@ -335,6 +338,9 @@ def main():
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--check", action="store_true", help="verify only, write nothing")
     ap.add_argument("--no-thumbs", action="store_true", dest="no_thumbs")
+    ap.add_argument("--studio-url", dest="studio_url", metavar="URL",
+                    help="photograph the Studio from here instead of the live site, "
+                         "for the window between changing it and deploying it")
     ap.add_argument("--verify", action="store_true",
                     help="check the committed page against this build, writing "
                          "nothing")
@@ -347,7 +353,7 @@ def main():
         copied = stage(spec, problems)
         print(f"staged {copied} file(s) into docs/example")
         if not a.no_thumbs:
-            for p in shoot_thumbs(spec, problems):
+            for p in shoot_thumbs(spec, problems, a.studio_url):
                 print(f"  thumbnail {p.relative_to(DOCS)}")
             for made in render_hero_variants(spec, problems) or []:
                 print(f"  hero rendering {made.relative_to(DOCS)}")
