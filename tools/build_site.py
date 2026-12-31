@@ -273,6 +273,8 @@ def _all_images(spec):
     """Every image the page uses, so each can carry its real width and height."""
     hero = spec["case"]["hero"]
     paths = [hero["src"]] + [hero[k] for k in ("wide", "narrow") if hero.get(k)]
+    if spec.get("studio", {}).get("thumb"):
+        paths.append(spec["studio"]["thumb"])
     paths += [f["thumb"] for f in spec["featured"]]
     dims = {}
     for rel in paths:
