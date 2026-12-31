@@ -1,6 +1,6 @@
 {
   "schema": "erct-findings/1",
-  "generated": "2026-12-30T19:28:49",
+  "generated": "2026-12-30T20:27:59",
   "command": "erct comms run PRODUCTION_BRIEF.md",
   "dataset": {
     "file": "how_many.csv",
@@ -69,7 +69,7 @@
       "derivation": {
         "schema": "erct-derivation/1",
         "computed_here": true,
-        "source_sha256": "7780aeb45006db8d59e0e43dcb829fcbe6514edc06f08f5a2c4c9fc9b39ef10a",
+        "source_sha256": "8ddd8b7ee0587ec4cce9d968fc68ae96870c850ae9816201a2dcc399848a2624",
         "note": "Counted by this project from the economy-level file named below. These counts are not published by the World Bank.",
         "source_file": "wdi_prices_wide.csv",
         "source": "World Bank, World Development Indicators (FP.CPI.TOTL.ZG, FP.CPI.TOTL), CC BY 4.0",

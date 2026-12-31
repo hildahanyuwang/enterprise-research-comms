@@ -13,7 +13,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import hashlib
 import re
 import sys
 from datetime import datetime
@@ -23,7 +22,7 @@ import pandas as pd
 
 from . import analyze
 from .charts import static
-from .contract import SCHEMA
+from .contract import SCHEMA, source_digest
 
 CHART_CHOICES = sorted(static.RENDERERS)
 
@@ -241,7 +240,7 @@ def main(argv=None):
             if not src.exists():
                 sys.exit(f"ERROR: {dpath.name} was computed from {named}, which is "
                          f"not beside it at {src}")
-            now = hashlib.sha256(src.read_bytes()).hexdigest()
+            now = source_digest(src)
             if now != digest:
                 sys.exit(
                     f"ERROR: {named} has changed since the counts in {dpath.name} "

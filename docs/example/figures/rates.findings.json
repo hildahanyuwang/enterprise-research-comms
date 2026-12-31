@@ -1,6 +1,6 @@
 {
   "schema": "erct-findings/1",
-  "generated": "2026-12-30T19:28:25",
+  "generated": "2026-12-30T20:27:30",
   "command": "erct comms run PRODUCTION_BRIEF.md",
   "dataset": {
     "file": "wdi_prices_wide.csv",

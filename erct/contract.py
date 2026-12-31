@@ -21,6 +21,7 @@ numbers untouched. Merging never recomputes, rounds, reweights or rewrites a sou
 
 from __future__ import annotations
 
+import hashlib
 import json
 from datetime import datetime
 from pathlib import Path
@@ -133,6 +134,20 @@ def table_of(chart: dict) -> tuple[list[str], list[list[str]]]:
                       for s in chart["series"]]
         body.append(cells)
     return head, body
+
+
+def source_digest(path) -> str:
+    """A digest of a data file that survives a checkout.
+
+    Hashing the raw bytes looked right and was not: git hands the same CSV to Windows
+    with CRLF and to Linux with LF, so a digest recorded on one machine never matched
+    on the other and a correct file looked like a changed one. Line endings are not
+    data, so they are normalised before hashing; anything that is data still changes
+    the digest.
+    """
+    raw = Path(path).read_bytes()
+    raw = raw.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+    return hashlib.sha256(raw).hexdigest()
 
 
 def values_of(chart: dict, series: str | None = None) -> dict[str, float]:

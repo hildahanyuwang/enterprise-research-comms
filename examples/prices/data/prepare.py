@@ -14,12 +14,13 @@ derivation records that distinction.
 
     python data/prepare.py
 """
-import hashlib
 import json
 import sys
 from pathlib import Path
 
 import pandas as pd
+
+from erct.contract import source_digest
 
 HERE = Path(__file__).resolve().parent
 SOURCE = "wdi_prices_wide.csv"
@@ -133,7 +134,7 @@ def main():
         # The counts are only true of this version of the file. Recording its digest
         # lets a build refuse to publish a count that was computed from an older one,
         # instead of relying on whoever edits the data to remember this script.
-        "source_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
+        "source_sha256": source_digest(source),
         "note": ("Counted by this project from the economy-level file named below. "
                  "These counts are not published by the World Bank."),
         "source_file": SOURCE,
