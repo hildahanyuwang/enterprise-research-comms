@@ -30,6 +30,11 @@ jobs:
           pip install -r requirements.txt
           python -m playwright install --with-deps chromium
 
+      - name: Fixtures the tests read
+        # examples/out is not committed: it is output. The linter and casebook tests
+        # read findings files from it, so the demo runs first.
+        run: python examples/run_demo.py
+
       - name: Claims, counts and the evidence they rest on
         run: python tests/test_counts.py
 
