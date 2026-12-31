@@ -95,10 +95,19 @@ h2{font-size:clamp(1.15rem,1.02rem+.4vw,1.28rem);font-weight:700;color:var(--ink
   margin-bottom:1.8rem}
 p{max-width:66ch;margin-bottom:.9rem}
 
-.work{display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-  align-items:start}
+.work{display:grid;gap:2rem;align-items:start}
 .work article{display:flex;flex-direction:column}
-.work article.lead{grid-column:1/-1;flex-direction:row;gap:2.2rem;align-items:center}
+.work article.lead{flex-direction:row;gap:2.2rem;align-items:center}
+.rest{display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  grid-template-rows:auto auto 1fr auto;align-items:start}
+@supports (grid-template-rows:subgrid){
+  .rest article{display:grid;grid-row:span 4;grid-template-rows:subgrid;gap:0}
+}
+.rest .shot{align-self:start}
+.rest .text{display:contents}
+@supports not (grid-template-rows:subgrid){
+  .rest .text{display:block}
+}
 .work .shot{display:block;background:var(--plane);border:1px solid var(--rule);
   overflow:hidden}
 .work article.lead .shot{flex:0 0 50%}
@@ -106,6 +115,10 @@ p{max-width:66ch;margin-bottom:.9rem}
   object-position:top center}
 .work .text{padding:.95rem 0 0}
 .work article.lead .text{padding:0;flex:1}
+.rest h3{padding-top:.95rem}
+.acts{display:flex;flex-wrap:wrap;gap:1.3rem;align-items:center}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);
+  white-space:nowrap}
 .work h3{font-size:1.02rem;font-weight:700;color:var(--ink);margin:0 0 .35rem;
   line-height:1.3}
 .work article.lead h3{font-size:1.4rem;letter-spacing:-.014em;margin-bottom:.6rem}
@@ -114,7 +127,6 @@ p{max-width:66ch;margin-bottom:.9rem}
 .work article.lead p{font-size:1rem;max-width:40ch}
 .work .open{display:inline-flex;align-items:center;min-height:2rem;font-size:.85rem;
   font-weight:700;text-decoration:none}
-.work .open.alt{margin-left:1.3rem}
 .work .open::after{content:" \\2192";padding-left:.35em}
 
 .studio{display:flex;gap:1.8rem;align-items:center;flex-wrap:wrap;background:var(--tint);
@@ -184,21 +196,32 @@ footer a{color:#cfe0f2}
 
 
 def card(item, dims, lead=False):
+    """One piece of work.
+
+    The picture is a link to the thing it shows, so it carries the description of what
+    it shows: a screen reader that reaches it hears the artefact, not "link, image".
+    The text link beside it says what it opens for the same reason — a page of four
+    cards that all say "Open" tells a reader using a link list nothing at all.
+    """
     w, h = dims
     size = f' width="{w}" height="{h}"' if w else ""
     cls = ' class="lead"' if lead else ""
     box = f"{w}/{h}" if w and h else "4/3"
+    label = e(item["label"])
+    alt = e(item.get("alt") or item["label"])
     return (
         f"<article{cls}>"
-        f'<a class="shot" style="aspect-ratio:{box}" href="{e(item["href"])}"'
-        f' tabindex="-1" aria-hidden="true">'
-        f'<img src="{e(item["thumb"])}" alt=""{size} loading="lazy"></a>'
-        f'<div class="text"><h3>{e(item["label"])}</h3>'
+        f'<a class="shot" style="aspect-ratio:{box}" href="{e(item["href"])}">'
+        f'<img src="{e(item["thumb"])}" alt="{alt}"{size} loading="lazy"></a>'
+        f'<div class="text"><h3>{label}</h3>'
         f'<p>{e(item["blurb"])}</p>'
-        f'<a class="open" href="{e(item["href"])}">Open</a>'
+        f'<div class="acts">'
+        f'<a class="open" href="{e(item["href"])}">Open<span class="vh"> '
+        f'the {label.lower()}</span></a>'
         + (f'<a class="open alt" href="{e(item["also"]["href"])}">'
-           f'{e(item["also"]["label"])}</a>' if item.get("also") else "")
-        + "</div></article>")
+           f'{e(item["also"]["label"])}<span class="vh"> of the {label.lower()}'
+           f'</span></a>' if item.get("also") else "")
+        + "</div></div></article>")
 
 
 def nav(items):
@@ -208,16 +231,16 @@ def nav(items):
         for n in items)
 
 
-def render(spec, dims, held_html, run=None):
+def render(spec, dims, run=None):
     case = spec["case"]
     site = spec["site"]
     run = run or {}
     made = (f"One brief: {run['figures']} figures and {run['products']} products."
             if run else "One brief: every figure and product it names.")
-    # No arithmetic here. Four cards and six held-back entries do not add up to the
-    # product count, because one infographic product makes three canvases and the
-    # article makes a page and a PDF. The run's own numbers are in "How it was made".
-    held_count = len(spec.get("withheld", {}))
+    # Which products are held back, and why, is a production record. It lives in
+    # docs/featured.json, where the build still checks that each one was produced;
+    # a reader of the portfolio is owed the work and the way to the rest of it, not
+    # the notes from the review that chose between them.
     featured = spec["featured"]
     lead = next((f for f in featured if f.get("primary")), featured[0])
     rest = [f for f in featured if f is not lead]
@@ -228,9 +251,12 @@ def render(spec, dims, held_html, run=None):
     hw, hh = dims.get(hero["src"], (None, None))
     dim_attr = f' width="{hw}" height="{hh}"' if hw else ""
     img = f'<img src="{e(hero["src"])}" alt="{e(hero["alt"])}"{dim_attr}>'
-    picture = (f'<picture><source media="(max-width: 620px)" '
-               f'srcset="{e(hero["narrow"])}">{img}</picture>'
-               if hero.get("narrow") else img)
+    sources = ""
+    if hero.get("narrow"):
+        sources += f'<source media="(max-width: 620px)" srcset="{e(hero["narrow"])}">'
+    if hero.get("wide"):
+        sources += f'<source media="(min-width: 980px)" srcset="{e(hero["wide"])}">'
+    picture = f"<picture>{sources}{img}</picture>" if sources else img
 
     # A link to a running interface is easier to trust when you can see it first.
     sw, sh = dims.get(studio.get("thumb"), (None, None))
@@ -278,7 +304,9 @@ def render(spec, dims, held_html, run=None):
   <h2>The work</h2>
   <div class="work">
     {card(lead, dims.get(lead['thumb'], (None, None)), lead=True)}
-    {"".join(card(f, dims.get(f['thumb'], (None, None))) for f in rest)}
+    <div class="rest">
+      {"".join(card(f, dims.get(f['thumb'], (None, None))) for f in rest)}
+    </div>
   </div>
 </section>
 
@@ -319,10 +347,8 @@ python -m erct comms run PRODUCTION_BRIEF.md</pre>
     <a href="{e(repo)}">Source and tests</a>
     <a href="{e(repo)}/blob/main/docs/THIRD_PARTY.md">Third-party audit</a>
   </div>
-  <details>
-    <summary>What this page leaves out, and why ({held_count})</summary>
-    <ul>{held_html}</ul>
-  </details>
+  <p class="small">Four pieces are shown here. The run produces more, and the
+     catalogue above opens every file it made.</p>
 </section>
 
 <section>

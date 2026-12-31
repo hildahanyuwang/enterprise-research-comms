@@ -17,7 +17,8 @@
       "src": "example/figures/how_many.png",
       "alt": "Bar chart. Of the 174 economies with consumer price data for 2021, 2022 and 2024, consumer prices were higher in 2024 than in 2021 in all 174; inflation was lower in 2024 than in 2022 in 155; and inflation was below 3 percent in 2024 in 87.",
       "narrow": "thumbs/hero_narrow.png",
-      "findings": "how_many"
+      "findings": "how_many",
+      "wide": "thumbs/hero_wide.png"
     },
     "source": "World Bank, World Development Indicators (FP.CPI.TOTL.ZG, FP.CPI.TOTL), licensed CC BY 4.0, read through the public API on 13 December 2026.",
     "method": "The consumer price index, published on a 2010 base, is rebased here to 2021 by division; both the published index and the rebased one are in the data file. An economy is counted only where 2021, 2022 and 2024 are all present.",
@@ -30,7 +31,8 @@
       "href": "example/documents/story/prices-story.html",
       "blurb": "Seven scenes. The graphic reorganises itself as the argument moves.",
       "thumb": "thumbs/story.png",
-      "primary": true
+      "primary": true,
+      "alt": "A scene from the scrolling story: a column of text beside a grid of 174 dots, one for each economy whose consumer prices in 2024 stood above their 2021 level."
     },
     {
       "id": "article_html",
@@ -41,21 +43,24 @@
       "also": {
         "label": "PDF, 4 pages",
         "href": "example/documents/article/report.pdf"
-      }
+      },
+      "alt": "The opening of the research article, with the headline, the standfirst and the first chart of counts."
     },
     {
       "id": "infographic_poster",
       "label": "Infographic, poster",
       "href": "example/assets/infographic/prices_poster_1200x1500.png",
       "blurb": "1200 × 1500. Every economy is one square.",
-      "thumb": "example/assets/infographic/prices_poster_1200x1500.png"
+      "thumb": "example/assets/infographic/prices_poster_1200x1500.png",
+      "alt": "Poster infographic, 1200 by 1500 pixels: a square for each of the 174 economies, the counts 155, 87 and 174 side by side, and a bar chart of how far prices rose in each G20 economy."
     },
     {
       "id": "infographic_portrait",
       "label": "Infographic, portrait",
       "href": "example/assets/infographic/prices_portrait_1080x1350.png",
-      "blurb": "1080 × 1350. Composed again for a narrower canvas, not rescaled.",
-      "thumb": "example/assets/infographic/prices_portrait_1080x1350.png"
+      "blurb": "1080 × 1350. The same finding in four blocks instead of seven, composed for a smaller canvas rather than scaled into it.",
+      "thumb": "example/assets/infographic/prices_portrait_1080x1350.png",
+      "alt": "Portrait infographic, 1080 by 1350 pixels: a large zero for the economies whose prices returned to their 2021 level, above a grid of 174 dots."
     }
   ],
   "studio": {

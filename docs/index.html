@@ -78,10 +78,19 @@ h2{font-size:clamp(1.15rem,1.02rem+.4vw,1.28rem);font-weight:700;color:var(--ink
   margin-bottom:1.8rem}
 p{max-width:66ch;margin-bottom:.9rem}
 
-.work{display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-  align-items:start}
+.work{display:grid;gap:2rem;align-items:start}
 .work article{display:flex;flex-direction:column}
-.work article.lead{grid-column:1/-1;flex-direction:row;gap:2.2rem;align-items:center}
+.work article.lead{flex-direction:row;gap:2.2rem;align-items:center}
+.rest{display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  grid-template-rows:auto auto 1fr auto;align-items:start}
+@supports (grid-template-rows:subgrid){
+  .rest article{display:grid;grid-row:span 4;grid-template-rows:subgrid;gap:0}
+}
+.rest .shot{align-self:start}
+.rest .text{display:contents}
+@supports not (grid-template-rows:subgrid){
+  .rest .text{display:block}
+}
 .work .shot{display:block;background:var(--plane);border:1px solid var(--rule);
   overflow:hidden}
 .work article.lead .shot{flex:0 0 50%}
@@ -89,6 +98,10 @@ p{max-width:66ch;margin-bottom:.9rem}
   object-position:top center}
 .work .text{padding:.95rem 0 0}
 .work article.lead .text{padding:0;flex:1}
+.rest h3{padding-top:.95rem}
+.acts{display:flex;flex-wrap:wrap;gap:1.3rem;align-items:center}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);
+  white-space:nowrap}
 .work h3{font-size:1.02rem;font-weight:700;color:var(--ink);margin:0 0 .35rem;
   line-height:1.3}
 .work article.lead h3{font-size:1.4rem;letter-spacing:-.014em;margin-bottom:.6rem}
@@ -97,7 +110,6 @@ p{max-width:66ch;margin-bottom:.9rem}
 .work article.lead p{font-size:1rem;max-width:40ch}
 .work .open{display:inline-flex;align-items:center;min-height:2rem;font-size:.85rem;
   font-weight:700;text-decoration:none}
-.work .open.alt{margin-left:1.3rem}
 .work .open::after{content:" \2192";padding-left:.35em}
 
 .studio{display:flex;gap:1.8rem;align-items:center;flex-wrap:wrap;background:var(--tint);
@@ -184,7 +196,7 @@ footer a{color:#cfe0f2}
     </div>
   </div>
   <figure>
-    <picture><source media="(max-width: 620px)" srcset="thumbs/hero_narrow.png"><img src="example/figures/how_many.png" alt="Bar chart. Of the 174 economies with consumer price data for 2021, 2022 and 2024, consumer prices were higher in 2024 than in 2021 in all 174; inflation was lower in 2024 than in 2022 in 155; and inflation was below 3 percent in 2024 in 87." width="2250" height="908"></picture>
+    <picture><source media="(max-width: 620px)" srcset="thumbs/hero_narrow.png"><source media="(min-width: 980px)" srcset="thumbs/hero_wide.png"><img src="example/figures/how_many.png" alt="Bar chart. Of the 174 economies with consumer price data for 2021, 2022 and 2024, consumer prices were higher in 2024 than in 2021 in all 174; inflation was lower in 2024 than in 2022 in 155; and inflation was below 3 percent in 2024 in 87." width="2250" height="908"></picture>
   </figure>
 </div></div></div>
 
@@ -193,8 +205,10 @@ footer a{color:#cfe0f2}
 <section id="work">
   <h2>The work</h2>
   <div class="work">
-    <article class="lead"><a class="shot" style="aspect-ratio:2300/1762" href="example/documents/story/prices-story.html" tabindex="-1" aria-hidden="true"><img src="thumbs/story.png" alt="" width="2300" height="1762" loading="lazy"></a><div class="text"><h3>Interactive story</h3><p>Seven scenes. The graphic reorganises itself as the argument moves.</p><a class="open" href="example/documents/story/prices-story.html">Open</a></div></article>
-    <article><a class="shot" style="aspect-ratio:1904/1384" href="example/documents/article/standalone.html" tabindex="-1" aria-hidden="true"><img src="thumbs/article.png" alt="" width="1904" height="1384" loading="lazy"></a><div class="text"><h3>Research article</h3><p>The full piece, with the evidence behind each claim openable where it sits.</p><a class="open" href="example/documents/article/standalone.html">Open</a><a class="open alt" href="example/documents/article/report.pdf">PDF, 4 pages</a></div></article><article><a class="shot" style="aspect-ratio:2400/3008" href="example/assets/infographic/prices_poster_1200x1500.png" tabindex="-1" aria-hidden="true"><img src="example/assets/infographic/prices_poster_1200x1500.png" alt="" width="2400" height="3008" loading="lazy"></a><div class="text"><h3>Infographic, poster</h3><p>1200 × 1500. Every economy is one square.</p><a class="open" href="example/assets/infographic/prices_poster_1200x1500.png">Open</a></div></article><article><a class="shot" style="aspect-ratio:2160/2700" href="example/assets/infographic/prices_portrait_1080x1350.png" tabindex="-1" aria-hidden="true"><img src="example/assets/infographic/prices_portrait_1080x1350.png" alt="" width="2160" height="2700" loading="lazy"></a><div class="text"><h3>Infographic, portrait</h3><p>1080 × 1350. Composed again for a narrower canvas, not rescaled.</p><a class="open" href="example/assets/infographic/prices_portrait_1080x1350.png">Open</a></div></article>
+    <article class="lead"><a class="shot" style="aspect-ratio:2286/1762" href="example/documents/story/prices-story.html"><img src="thumbs/story.png" alt="A scene from the scrolling story: a column of text beside a grid of 174 dots, one for each economy whose consumer prices in 2024 stood above their 2021 level." width="2286" height="1762" loading="lazy"></a><div class="text"><h3>Interactive story</h3><p>Seven scenes. The graphic reorganises itself as the argument moves.</p><div class="acts"><a class="open" href="example/documents/story/prices-story.html">Open<span class="vh"> the interactive story</span></a></div></div></article>
+    <div class="rest">
+      <article><a class="shot" style="aspect-ratio:1904/1384" href="example/documents/article/standalone.html"><img src="thumbs/article.png" alt="The opening of the research article, with the headline, the standfirst and the first chart of counts." width="1904" height="1384" loading="lazy"></a><div class="text"><h3>Research article</h3><p>The full piece, with the evidence behind each claim openable where it sits.</p><div class="acts"><a class="open" href="example/documents/article/standalone.html">Open<span class="vh"> the research article</span></a><a class="open alt" href="example/documents/article/report.pdf">PDF, 4 pages<span class="vh"> of the research article</span></a></div></div></article><article><a class="shot" style="aspect-ratio:2400/3008" href="example/assets/infographic/prices_poster_1200x1500.png"><img src="example/assets/infographic/prices_poster_1200x1500.png" alt="Poster infographic, 1200 by 1500 pixels: a square for each of the 174 economies, the counts 155, 87 and 174 side by side, and a bar chart of how far prices rose in each G20 economy." width="2400" height="3008" loading="lazy"></a><div class="text"><h3>Infographic, poster</h3><p>1200 × 1500. Every economy is one square.</p><div class="acts"><a class="open" href="example/assets/infographic/prices_poster_1200x1500.png">Open<span class="vh"> the infographic, poster</span></a></div></div></article><article><a class="shot" style="aspect-ratio:2160/2700" href="example/assets/infographic/prices_portrait_1080x1350.png"><img src="example/assets/infographic/prices_portrait_1080x1350.png" alt="Portrait infographic, 1080 by 1350 pixels: a large zero for the economies whose prices returned to their 2021 level, above a grid of 174 dots." width="2160" height="2700" loading="lazy"></a><div class="text"><h3>Infographic, portrait</h3><p>1080 × 1350. The same finding in four blocks instead of seven, composed for a smaller canvas rather than scaled into it.</p><div class="acts"><a class="open" href="example/assets/infographic/prices_portrait_1080x1350.png">Open<span class="vh"> the infographic, portrait</span></a></div></div></article>
+    </div>
   </div>
 </section>
 
@@ -235,10 +249,8 @@ python -m erct comms run PRODUCTION_BRIEF.md</pre>
     <a href="https://github.com/hildahanyuwang/enterprise-research-comms">Source and tests</a>
     <a href="https://github.com/hildahanyuwang/enterprise-research-comms/blob/main/docs/THIRD_PARTY.md">Third-party audit</a>
   </div>
-  <details>
-    <summary>What this page leaves out, and why (6)</summary>
-    <ul><li><b>infographic square.</b> Superseded. The portrait edition carries the same finding in a better composition.</li><li><b>cards, carousel, newsletter, slides.</b> In the full catalogue.</li><li><b>preview.</b> The platform frames are approximations drawn here, not real renderings, and should not be shown as if they were.</li></ul>
-  </details>
+  <p class="small">Four pieces are shown here. The run produces more, and the
+     catalogue above opens every file it made.</p>
 </section>
 
 <section>

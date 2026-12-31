@@ -72,9 +72,9 @@ figures:
     title: Consumer prices in 2024 stood above their 2021 level in every one of them
     subtitle: Change in the consumer price index between 2021 and 2024, percent
     note:
-      - A falling inflation rate means prices are rising more slowly. It does not mean
-        they are falling, and a return to the 2021 level would require sustained
-        deflation.
+      - "A falling inflation rate means prices are rising more slowly. It does not
+        mean they are falling: prices did fall in 2024 in five of the 174, and a
+        return to the 2021 level would take sustained deflation that none of them had."
       - Turkiye, left out of the rate figures for the same reason, is 320.2 percent
         above its 2021 level. Argentina publishes no index for both years, so no
         cumulative figure can be computed for it.
@@ -89,7 +89,8 @@ figures:
     labels: all
     sort: desc
     total: 174
-    title: Out of 174 economies, the rate fell in 155 and the level fell in none
+    title: Out of 174 economies, the rate fell in 155; none ended 2024 below its
+      2021 price level
     subtitle: Number of economies, of the 174 with consumer price data for 2021, 2022
       and 2024
     note:

@@ -103,11 +103,17 @@ def render_hero_variants(spec, problems):
     chart = load_findings(findings)["charts"][0]
     out = DOCS / "thumbs"
     out.mkdir(exist_ok=True)
-    png, _svg = static.render(chart, out / "_hero_narrow", width=4.3, dpi=220)
-    target = out / "hero_narrow.png"
-    shutil.copy2(png, target)
-    shutil.rmtree(out / "_hero_narrow", ignore_errors=True)
-    return target
+    # Two renderings, one per column the figure is read in. The page gives the hero
+    # about 30rem beside the headline and the full width of a phone below it, and a
+    # figure drawn at 7.5in for either is type at a third of the size it was set in.
+    made = []
+    for name, width in (("hero_wide", 5.1), ("hero_narrow", 4.3)):
+        png, _svg = static.render(chart, out / f"_{name}", width=width, dpi=220)
+        target = out / f"{name}.png"
+        shutil.copy2(png, target)
+        shutil.rmtree(out / f"_{name}", ignore_errors=True)
+        made.append(target)
+    return made
 
 
 def shoot_thumbs(spec, problems):
@@ -262,7 +268,8 @@ def _dim(rel):
 
 def _all_images(spec):
     """Every image the page uses, so each can carry its real width and height."""
-    paths = [spec["case"]["hero"]["src"]]
+    hero = spec["case"]["hero"]
+    paths = [hero["src"]] + [hero[k] for k in ("wide", "narrow") if hero.get(k)]
     paths += [f["thumb"] for f in spec["featured"]]
     dims = {}
     for rel in paths:
@@ -289,19 +296,9 @@ def run_facts():
             "products": len(m.get("products", []))}
 
 
-def held_list(spec):
-    """Withheld products, grouped by reason. The same sentence four times is noise."""
-    import _page
-    groups = {}
-    for name, reason in spec.get("withheld", {}).items():
-        groups.setdefault(str(reason), []).append(name.replace("_", " "))
-    return "".join(f"<li><b>{_page.e(', '.join(names))}.</b> {_page.e(reason)}</li>"
-                   for reason, names in groups.items())
-
-
 def render(spec):
     import _page
-    return _page.render(spec, _all_images(spec), held_list(spec), run_facts())
+    return _page.render(spec, _all_images(spec), run_facts())
 
 
 # Pixel sizes measured from a rendered artefact. A headless browser on Linux lays the
@@ -352,9 +349,8 @@ def main():
         if not a.no_thumbs:
             for p in shoot_thumbs(spec, problems):
                 print(f"  thumbnail {p.relative_to(DOCS)}")
-            narrow = render_hero_variants(spec, problems)
-            if narrow:
-                print(f"  hero, narrow column {narrow.relative_to(DOCS)}")
+            for made in render_hero_variants(spec, problems) or []:
+                print(f"  hero rendering {made.relative_to(DOCS)}")
 
     check(spec, problems)
 

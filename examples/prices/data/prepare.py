@@ -63,6 +63,30 @@ RULES = [
 
 INCLUSION = ["inflation_2022", "inflation_2024", "cumulative_price_rise_pct"]
 
+# A second population, with its own rules. The figures that show the G20 plot the two
+# end years; a sentence about which of the four years ran highest is a statement about
+# 2021 and 2023 as well, and is only checkable if something counts them.
+G20_YEARS = ["inflation_2021", "inflation_2022", "inflation_2023", "inflation_2024"]
+G20_POPULATION = ("The G20 economies in the rate figures: members with a complete run "
+                  "of 2021, 2022, 2023 and 2024, excluding Argentina and Turkiye, "
+                  "whose rates are far outside the range of the rest.")
+
+
+def g20_frame(raw):
+    g = raw[(raw.g20 == "yes") & (~raw.iso3.isin(["ARG", "TUR"]))]
+    return g.dropna(subset=G20_YEARS)
+
+
+G20_RULES = [
+    {
+        "id": "peak_2022",
+        "statement": "2022 was the highest of the four years from 2021",
+        "predicate": "max(inflation_2021..2024) is inflation_2022",
+        "columns": G20_YEARS,
+        "test": lambda d: d[G20_YEARS].idxmax(axis=1) == "inflation_2022",
+    },
+]
+
 # Summary statistics the text uses and no figure plots. Recorded with the method that
 # produced them, so a sentence quoting one can be checked rather than trusted.
 STATISTICS = [
@@ -97,6 +121,22 @@ def main():
             "statement": rule["statement"],
             "count": int(len(hit)),
             "denominator": n,
+            "predicate": rule["predicate"],
+            "columns": rule["columns"],
+            "population": (f"The {n} economies with a complete run of "
+                           f"{', '.join(INCLUSION)}."),
+            "economies": sorted(hit.economy.tolist()),
+        })
+
+    g20 = g20_frame(raw)
+    for rule in G20_RULES:
+        hit = g20[rule["test"](g20)]
+        derivations.append({
+            "id": rule["id"],
+            "statement": rule["statement"],
+            "count": int(len(hit)),
+            "denominator": int(len(g20)),
+            "population": G20_POPULATION,
             "predicate": rule["predicate"],
             "columns": rule["columns"],
             "economies": sorted(hit.economy.tolist()),

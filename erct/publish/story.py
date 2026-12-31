@@ -110,7 +110,10 @@ header.hero .meta { margin-top: 1.6rem; font-size: .82rem; color: rgba(255,255,2
 .stage .fig-head { font-size: .95rem; font-weight: 700; color: var(--ink);
   min-height: 2.6em; transition: opacity 300ms var(--ease); }
 .stage .fig-sub { font-size: .78rem; color: var(--ink-muted); margin-top: .2rem; }
-.stage svg { width: 100%; height: auto; display: block; overflow: visible; }
+/* Clipped to its own box. The gutter is measured from the labels so nothing should
+   need to overflow; if the measurement is ever wrong, the figure keeps the mistake
+   inside itself rather than painting it over the column of prose beside it. */
+.stage svg { width: 100%; height: auto; display: block; overflow: hidden; }
 .stage .fig-foot { margin-top: .7rem; font-size: .7rem; line-height: 1.45;
   color: var(--ink-muted); }
 .controls { display: flex; flex-wrap: wrap; gap: .4rem; margin: .7rem 0 .2rem; }
@@ -262,6 +265,60 @@ footer { background: var(--brand-deep); color: rgba(255,255,255,.82); font-size:
     var mag = Math.pow(10, Math.floor(Math.log10(v)));
     return Math.ceil(v / mag * 2) / 2 * mag;
   }
+  // --- labels -------------------------------------------------------------------
+  // A fixed gutter is fine until a category is called "Consumer prices higher in 2024
+  // than in 2021". Right-anchored at a gutter of 170, that label starts outside the
+  // viewBox and, because the stage lets its figure overflow, lands on the prose
+  // column beside it. The gutter is measured from the labels instead, they wrap to a
+  // second line before they are shortened, and the figure is clipped as a backstop.
+  var FONT = '13px "Open Sans","Segoe UI",system-ui,Arial,sans-serif';
+  var RULER = document.createElement("canvas").getContext("2d");
+  var LAB_CAP = 0.42, LAB_PAD = 12, LAB_FLOOR = 110, LINE_H = 15;
+
+  function textWidth(s) {
+    RULER.font = FONT;
+    return RULER.measureText(String(s)).width;
+  }
+
+  function wrapLabel(text, room) {
+    var words = String(text).split(/\s+/), lines = [], cur = "";
+    for (var i = 0; i < words.length; i++) {
+      var trial = cur ? cur + " " + words[i] : words[i];
+      if (textWidth(trial) <= room || !cur) { cur = trial; }
+      else { lines.push(cur); cur = words[i]; }
+    }
+    lines.push(cur);
+    if (lines.length <= 2) return lines;
+    // More than two lines would push the rows further apart than the figure is
+    // worth. Keep the first whole and shorten the rest, visibly.
+    var rest = lines.slice(1).join(" ");
+    while (rest.length > 4 && textWidth(rest + "…") > room) {
+      rest = rest.slice(0, -1);
+    }
+    return [lines[0], rest.replace(/\s+$/, "") + "…"];
+  }
+
+  function labelPlan(rows) {
+    var room = W * LAB_CAP - LAB_PAD, widest = 0, wrapped = false, map = {};
+    rows.forEach(function (r) {
+      var lines = wrapLabel(r.category, room);
+      map[r.category] = lines;
+      if (lines.length > 1) wrapped = true;
+      lines.forEach(function (l) { widest = Math.max(widest, textWidth(l)); });
+    });
+    return { lines: map, wrapped: wrapped,
+             gutter: Math.min(Math.max(widest + LAB_PAD, LAB_FLOOR), W * LAB_CAP) };
+  }
+
+  function setLines(node, lines, x, yMid) {
+    while (node.firstChild) node.removeChild(node.firstChild);
+    node.setAttribute("x", x);
+    var top = yMid - (lines.length - 1) * LINE_H / 2;
+    lines.forEach(function (line, i) {
+      node.appendChild(el("tspan", { x: x, y: top + i * LINE_H }, line));
+    });
+  }
+
   function hover(node, text) {
     node.addEventListener("mouseenter", function (e) {
       tip.textContent = text; tip.hidden = false;
@@ -346,10 +403,12 @@ footer { background: var(--brand-deep); color: rgba(255,255,255,.82); font-size:
     var vals = rows.map(function (r) { return r.values[s0]; })
                    .filter(function (v) { return v !== null; });
     var vmax = niceMax(Math.max.apply(null, vals.concat([0])));
+    var plan = labelPlan(rows);
     var band = Math.min(46, Math.max(22, 360 / Math.max(1, rows.length)));
+    if (plan.wrapped) band = Math.max(band, 2 * LINE_H + 10);
     var H = PAD_T + rows.length * band + PAD_B;
     svg.setAttribute("viewBox", "0 0 " + W + " " + H);
-    var lab = scene.gutter || 170, used = {};
+    var lab = scene.gutter || plan.gutter, used = {};
     rows.forEach(function (r, i) {
       var y = PAD_T + i * band, v = r.values[s0], lit = isLit(scene, r.category);
       var th = Math.min(26, band - 10);
@@ -360,9 +419,10 @@ footer { background: var(--brand-deep); color: rgba(255,255,255,.82); font-size:
         opacity: v === null ? 0.25 : 1 });
       hover(bar, r.category + ": " + fmt(v, c));
       used["mark:" + r.category] = 1;
-      keyed("lab", r.category, "text", {
-        x: lab - 10, y: y + band / 2 + 4.5, "font-size": 13, "text-anchor": "end",
-        fill: lit ? tok("--ink") : tok("--ink-muted") }, r.category);
+      var ln = keyed("lab", r.category, "text", {
+        y: null, "font-size": 13, "text-anchor": "end",
+        fill: lit ? tok("--ink") : tok("--ink-muted") });
+      setLines(ln, plan.lines[r.category], lab - 10, y + band / 2 + 4.5);
       used["lab:" + r.category] = 1;
       keyed("lab", r.category + "|v", "text", {
         x: lab + w + 8, y: y + band / 2 + 4.5, "font-size": 12.5,
@@ -380,10 +440,12 @@ footer { background: var(--brand-deep); color: rgba(255,255,255,.82); font-size:
     });
     var lo = Math.min.apply(null, all), hi = Math.max.apply(null, all);
     var sp = (hi - lo) * 0.12 || 1; lo -= sp; hi += sp;
+    var plan = labelPlan(rows);
     var band = Math.min(44, Math.max(22, 360 / Math.max(1, rows.length)));
+    if (plan.wrapped) band = Math.max(band, 2 * LINE_H + 10);
     var H = PAD_T + 16 + rows.length * band + PAD_B;
     svg.setAttribute("viewBox", "0 0 " + W + " " + H);
-    var lab = scene.gutter || 170, used = {};
+    var lab = scene.gutter || plan.gutter, used = {};
     var sx = function (v) { return lab + (W - lab - PAD_R - 36) * (v - lo) / (hi - lo); };
     // Two dots on a row mean nothing without saying which is which.
     [[a, 0], [b, 1]].forEach(function (pair, k) {
@@ -398,9 +460,10 @@ footer { background: var(--brand-deep); color: rgba(255,255,255,.82); font-size:
     rows.forEach(function (r, i) {
       var y = PAD_T + 16 + i * band + band / 2, lit = isLit(scene, r.category);
       var va = r.values[a], vb = r.values[b];
-      keyed("lab", r.category, "text", {
-        x: lab - 10, y: y + 4, "font-size": 13, "text-anchor": "end",
-        fill: lit ? tok("--ink") : tok("--ink-muted") }, r.category);
+      var ln = keyed("lab", r.category, "text", {
+        y: null, "font-size": 13, "text-anchor": "end",
+        fill: lit ? tok("--ink") : tok("--ink-muted") });
+      setLines(ln, plan.lines[r.category], lab - 10, y + 4);
       used["lab:" + r.category] = 1;
       if (va === null || vb === null) return;
       keyed("conn", r.category, "line", {

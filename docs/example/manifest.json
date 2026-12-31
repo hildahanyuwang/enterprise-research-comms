@@ -5,7 +5,7 @@
   "files": [
     {
       "path": "assets/article/claims.json",
-      "bytes": 7799
+      "bytes": 7862
     },
     {
       "path": "assets/cards/card_link_1200x627.png",
@@ -81,15 +81,15 @@
     },
     {
       "path": "documents/article/how_many.png",
-      "bytes": 134808
+      "bytes": 143253
     },
     {
       "path": "documents/article/index.html",
-      "bytes": 54968
+      "bytes": 55129
     },
     {
       "path": "documents/article/level.png",
-      "bytes": 308159
+      "bytes": 317697
     },
     {
       "path": "documents/article/rates.png",
@@ -97,15 +97,15 @@
     },
     {
       "path": "documents/article/report.docx",
-      "bytes": 809559
+      "bytes": 826739
     },
     {
       "path": "documents/article/report.pdf",
-      "bytes": 99779
+      "bytes": 100056
     },
     {
       "path": "documents/article/standalone.html",
-      "bytes": 1208162
+      "bytes": 1232299
     },
     {
       "path": "documents/infographic/prices_portrait.html",
@@ -137,15 +137,15 @@
     },
     {
       "path": "documents/slides/deck.pptx",
-      "bytes": 677128
+      "bytes": 694321
     },
     {
       "path": "documents/story/prices-story.html",
-      "bytes": 49145
+      "bytes": 53379
     },
     {
       "path": "documents/story/prices-story_print.pdf",
-      "bytes": 53411
+      "bytes": 53669
     },
     {
       "path": "figures/extremes.csv",
@@ -169,15 +169,15 @@
     },
     {
       "path": "figures/how_many.findings.json",
-      "bytes": 19478
+      "bytes": 21126
     },
     {
       "path": "figures/how_many.png",
-      "bytes": 134808
+      "bytes": 143253
     },
     {
       "path": "figures/how_many.svg",
-      "bytes": 5664
+      "bytes": 5681
     },
     {
       "path": "figures/level.csv",
@@ -185,15 +185,15 @@
     },
     {
       "path": "figures/level.findings.json",
-      "bytes": 27178
+      "bytes": 27304
     },
     {
       "path": "figures/level.png",
-      "bytes": 308159
+      "bytes": 317697
     },
     {
       "path": "figures/level.svg",
-      "bytes": 16203
+      "bytes": 16266
     },
     {
       "path": "figures/path.csv",
@@ -229,8 +229,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 15623
+      "bytes": 15720
     }
   ],
-  "bytes": 9126578
+  "bytes": 9227998
 }

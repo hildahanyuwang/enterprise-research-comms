@@ -32,6 +32,7 @@
       "columns": [
         "cumulative_price_rise_pct"
       ],
+      "population": "The 174 economies with a complete run of inflation_2022, inflation_2024, cumulative_price_rise_pct.",
       "economies": [
         "Afghanistan",
         "Albania",
@@ -219,6 +220,7 @@
         "inflation_2022",
         "inflation_2024"
       ],
+      "population": "The 174 economies with a complete run of inflation_2022, inflation_2024, cumulative_price_rise_pct.",
       "economies": [
         "Afghanistan",
         "Albania",
@@ -386,6 +388,7 @@
       "columns": [
         "inflation_2024"
       ],
+      "population": "The 174 economies with a complete run of inflation_2022, inflation_2024, cumulative_price_rise_pct.",
       "economies": [
         "Afghanistan",
         "Albania",
@@ -485,12 +488,44 @@
       "columns": [
         "inflation_2024"
       ],
+      "population": "The 174 economies with a complete run of inflation_2022, inflation_2024, cumulative_price_rise_pct.",
       "economies": [
         "Afghanistan",
         "Brunei Darussalam",
         "Costa Rica",
         "Sri Lanka",
         "St. Lucia"
+      ]
+    },
+    {
+      "id": "peak_2022",
+      "statement": "2022 was the highest of the four years from 2021",
+      "count": 15,
+      "denominator": 17,
+      "population": "The G20 economies in the rate figures: members with a complete run of 2021, 2022, 2023 and 2024, excluding Argentina and Turkiye, whose rates are far outside the range of the rest.",
+      "predicate": "max(inflation_2021..2024) is inflation_2022",
+      "columns": [
+        "inflation_2021",
+        "inflation_2022",
+        "inflation_2023",
+        "inflation_2024"
+      ],
+      "economies": [
+        "Australia",
+        "Brazil",
+        "Canada",
+        "China",
+        "France",
+        "Germany",
+        "India",
+        "Indonesia",
+        "Italy",
+        "Korea, Rep.",
+        "Mexico",
+        "Russian Federation",
+        "South Africa",
+        "United Kingdom",
+        "United States"
       ]
     }
   ],

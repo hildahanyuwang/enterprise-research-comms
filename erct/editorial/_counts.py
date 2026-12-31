@@ -89,10 +89,34 @@ def in_digits(sent):
     return re.sub(r"\b[A-Za-z]+(?:-[A-Za-z]+)?\b", one, sent)
 
 
+NOT_ONE = re.compile(
+    r"\bnot\s+one\s+of\s+(?:the\s+|those\s+|these\s+)?([A-Za-z-]+|\d{1,6})\b", re.I)
+
+
+def _as_int(token):
+    from .linter import word_number
+    if str(token).isdigit():
+        return int(token)
+    n = word_number(str(token).lower())
+    return int(n) if n is not None and float(n).is_integer() else None
+
+
 def stated(sent):
     """Count and denominator pairs the sentence asserts."""
-    raw, sent = sent, in_digits(sent)
     pairs = []
+
+    # "Not one of the seventeen is below" says the count is zero. Spelled in digits it
+    # reads "1 of 17", which is the opposite of what the sentence means, so the idiom
+    # is read first and taken out of the way.
+    def zero(m):
+        n = _as_int(m.group(1))
+        if n is not None:
+            pairs.append((0, n))
+            return " "
+        return m.group(0)
+    sent = NOT_ONE.sub(zero, sent)
+
+    raw, sent = sent, in_digits(sent)
     # Read from the sentence as written. A card label begins with its numeral; prose
     # beginning "Three years of coverage" begins with a word, and treating that word
     # as a count is how a sentence about journalism became a sentence about economies.
@@ -111,20 +135,23 @@ def stated(sent):
 
 
 def populations(ev):
-    """Group sizes a sentence may legitimately count within, besides a derivation's.
+    """Group sizes a sentence may count within, told apart by what vouches for them.
 
-    "Ten of the seventeen were below 3 percent" counts inside a figure of seventeen
-    rows. The derivation knows nothing about that group, and reporting its denominator
-    as wrong would be the checker mistaking the one population it can see for the only
-    one there is.
+    `rows` are the categories a figure plots. "Ten of the seventeen were below 3
+    percent" counts inside one of those, and the value checks own it: the seventeen
+    rates are all on the page, so a count over them is not this check's to settle.
+
+    `totals` are denominators a figure states without plotting them, such as the 174
+    behind a bar of 155. A count inside one of those cannot be read off the figure, so
+    it has to come from a derivation or it is not supported at all.
     """
-    sizes = set()
+    rows, totals = set(), set()
     for chart in ev.charts.values():
-        sizes.add(len(chart["rows"]))
+        rows.add(len(chart["rows"]))
         total = chart.get("total")
         if total is not None and float(total).is_integer():
-            sizes.add(int(total))
-    return sizes
+            totals.add(int(total))
+    return rows, totals
 
 
 def _known(ev):
@@ -166,7 +193,8 @@ def check(sent, ev, issues, Issue):
     if not rules and not counts:
         return False
 
-    groups = populations(ev)
+    plotted_rows, totals = populations(ev)
+    groups = plotted_rows | totals
     handled = False
     for count, denom in pairs:
         if denom is not None and count > denom:
@@ -175,10 +203,15 @@ def check(sent, ev, issues, Issue):
                                 f"{count} of {denom} counts more than the population "
                                 f"it counts within", sent))
             continue
+        derivable = count in counts or count in complements
+        if denom is not None and denom in plotted_rows and not derivable:
+            # A figure's own rows, and nothing here derives this count. Whatever the
+            # sentence says about those rows is for the value checks to settle; a
+            # derivation that happens to count the same group does not make every
+            # other sentence about it this check's business.
+            continue
         if denom is not None and denom not in denominators:
             if denom in groups:
-                # A figure's own rows. Whatever the sentence says about them is for
-                # the value checks to settle; this one has nothing to add.
                 continue
             handled = True
             issues.append(Issue(

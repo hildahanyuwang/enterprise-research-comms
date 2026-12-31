@@ -1,6 +1,6 @@
 {
   "schema": "erct-findings/1",
-  "generated": "2026-12-30T20:27:45",
+  "generated": "2026-12-31T01:31:30",
   "command": "erct comms run PRODUCTION_BRIEF.md",
   "dataset": {
     "file": "wdi_prices_wide.csv",
@@ -151,7 +151,7 @@
       ],
       "footer": [
         "Source: World Bank, World Development Indicators (FP.CPI.TOTL.ZG, FP.CPI.TOTL), CC BY 4.0 (accessed 2026-12-13)",
-        "A falling inflation rate means prices are rising more slowly. It does not mean they are falling, and a return to the 2021 level would require sustained deflation.",
+        "A falling inflation rate means prices are rising more slowly. It does not mean they are falling: prices did fall in 2024 in five of the 174, and a return to the 2021 level would take sustained deflation that none of them had.",
         "Turkiye, left out of the rate figures for the same reason, is 320.2 percent above its 2021 level. Argentina publishes no index for both years, so no cumulative figure can be computed for it.",
         "This figure shows a selection. 162 other categories in the data are not in it."
       ],
@@ -453,7 +453,7 @@
     "Zimbabwe: removed by the filters, so it is not in this chart - say so if the text implies full coverage"
   ],
   "notes": [
-    "A falling inflation rate means prices are rising more slowly. It does not mean they are falling, and a return to the 2021 level would require sustained deflation.",
+    "A falling inflation rate means prices are rising more slowly. It does not mean they are falling: prices did fall in 2024 in five of the 174, and a return to the 2021 level would take sustained deflation that none of them had.",
     "Turkiye, left out of the rate figures for the same reason, is 320.2 percent above its 2021 level. Argentina publishes no index for both years, so no cumulative figure can be computed for it."
   ],
   "limitations": [
