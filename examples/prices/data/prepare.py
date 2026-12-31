@@ -14,6 +14,7 @@ derivation records that distinction.
 
     python data/prepare.py
 """
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -129,6 +130,10 @@ def main():
     derivation = {
         "schema": "erct-derivation/1",
         "computed_here": True,
+        # The counts are only true of this version of the file. Recording its digest
+        # lets a build refuse to publish a count that was computed from an older one,
+        # instead of relying on whoever edits the data to remember this script.
+        "source_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
         "note": ("Counted by this project from the economy-level file named below. "
                  "These counts are not published by the World Bank."),
         "source_file": SOURCE,

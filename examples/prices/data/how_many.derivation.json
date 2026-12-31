@@ -1,6 +1,7 @@
 {
   "schema": "erct-derivation/1",
   "computed_here": true,
+  "source_sha256": "7780aeb45006db8d59e0e43dcb829fcbe6514edc06f08f5a2c4c9fc9b39ef10a",
   "note": "Counted by this project from the economy-level file named below. These counts are not published by the World Bank.",
   "source_file": "wdi_prices_wide.csv",
   "source": "World Bank, World Development Indicators (FP.CPI.TOTL.ZG, FP.CPI.TOTL), CC BY 4.0",

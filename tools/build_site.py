@@ -272,20 +272,19 @@ MANIFEST = ROOT / "examples/prices/run/manifest.json"
 
 
 def run_facts():
-    """What the last run actually made, so the page does not have to be told.
+    """What the brief asks for, read from the manifest rather than kept in prose.
 
-    The page said ten products and the brief asks for nine. A count kept by hand in
-    prose is a count that goes wrong the first time the brief changes.
+    The page said ten products and the brief asks for nine. Counted from the plan,
+    not from the steps that happened to run: a `--only article` run executes one
+    product, and a failed run executes none, and neither is a fact about the brief.
+    Wall-clock time is left off the page for the same reason it is left out of a
+    reproducible build - it is different every time, and nothing rests on it.
     """
     if not MANIFEST.exists():
         return {}
     m = json.loads(MANIFEST.read_text(encoding="utf-8"))
-    steps = m.get("steps", [])
-    return {
-        "figures": sum(1 for s in steps if s.get("kind") == "figure"),
-        "products": sum(1 for s in steps if s.get("kind") == "product"),
-        "seconds": round(m.get("seconds") or sum(s.get("seconds", 0) for s in steps)),
-    }
+    return {"figures": len(m.get("figures", [])),
+            "products": len(m.get("products", []))}
 
 
 def held_list(spec):

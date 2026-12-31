@@ -16,8 +16,10 @@ from __future__ import annotations
 
 import html
 import json
+import re
 import shutil
 from pathlib import Path
+from urllib.parse import unquote
 
 from .. import palette as P
 
@@ -90,6 +92,31 @@ def figures(run_dir) -> dict:
                 "footer": chart.get("footer", []),
                 "type": chart.get("type", ""),
             }
+    return out
+
+
+LOCAL_REF = re.compile(r"""(?:href|src)\s*=\s*["']([^"':#][^"'>]*)["']""", re.I)
+
+
+def _companions(src: Path, dest_dir: Path) -> list[Path]:
+    """Copy whatever an HTML document links to beside it, from its own folder.
+
+    The flat tree sends documents one way and images another, which is right for a
+    reader browsing the folder and wrong for the document: an article offering
+    "Download the chart (PNG)" linked to a file that had been routed to assets/, and
+    the link 404ed on the published page while the page itself looked fine.
+    """
+    if src.suffix.lower() not in {".html", ".htm"}:
+        return []
+    text = src.read_text(encoding="utf-8", errors="ignore")
+    out = []
+    for ref in dict.fromkeys(LOCAL_REF.findall(text)):
+        name = unquote(ref.split("#")[0].split("?")[0])
+        if not name or "/" in name or "\\" in name:
+            continue
+        beside = src.parent / name
+        if beside.exists() and beside.is_file():
+            out.append(_copy(beside, dest_dir))
     return out
 
 
@@ -269,6 +296,7 @@ def publication_page(plan, run_dir, out_dir=None, exclude=()) -> Path:
             # stills are images, and they belong in different places.
             copied = _copy(f, out / ("documents" if f.suffix.lower() in DOC_EXT
                                      else "assets") / key)
+            _companions(f, copied.parent)
             items.append(f'<li><a href="{_rel(copied, out)}">{_e(f.name)}</a> '
                          f'<span class="size">{_size(f)}</span></li>')
         cards.append(

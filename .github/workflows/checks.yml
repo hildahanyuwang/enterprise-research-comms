@@ -1,0 +1,77 @@
+name: checks
+
+# What a reviewer would check by hand, run on every push.
+#
+# The order matters. The example pipeline runs before the page is verified, because
+# the allowlist asserts that every product it withholds was still produced: a product
+# held back and a product broken must not look the same from outside.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+
+      - name: Claims, counts and the evidence they rest on
+        run: python tests/test_counts.py
+
+      - name: The prose checker
+        run: python tests/test_linter.py
+
+      - name: The casebook of claims that must fail
+        run: python tests/test_casebook.py
+
+      - name: The workflow, end to end
+        run: python tests/test_comms.py
+
+      - name: The release record
+        run: python tests/test_release.py
+
+      - name: Print pagination
+        run: python tests/test_print.py
+
+      - name: Derived counts match the data they were counted from
+        # prepare.py records a digest of the economy-level file. Rerunning it must
+        # produce the counts that are committed; a difference means the snapshot
+        # changed and the figures drawn from it are stale.
+        run: |
+          cd examples/prices
+          python data/prepare.py
+          git diff --exit-code -- data/how_many.csv data/how_many.derivation.json
+
+      - name: The publication, from the brief
+        run: |
+          cd examples/prices
+          python -m erct comms run PRODUCTION_BRIEF.md
+
+      - name: The allowlist, and that nothing withheld is missing
+        run: python tools/build_site.py --check
+
+      - name: Links on the published pages
+        run: python tools/check_links.py
+
+      - name: The published page is the one this build makes
+        # docs/ is committed, so the page someone opens is a file in the repository
+        # rather than something a deploy step invents. If a build changes it, the
+        # change belongs in a commit.
+        run: |
+          python tools/build_site.py --no-thumbs
+          git diff --exit-code -- docs/index.html

@@ -13,9 +13,37 @@ carousel, the cards, the newsletter, the deck. A number that appears in five pla
 calculated in one, and if the data changes they all change together or none of them do.
 
 Before the Word file is written, the prose is checked back against the data.
-Superlatives, rankings, ranges, directions, differences in percentage points and claims
-that tie two indicators together are read out of the text and evaluated against the
-findings. A sentence the data contradicts stops the build and names itself.
+Superlatives, rankings, ranges, directions, differences in percentage points, counts
+within a stated population and claims that tie two indicators together are read out of
+the text and evaluated against the findings. A sentence the data contradicts stops the
+build and names itself.
+
+```
+  PRODUCTION_BRIEF.md ── the figures, the products, and the text,
+          │              with each claim marked {{id@figure: ...}}
+          │
+          ├── data/*.csv                 erct chart, once per figure
+          └── data/*.derivation.json     a count's predicate, columns, denominator
+                     │
+                     ▼
+              findings.json              every value, computed once.
+                     │                   Nothing downstream recomputes one.
+                     ▼
+            the prose check ───► contradicted ──► stop, and name the sentence
+                     │
+                   passes
+                     ▼
+     article · brief · infographic · story · carousel
+     cards · newsletter · slides · page
+                     │
+                     ▼
+              publication/               one flat tree, with an index page
+                                         that opens each piece
+```
+
+Nothing after `findings.json` recomputes a value. A product that needs a number reads
+it; a claim that states one carries the figure it came from and the arithmetic behind
+it.
 
 ## Explore the project
 
@@ -39,9 +67,11 @@ cd examples/prices
 python -m erct comms run PRODUCTION_BRIEF.md
 ```
 
-About forty-five seconds for five figures and nine products. The data files it reads
-are committed, so it runs without a network; `python data/fetch_wdi.py` refreshes them
-from the World Bank API.
+Five figures and nine products, in a minute or two. The data files it reads are
+committed, so it runs without a network; `python data/fetch_wdi.py` refreshes them from
+the World Bank API, and `python data/prepare.py` recounts the aggregates. The counts
+record a digest of the file they were counted from, so a build refuses to publish them
+if that file has changed since.
 
 It writes two folders. `run/` records how each file was made: a folder per figure with
 its PNG, SVG, calculations and findings file, a folder per product, and a manifest of
@@ -155,7 +185,13 @@ python tests/test_linter.py          # the prose checker
 python tests/test_casebook.py        # cases it must keep catching
 python tests/test_print.py           # the printed page is light and paginates
 python tests/test_release.py         # the release case and its maps
+python tests/test_counts.py          # counts, denominators and the figure a claim names
+python tools/check_links.py          # every link on the published pages
 ```
+
+These run on every push: `.github/workflows/checks.yml`. The workflow also rebuilds the
+example and the public page and fails if either differs from what is committed, so the
+page someone opens is the page this repository makes.
 
 ## Sources and licences
 

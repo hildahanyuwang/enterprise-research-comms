@@ -212,9 +212,8 @@ def render(spec, dims, held_html, run=None):
     case = spec["case"]
     site = spec["site"]
     run = run or {}
-    made = (f"{run['figures']} figures, {run['products']} products, "
-            f"about {run['seconds']} seconds."
-            if run else "Five figures and every product in the brief.")
+    made = (f"One brief: {run['figures']} figures and {run['products']} products."
+            if run else "One brief: every figure and product it names.")
     # No arithmetic here. Four cards and six held-back entries do not add up to the
     # product count, because one infographic product makes three canvases and the
     # article makes a page and a PDF. The run's own numbers are in "How it was made".

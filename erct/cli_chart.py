@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import hashlib
 import re
 import sys
 from datetime import datetime
@@ -230,6 +231,23 @@ def main(argv=None):
         if not dpath.exists():
             sys.exit(f"ERROR: --derivation {dpath} not found")
         derivation = json.loads(dpath.read_text(encoding="utf-8"))
+        # Counts are true of one version of a file. If the economy-level snapshot has
+        # been edited since they were computed, every count in the piece is stale, and
+        # the piece builds exactly as it did before unless something checks.
+        digest = derivation.get("source_sha256")
+        named = derivation.get("source_file")
+        if digest and named:
+            src = dpath.parent / named
+            if not src.exists():
+                sys.exit(f"ERROR: {dpath.name} was computed from {named}, which is "
+                         f"not beside it at {src}")
+            now = hashlib.sha256(src.read_bytes()).hexdigest()
+            if now != digest:
+                sys.exit(
+                    f"ERROR: {named} has changed since the counts in {dpath.name} "
+                    f"were computed\n"
+                    f"       recorded {digest[:16]}, file is now {now[:16]}\n"
+                    f"       Recompute the counts before publishing them.")
 
     chart_id = args.id or re.sub(r"[^A-Za-z0-9_-]", "_", out.name) or "chart"
     rows = []

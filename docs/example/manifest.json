@@ -76,8 +76,24 @@
       "bytes": 255579
     },
     {
+      "path": "documents/article/extremes.png",
+      "bytes": 144793
+    },
+    {
+      "path": "documents/article/how_many.png",
+      "bytes": 134808
+    },
+    {
       "path": "documents/article/index.html",
       "bytes": 54968
+    },
+    {
+      "path": "documents/article/level.png",
+      "bytes": 308159
+    },
+    {
+      "path": "documents/article/rates.png",
+      "bytes": 277069
     },
     {
       "path": "documents/article/report.docx",
@@ -125,7 +141,7 @@
     },
     {
       "path": "documents/story/prices-story.html",
-      "bytes": 49060
+      "bytes": 49145
     },
     {
       "path": "documents/story/prices-story_print.pdf",
@@ -153,7 +169,7 @@
     },
     {
       "path": "figures/how_many.findings.json",
-      "bytes": 19384
+      "bytes": 19478
     },
     {
       "path": "figures/how_many.png",
@@ -216,5 +232,5 @@
       "bytes": 15623
     }
   ],
-  "bytes": 8261570
+  "bytes": 9126578
 }
