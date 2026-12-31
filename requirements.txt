@@ -1,4 +1,4 @@
 # The dependencies live in pyproject.toml. This file installs the package with the
-# extras that render PDFs, social cards and compositions, so two lists cannot drift
-# apart the way they did when pyyaml was in one of them.
--e .[render,slides]
+# extras the checks need, so two lists cannot drift apart the way they did when
+# pyyaml was in one of them.
+-e .[render,slides,maps]
