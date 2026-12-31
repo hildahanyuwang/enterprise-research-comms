@@ -75,8 +75,8 @@ jobs:
 
       - name: The published page is the one this build makes
         # docs/ is committed, so the page someone opens is a file in the repository
-        # rather than something a deploy step invents. If a build changes it, the
-        # change belongs in a commit.
-        run: |
-          python tools/build_site.py --no-thumbs
-          git diff --exit-code -- docs/index.html
+        # rather than something a deploy step invents. The comparison ignores pixel
+        # sizes measured from rendered artefacts: a headless browser on Linux lays
+        # the poster out eight pixels shorter than the same browser on Windows, and
+        # that is a fact about the runner, not about the page.
+        run: python tools/build_site.py --verify

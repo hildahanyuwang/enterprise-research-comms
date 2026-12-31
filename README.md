@@ -190,8 +190,10 @@ python tools/check_links.py          # every link on the published pages
 ```
 
 These run on every push: `.github/workflows/checks.yml`. The workflow also rebuilds the
-example and the public page and fails if either differs from what is committed, so the
-page someone opens is the page this repository makes.
+example and compares the committed page against the one this build produces, so the
+page someone opens is the page this repository makes. The comparison ignores pixel
+sizes measured from rendered artefacts, which differ by a few pixels between
+operating systems.
 
 ## Sources and licences
 

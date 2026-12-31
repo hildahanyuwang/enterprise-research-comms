@@ -13,6 +13,7 @@ must not look the same from outside.
 
     python tools/build_site.py            # stage docs/ and write docs/index.html
     python tools/build_site.py --check    # verify the allowlist, write nothing
+    python tools/build_site.py --verify   # is the committed page this build's page?
     python tools/build_site.py --no-thumbs
 
 Thumbnails of the two HTML products are photographed with a local browser when one is
@@ -24,6 +25,7 @@ from __future__ import annotations
 import argparse
 import html
 import json
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -302,17 +304,49 @@ def render(spec):
     return _page.render(spec, _all_images(spec), held_list(spec), run_facts())
 
 
+# Pixel sizes measured from a rendered artefact. A headless browser on Linux lays the
+# poster out eight pixels shorter than the same browser on Windows, so these are the
+# one part of the page that is not reproducible across machines, and comparing them
+# would only ever report the operating system.
+MEASURED = re.compile(r'(?:width|height)="\d+"|aspect-ratio:\d+/\d+')
+
+
+def verify(spec):
+    """Is the committed page the page this build makes, apart from measured sizes?"""
+    committed = DOCS / "index.html"
+    if not committed.exists():
+        print("no docs/index.html to verify")
+        return 1
+    def strip(text):
+        return MEASURED.sub("", text)
+    now, before = render(spec), committed.read_text(encoding="utf-8")
+    if strip(now) == strip(before):
+        same = "identical" if now == before else "identical apart from measured sizes"
+        print(f"docs/index.html is {same} to what this build produces")
+        return 0
+    import difflib
+    print("docs/index.html differs from what this build produces:")
+    for line in list(difflib.unified_diff(
+            strip(before).splitlines(), strip(now).splitlines(),
+            "committed", "rebuilt", lineterm=""))[:40]:
+        print("  " + line[:200])
+    return 1
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--check", action="store_true", help="verify only, write nothing")
     ap.add_argument("--no-thumbs", action="store_true", dest="no_thumbs")
+    ap.add_argument("--verify", action="store_true",
+                    help="check the committed page against this build, writing "
+                         "nothing")
     a = ap.parse_args()
 
     spec = load_spec()
     problems = []
 
-    if not a.check:
+    if not (a.check or a.verify):
         copied = stage(spec, problems)
         print(f"staged {copied} file(s) into docs/example")
         if not a.no_thumbs:
@@ -330,6 +364,9 @@ def main():
             print(f"  ! {p}")
         if any("does not exist" in p or "was not produced" in p for p in problems):
             return 1
+
+    if a.verify:
+        return verify(spec)
 
     if not a.check:
         page = render(spec)
