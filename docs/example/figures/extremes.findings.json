@@ -1,7 +1,7 @@
 {
   "schema": "erct-findings/1",
-  "generated": "2026-12-31T14:40:52",
-  "command": "erct comms run PRODUCTION_BRIEF.md",
+  "generated": "2027-01-01T00:19:33",
+  "command": "erct comms run PRODUCTION_BRIEF.md --only infographic",
   "dataset": {
     "file": "wdi_prices_wide.csv",
     "sheet": null,
@@ -32,7 +32,7 @@
       "id": "extremes",
       "type": "dumbbell",
       "title": "The two G20 economies left out of the earlier figures, on their own scale",
-      "subtitle": "Annual consumer price inflation, percent, 2022 and 2024",
+      "subtitle": "Argentina and Turkiye, annual consumer price inflation, percent, 2022 and 2024",
       "unit": "%",
       "decimals": 1,
       "category_label": "economy",
@@ -62,8 +62,7 @@
       ],
       "footer": [
         "Source: World Bank, World Development Indicators (FP.CPI.TOTL.ZG, FP.CPI.TOTL), CC BY 4.0 (accessed 2026-12-13)",
-        "Shown separately because a shared axis with the other seventeen would compress them into a single band. The scale here is five times wider.",
-        "This figure shows a selection. 178 other categories in the data are not in it."
+        "Shown separately because a shared axis with the other seventeen would compress them into a single band. The scale here is five times wider."
       ],
       "reference": null,
       "derivation": null,

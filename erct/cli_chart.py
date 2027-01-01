@@ -208,9 +208,12 @@ def main(argv=None):
         scope_tokens = []
         for expr in (args.filter or []):
             for part in re.split(r"[=!<>~]+", expr, maxsplit=1):
-                part = part.strip().lower()
-                if len(part) > 2:
-                    scope_tokens.append(part)
+                # "iso3=ARG|TUR" is two economies, and a caption that names them has
+                # named the scope as surely as one that repeats the filter.
+                for token in part.split("|"):
+                    token = token.strip().lower()
+                    if len(token) > 2:
+                        scope_tokens.append(token)
         scope_named = any(tok in caption for tok in scope_tokens)
         if unnamed and not scope_named:
             left_out = len({e.split(":")[0] for e in unnamed})

@@ -24,6 +24,7 @@ from pathlib import Path
 
 from jinja2 import Template
 
+from . import _browser
 from .. import palette as P
 
 VIEWS = ("bars", "dumbbell", "units", "line", "heatmap")
@@ -697,7 +698,7 @@ def shoot(path, out_dir, *, widths=(1280, 420), print_pdf=True):
     url = Path(path).resolve().as_uri()
     written = []
     with sync_playwright() as pw:
-        browser = pw.chromium.launch()
+        browser = _browser.launch(pw)
         for w in widths:
             ctx = browser.new_context(viewport={"width": w, "height": 900},
                                       device_scale_factor=2, color_scheme="light")

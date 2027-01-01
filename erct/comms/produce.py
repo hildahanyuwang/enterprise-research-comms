@@ -45,10 +45,14 @@ class Step:
     def __init__(self, name, kind):
         self.name, self.kind = name, kind
         self.ok, self.seconds, self.outputs, self.message = False, 0.0, [], ""
+        # A product that needs a headless browser and cannot find one is not a
+        # failure of the run. The README says the rest still builds; this is how
+        # that stays true, and how the manifest records which outputs are absent.
+        self.skipped = False
 
     def as_dict(self):
         return {"name": self.name, "kind": self.kind, "ok": self.ok,
-                "seconds": round(self.seconds, 2),
+                "skipped": self.skipped, "seconds": round(self.seconds, 2),
                 "outputs": [p.name for p in self.outputs], "message": self.message}
 
 
@@ -233,14 +237,20 @@ def run(plan, out_dir, *, force=False, only=None, quiet=False) -> dict:
             step.ok = bool(step.outputs)
             if not step.ok:
                 step.message = "nothing was written"
+        except ImportError as e:
+            # Nothing is installed that could draw this one. Say what is missing and
+            # carry on with the products that do not need it.
+            step.ok, step.skipped = True, True
+            step.message = str(e)
         except SystemExit as e:
             step.message = f"stopped: {e.code}"
         except Exception as e:                                   # noqa: BLE001
             step.message = f"{type(e).__name__}: {e}"
         step.seconds = time.perf_counter() - started
         steps.append(step)
-        say(f"  {kind}: {'ok' if step.ok else 'FAILED ' + step.message}"
-            f" ({step.seconds:.1f}s)")
+        state = ("skipped, " + step.message if step.skipped
+                 else "ok" if step.ok else "FAILED " + step.message)
+        say(f"  {kind}: {state} ({step.seconds:.1f}s)")
 
     return _manifest(plan, out, steps, checked)
 

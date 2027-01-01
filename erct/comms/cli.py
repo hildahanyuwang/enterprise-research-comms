@@ -159,7 +159,7 @@ def cmd_run(argv):
 
 def _report(manifest):
     for step in manifest["steps"]:
-        mark = "ok  " if step["ok"] else "FAIL"
+        mark = "skip" if step.get("skipped") else "ok  " if step["ok"] else "FAIL"
         print(f"  {mark} {step['kind']:8} {step['name']:14} {step['seconds']:6.1f}s"
               + (f"  {step['message']}" if step["message"] else ""))
     print(f"  total {manifest['seconds']:.1f}s")

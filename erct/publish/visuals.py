@@ -31,6 +31,8 @@ import html
 import json
 from pathlib import Path
 
+from . import _browser
+
 from jinja2 import Template
 
 from .. import palette as P
@@ -364,7 +366,7 @@ def render_pages(pages, out_dir, *, size="portrait", mode="dark", prefix="page",
     w, h = SIZES[size]
     written = []
     with sync_playwright() as pw:
-        browser = pw.chromium.launch()
+        browser = _browser.launch(pw)
         for i, page in enumerate(pages, 1):
             ctx = browser.new_context(viewport={"width": w, "height": h},
                                       device_scale_factor=1, color_scheme="light")

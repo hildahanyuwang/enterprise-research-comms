@@ -34,6 +34,7 @@ from pathlib import Path
 
 from jinja2 import Template
 
+from . import _browser
 from .. import palette as P
 from .visuals import SIZES as ASSET_SIZES
 from .visuals import _data_uri, contact_sheet
@@ -226,7 +227,13 @@ def b_bars(b, ctx):
     rows = _rows_for(b, ctx)
     top = max((abs(float(r["value"])) for r in rows), default=1) or 1
     label_em = b.get("label_width", "11em")
-    out = f'<div class="b {_span(b, 12)} barstrip" style="--lab:{label_em}">'
+    # The other blocks print their `head`; this one dropped it, so a spec that named
+    # its bar strip got an unlabelled chart under the block above it.
+    out = f'<div class="b {_span(b, 12)}">'
+    if b.get("head"):
+        out += f'<h2>{_e(b["head"])}</h2>'
+    out += "</div>"
+    out += f'<div class="b {_span(b, 12)} barstrip" style="--lab:{label_em}">'
     for r in rows:
         v = float(r["value"])
         pct = abs(v) / top * 100
@@ -417,7 +424,7 @@ def render(spec, out_dir, figures, *, size=None, mode=None, prefix=None):
     png_path = out / f"{name}_{size}_{w}x{h}.png"
     fit = bool(spec.get("fit", True))
     with sync_playwright() as pw:
-        browser = pw.chromium.launch()
+        browser = _browser.launch(pw)
         ctx = browser.new_context(viewport={"width": w, "height": h},
                                   device_scale_factor=int(spec.get("scale_factor", 2)),
                                   color_scheme="light")

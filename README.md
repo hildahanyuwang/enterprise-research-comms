@@ -4,15 +4,18 @@
 
 Research material in, finished publication out.
 
-Communicating research means producing one finding in six shapes for six audiences, and
-the usual failure is that the shapes drift apart. A number gets retyped into a slide, a
-figure is rebuilt for a newsletter, and by the time anyone notices, three versions of
-one statistic are in public.
+Communicating research means producing one finding in several shapes for several
+audiences, and the usual failure is that the shapes drift apart. A number gets retyped
+into a slide, a figure is rebuilt for a newsletter, and by the time anyone notices,
+three versions of one statistic are in public.
 
 This package computes each figure once and writes it to a findings file. Every product
 reads that file: the article, the brief, the infographic, the interactive story, the
 carousel, the cards, the newsletter, the deck. A number that appears in five places was
 calculated in one, and if the data changes they all change together or none of them do.
+
+Twelve products are implemented. The worked example asks for nine of them, and the
+published page shows the four that were worth showing.
 
 [![A scene from the scrolling story: a column of text beside a grid of 174 dots, one for each economy whose consumer prices in 2024 stood above their 2021 level](docs/thumbs/story.png)](https://hildahanyuwang.github.io/enterprise-research-comms/)
 
@@ -91,8 +94,11 @@ pip install -e ".[render,slides]"
 python -m playwright install chromium     # PDFs, social cards, compositions
 ```
 
-Python 3.10 or later. Without the `render` extra the HTML, Word, CSV and SVG outputs
-still build and the commands say which ones were skipped.
+Python 3.10 or later. Both lines matter: the extra installs Playwright, the second
+downloads the browser it drives. Without a browser the HTML, Word, CSV and SVG outputs
+still build, and the products that need one — the cards, the carousel, the
+infographic, the print PDF, the story's stills — are reported as skipped with the
+command that would fix it. Verified from an empty virtual environment.
 
 ## Run the worked example
 
@@ -139,18 +145,22 @@ intermediate file or a command flag.
 
 ## Products
 
+Twelve are implemented; the nine marked * are the ones the worked example builds.
+
 | Product | What it is |
 |---|---|
-| `article` | the full piece: HTML with openable evidence, Word, print PDF |
+| `article` * | the full piece: HTML with openable evidence, Word, print PDF |
 | `brief` | two pages: the finding, the figure, the method |
-| `infographic` | a designed composition, laid out again for each size rather than rescaled |
-| `story` | one self-contained HTML: scrolling narrative, animated SVG, offline |
-| `carousel` | a frame per step of the argument |
-| `cards` | one image per feed size, each carrying the figure |
-| `newsletter` | an email edition in HTML and plain text |
-| `slides` | a PPTX someone will edit before the meeting |
+| `infographic` * | a designed composition, laid out again for each size rather than rescaled |
+| `story` * | one self-contained HTML: scrolling narrative, animated SVG, offline |
+| `carousel` * | a frame per step of the argument |
+| `cards` * | one image per feed size, each carrying the figure |
+| `newsletter` * | an email edition in HTML and plain text |
+| `slides` * | a PPTX someone will edit before the meeting |
 | `release` | a data-release portal with maps |
-| `page` | the browsable publication index |
+| `preview` * | platform frames, drawn here rather than screenshotted |
+| `video` | a storyboard, scene by scene |
+| `page` * | the browsable publication index |
 
 ## Single-step commands
 

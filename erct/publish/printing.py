@@ -11,6 +11,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from . import _browser
+
 
 def to_pdf(html_path, pdf_path, color_scheme: str = "light"):
     """Render the print stylesheet to PDF. color_scheme is the browser preference to
@@ -24,7 +26,7 @@ def to_pdf(html_path, pdf_path, color_scheme: str = "light"):
     html_path, pdf_path = Path(html_path), Path(pdf_path)
     pdf_path.parent.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as pw:
-        browser = pw.chromium.launch()
+        browser = _browser.launch(pw)
         context = browser.new_context(color_scheme=color_scheme,
                                       reduced_motion="reduce")
         page = context.new_page()

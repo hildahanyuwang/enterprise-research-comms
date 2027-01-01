@@ -1,6 +1,6 @@
 {
   "schema": "erct-claims/1",
-  "generated": "2026-12-31T14:40:58",
+  "generated": "2026-12-31T23:47:40",
   "counts": {
     "verified": 3,
     "needs review": 0,
@@ -119,7 +119,7 @@
         "level"
       ],
       "indicator": "",
-      "definition": "Change in the consumer price index between 2021 and 2024, percent",
+      "definition": "Change in the consumer price index between 2021 and 2024, percent, for the same seventeen G20 economies",
       "denominator": "",
       "groups": [
         "Russian Federation",
@@ -201,7 +201,7 @@
       "calculation": "2.4 is the value plotted for China",
       "source": "World Bank, World Development Indicators (FP.CPI.TOTL.ZG, FP.CPI.TOTL), CC BY 4.0",
       "access_date": "2026-12-13",
-      "coverage": "17 economies plotted; A falling inflation rate means prices are rising more slowly. It does not mean they are falling: prices did fall in 2024 in five of the 174, and a return to the 2021 level would take sustained deflation that none of them had.; Turkiye, left out of the rate figures for the same reason, is 320.2 percent above its 2021 level. Argentina publishes no index for both years, so no cumulative figure can be computed for it.",
+      "coverage": "17 economies plotted; While the rate is above zero, a falling inflation rate means prices are rising more slowly rather than falling. Below zero they are falling, which happened in five of the 174 in 2024. In all 174 the 2024 price level was still above 2021.; Turkiye, left out of the rate figures for the same reason, is 320.2 percent above its 2021 level. Argentina publishes no index for both years, so no cumulative figure can be computed for it.",
       "uncertainty": "No standard errors or confidence intervals are reported, so no difference here is a test of significance.",
       "checks": [
         "info: verified: 2.4 is the value plotted for China"

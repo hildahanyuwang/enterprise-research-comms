@@ -296,6 +296,61 @@ def t_caption_refuses_a_number(tmp):
     assert False, "a caption numbering a figure was accepted"
 
 
+@case("a long category label is wrapped, never cut short")
+def t_long_label(tmp):
+    from erct.comms import produce
+    # The published article cut "Consumer prices higher in 2024 than in 2021" to
+    # "than in 20..." on a reader's machine and not on ours, because the page
+    # measured the label in CSS pixels and compared it against a cap written in
+    # viewBox units. Whether it fitted came down to which font the reader had.
+    long_label = "Consumer prices higher in 2024 than they were in 2021 across every region"
+    csv = "group,value\n" + f'"{long_label}",174\n' + "Short one,87\n"
+    (tmp / "data.csv").write_text(csv, encoding="utf-8")
+    brief = "\n".join([
+        "---", "title: Label fitting", "standfirst: One long category.",
+        "byline: Test", "date: 1 January 2026", "source: A test table",
+        "access_date: 2026-01-01", "dataset:", "  file: data.csv", "figures:",
+        "  - id: long", "    chart: barh", "    category: group",
+        "    value: value", "    decimals: 0", "    title: A long category label",
+        "products:", "  - type: article", "    figures: [long]", "---", "",
+        "Some text.", "", "[figure:long]", "",
+    ])
+    (tmp / "L.md").write_text(brief, encoding="utf-8")
+    manifest = produce.run(Plan(tmp / "L.md"), tmp / "run", quiet=True)
+    assert manifest["ok"], manifest["stopped"] or manifest["check"]
+
+    chart = (tmp / "run/figures/long/chart.svg").read_text(encoding="utf-8")
+    assert "\u2026" not in chart and "..." not in chart, "the static chart shortened a label"
+    for word in long_label.split():
+        assert word in chart, f"{word!r} is missing from the static chart"
+
+    page = tmp / "run/products/article/index.html"
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        return "static chart checked; no browser for the interactive one"
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch()
+        try:
+            for width in (1280, 820, 414):
+                ctx = browser.new_context(viewport={"width": width, "height": 900})
+                pg = ctx.new_page()
+                pg.goto(page.resolve().as_uri(), wait_until="load")
+                pg.wait_for_timeout(1200)
+                lines = pg.evaluate(
+                    "() => [...document.querySelectorAll('figure svg text[text-anchor=\"end\"]')]"
+                    "  .map(t => [...t.querySelectorAll('tspan')].map(s => s.textContent))")
+                ctx.close()
+                flat = [line for label in lines for line in label]
+                assert not any(s.endswith("\u2026") for s in flat), \
+                    f"at {width}px the page shortened a label: {flat}"
+                joined = " ".join(flat)
+                for word in long_label.split():
+                    assert word in joined, f"at {width}px {word!r} is missing: {flat}"
+        finally:
+            browser.close()
+
+
 def main():
     passed = 0
     for name, fn in CASES:

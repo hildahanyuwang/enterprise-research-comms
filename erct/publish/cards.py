@@ -20,6 +20,7 @@ from pathlib import Path
 
 from jinja2 import Template
 
+from . import _browser
 from .. import palette as P
 from ..charts import static
 from ..contract import values_of
@@ -172,7 +173,7 @@ def render_cards(chart, out_dir, sizes=("link", "square", "portrait"), *,
         png, _ = static.render(bare, out_dir / "_chart", width=6.4, dpi=150)
     written = []
     with sync_playwright() as pw:
-        browser = pw.chromium.launch()
+        browser = _browser.launch(pw)
         for size in sizes:
             w, h = SIZES[size]
             page = browser.new_context(viewport={"width": w, "height": h},

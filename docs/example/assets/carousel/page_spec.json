@@ -9,7 +9,7 @@
           "type": "cover",
           "kicker": "World Development Indicators, 2021 to 2024",
           "headline": "Inflation fell almost everywhere.<br>Prices stayed above 2021 levels.",
-          "standfirst": "174 economies with a complete run of consumer price data. Two questions, two different answers."
+          "standfirst": "174 economies with consumer price data for 2021, 2022 and 2024. Two questions, two different answers."
         }
       ]
     },
@@ -69,7 +69,7 @@
           "type": "lead_finding",
           "kicker": "The distinction",
           "text": "A falling rate stops prices climbing quickly. It does not bring them back.",
-          "qualifier": "Returning to the 2021 level would take sustained deflation. Five of the 174 had falling prices in 2024, and none fell far enough to get back."
+          "qualifier": "Prices fell in 2024 in five of the 174. In all 174 the 2024 price level was still above 2021."
         }
       ]
     },

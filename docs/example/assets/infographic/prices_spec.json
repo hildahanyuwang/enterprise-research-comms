@@ -60,7 +60,7 @@
             ],
             [
               "Note.",
-              "A falling inflation rate means prices rise more slowly. Returning to the 2021 level would require sustained deflation."
+              "Above zero, a falling rate means prices rise more slowly. Prices fell in five of the 174 in 2024; all 174 ended above their 2021 level."
             ]
           ]
         }
@@ -78,19 +78,19 @@
         },
         {
           "kind": "stat",
-          "span": 12,
-          "size": 4.6,
+          "span": 5,
+          "size": 5.2,
           "value": "0",
           "label": "economies where prices returned to 2021 levels",
-          "note": "Out of the 174 with a complete run of data. The median economy is 17.9 percent above."
+          "note": "Out of the 174 with data for 2021, 2022 and 2024. The median economy is 17.9 percent above."
         },
         {
           "kind": "units",
-          "span": 12,
+          "span": 7,
           "total": 174,
           "value": 174,
-          "columns": 15,
-          "dot": 0.5,
+          "columns": 11,
+          "dot": 0.72,
           "caption": "Each dot is one economy with consumer prices higher in 2024 than in 2021.",
           "color": "brand"
         },
@@ -116,19 +116,19 @@
     },
     {
       "kind": "stat",
-      "span": 12,
-      "size": 4.6,
+      "span": 5,
+      "size": 5.2,
       "value": "0",
       "label": "economies where prices returned to 2021 levels",
-      "note": "Out of the 174 with a complete run of data. The median economy is 17.9 percent above."
+      "note": "Out of the 174 with data for 2021, 2022 and 2024. The median economy is 17.9 percent above."
     },
     {
       "kind": "units",
-      "span": 12,
+      "span": 7,
       "total": 174,
       "value": 174,
-      "columns": 15,
-      "dot": 0.5,
+      "columns": 11,
+      "dot": 0.72,
       "caption": "Each dot is one economy with consumer prices higher in 2024 than in 2021.",
       "color": "brand"
     },

@@ -326,8 +326,12 @@ def render(spec, dims, run=None):
   <div class="cols">
     <div>
       <p>One brief names the figures and the products. Each figure is computed once and
-         written to a findings file that every product reads, so no number is retyped.
-         The prose is checked against that file before anything is exported.</p>
+         written to a findings file that every product reads, so no number is retyped.</p>
+      <p>Before anything is exported, the sentences that state a number are checked
+         against that file: values, ranges, directions, counts within a stated
+         population, percent against percentage points. A sentence the data
+         contradicts stops the build. The argument, the framing and the limitations
+         are mine, and no tool checked them.</p>
       <p>The figure above is drawn twice, once for this page and once for a narrow
          column. A chart made wide and then scaled to a phone is not a small chart.</p>
     </div>

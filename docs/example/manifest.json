@@ -5,7 +5,7 @@
   "files": [
     {
       "path": "assets/article/claims.json",
-      "bytes": 7862
+      "bytes": 7912
     },
     {
       "path": "assets/cards/card_link_1200x627.png",
@@ -33,7 +33,7 @@
     },
     {
       "path": "assets/carousel/page_01_portrait_1080x1350.png",
-      "bytes": 87052
+      "bytes": 89844
     },
     {
       "path": "assets/carousel/page_02_portrait_1080x1350.png",
@@ -49,7 +49,7 @@
     },
     {
       "path": "assets/carousel/page_05_portrait_1080x1350.png",
-      "bytes": 60129
+      "bytes": 53762
     },
     {
       "path": "assets/carousel/page_06_portrait_1080x1350.png",
@@ -57,27 +57,27 @@
     },
     {
       "path": "assets/carousel/page_spec.json",
-      "bytes": 3245
+      "bytes": 3203
     },
     {
       "path": "assets/infographic/prices_portrait_1080x1350.png",
-      "bytes": 238524
+      "bytes": 273735
     },
     {
       "path": "assets/infographic/prices_poster_1200x1500.png",
-      "bytes": 386618
+      "bytes": 394713
     },
     {
       "path": "assets/infographic/prices_spec.json",
-      "bytes": 4383
+      "bytes": 4410
     },
     {
       "path": "assets/infographic/prices_square_1080x1080.png",
-      "bytes": 255579
+      "bytes": 250103
     },
     {
       "path": "documents/article/extremes.png",
-      "bytes": 144793
+      "bytes": 133563
     },
     {
       "path": "documents/article/how_many.png",
@@ -85,11 +85,11 @@
     },
     {
       "path": "documents/article/index.html",
-      "bytes": 55129
+      "bytes": 56348
     },
     {
       "path": "documents/article/level.png",
-      "bytes": 317697
+      "bytes": 312798
     },
     {
       "path": "documents/article/rates.png",
@@ -97,35 +97,35 @@
     },
     {
       "path": "documents/article/report.docx",
-      "bytes": 826739
+      "bytes": 812224
     },
     {
       "path": "documents/article/report.pdf",
-      "bytes": 100056
+      "bytes": 97991
     },
     {
       "path": "documents/article/standalone.html",
-      "bytes": 1232299
+      "bytes": 1212010
     },
     {
       "path": "documents/infographic/prices_portrait.html",
-      "bytes": 11460
+      "bytes": 11466
     },
     {
       "path": "documents/infographic/prices_poster.html",
-      "bytes": 15042
+      "bytes": 15137
     },
     {
       "path": "documents/infographic/prices_square.html",
-      "bytes": 11881
+      "bytes": 11898
     },
     {
       "path": "documents/newsletter/newsletter.html",
-      "bytes": 120618
+      "bytes": 120628
     },
     {
       "path": "documents/newsletter/newsletter.txt",
-      "bytes": 1871
+      "bytes": 1877
     },
     {
       "path": "documents/newsletter/subject.txt",
@@ -133,19 +133,19 @@
     },
     {
       "path": "documents/preview/prices-social_preview.html",
-      "bytes": 2044901
+      "bytes": 2040695
     },
     {
       "path": "documents/slides/deck.pptx",
-      "bytes": 694321
+      "bytes": 690245
     },
     {
       "path": "documents/story/prices-story.html",
-      "bytes": 53379
+      "bytes": 53276
     },
     {
       "path": "documents/story/prices-story_print.pdf",
-      "bytes": 53669
+      "bytes": 53654
     },
     {
       "path": "figures/extremes.csv",
@@ -153,15 +153,15 @@
     },
     {
       "path": "figures/extremes.findings.json",
-      "bytes": 24092
+      "bytes": 24043
     },
     {
       "path": "figures/extremes.png",
-      "bytes": 144793
+      "bytes": 133563
     },
     {
       "path": "figures/extremes.svg",
-      "bytes": 10693
+      "bytes": 10426
     },
     {
       "path": "figures/how_many.csv",
@@ -169,7 +169,7 @@
     },
     {
       "path": "figures/how_many.findings.json",
-      "bytes": 21126
+      "bytes": 21145
     },
     {
       "path": "figures/how_many.png",
@@ -185,15 +185,15 @@
     },
     {
       "path": "figures/level.findings.json",
-      "bytes": 27304
+      "bytes": 27294
     },
     {
       "path": "figures/level.png",
-      "bytes": 317697
+      "bytes": 312798
     },
     {
       "path": "figures/level.svg",
-      "bytes": 16266
+      "bytes": 16026
     },
     {
       "path": "figures/path.csv",
@@ -201,7 +201,7 @@
     },
     {
       "path": "figures/path.findings.json",
-      "bytes": 27992
+      "bytes": 28011
     },
     {
       "path": "figures/path.png",
@@ -217,7 +217,7 @@
     },
     {
       "path": "figures/rates.findings.json",
-      "bytes": 27011
+      "bytes": 27030
     },
     {
       "path": "figures/rates.png",
@@ -229,8 +229,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 15720
+      "bytes": 15629
     }
   ],
-  "bytes": 9227998
+  "bytes": 9185514
 }

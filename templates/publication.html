@@ -250,7 +250,9 @@ footer.page { max-width: var(--frame); margin: 0 auto; padding: 1.4rem 1.25rem 3
       display: block !important; break-inside: avoid;
       font-size: 7.4pt; padding: .4rem .5rem; margin: .4rem 0 .6rem; }
   .claim { border-bottom: 1px dotted #666; background: none; }
-  .claim::after { content: ""; }
+  /* Emptying the content left the circle it was drawn inside, which printed as a
+     stray glyph after two sentences on the first page. */
+  .claim::after { display: none; }
   table.data { font-size: 8pt; break-inside: avoid; }
   li, blockquote { break-inside: avoid; page-break-inside: avoid; }
   h1, h2, h3 { break-after: avoid; page-break-after: avoid; }
@@ -395,38 +397,65 @@ footer.page { max-width: var(--frame); margin: 0 auto; padding: 1.4rem 1.25rem 3
   // the figure is in a PDF. Where even the cap is not enough the label is shortened,
   // which is visible, rather than cut off, which is not.
   function gutter(host, rows, size, maxFrac) {
-    var probe = el("svg", { width: "0", height: "0",
-                            style: "position:absolute;visibility:hidden" });
+    // The probe carries the chart's own viewBox scale, so a measurement comes back
+    // in the units the cap is written in. Measuring in CSS pixels and comparing
+    // against a user-unit cap is what cut "than in 2021" down to "than in 20..." on
+    // a machine whose fallback font ran a little wider than this one's.
+    var probe = el("svg", { viewBox: "0 0 620 40", width: "620", height: "40",
+                            style: "position:absolute;left:-9999px;visibility:hidden" });
     host.appendChild(probe);
-    var widest = 0, measured = [];
-    rows.forEach(function (r) {
-      var n = el("text", { "font-size": size }, String(r.category));
+
+    function measure(s) {
+      var n = el("text", { "font-size": size }, s);
       probe.appendChild(n);
-      var w = n.getComputedTextLength ? n.getComputedTextLength()
-                                      : String(r.category).length * size * 0.56;
-      measured.push({ row: r, width: w, text: String(r.category) });
-      if (w > widest) widest = w;
-    });
-    var cap = 620 * (maxFrac || 0.45);
-    var room = Math.min(widest, cap - 12);
-    measured.forEach(function (m) {
-      if (m.width <= room) { m.label = m.text; return; }
-      var s = m.text;
-      while (s.length > 6) {
-        s = s.slice(0, -1);
-        var n2 = el("text", { "font-size": size }, s + "…");
-        probe.appendChild(n2);
-        var w2 = n2.getComputedTextLength ? n2.getComputedTextLength()
-                                          : (s.length + 1) * size * 0.56;
-        if (w2 <= room) break;
+      return n.getComputedTextLength ? n.getComputedTextLength() : s.length * size * 0.56;
+    }
+
+    // Wrap first, shorten last. A category called "Consumer prices higher in 2024
+    // than in 2021" is 43 characters of meaning, and whether it fits on one line
+    // depends on which font the reader has: the same label fitted here and was cut
+    // to "than in 20..." on a machine with different metrics. Two lines always fit.
+    var cap = 620 * (maxFrac || 0.45) - 12;
+    function wrap(text) {
+      if (measure(text) <= cap) return [text];
+      var words = String(text).split(/\s+/), lines = [], cur = "";
+      for (var i = 0; i < words.length; i++) {
+        var trial = cur ? cur + " " + words[i] : words[i];
+        if (measure(trial) <= cap || !cur) { cur = trial; }
+        else { lines.push(cur); cur = words[i]; }
       }
-      m.label = s.replace(/\s+$/, "") + "…";
+      lines.push(cur);
+      if (lines.length <= 2) return lines;
+      var rest = lines.slice(1).join(" ");
+      while (rest.length > 6 && measure(rest + "\u2026") > cap) rest = rest.slice(0, -1);
+      return [lines[0], rest.replace(/\s+$/, "") + "\u2026"];
+    }
+
+    var widest = 0, wrapped = false, map = {};
+    rows.forEach(function (r) {
+      var key = String(r.category), lines = wrap(key);
+      map[key] = lines;
+      if (lines.length > 1) wrapped = true;
+      lines.forEach(function (l) { widest = Math.max(widest, measure(l)); });
     });
     host.removeChild(probe);
-    var map = {};
-    measured.forEach(function (m) { map[m.text] = m.label; });
-    return { width: Math.round(room + 12), label: function (c) {
-      return map[String(c)] || String(c); } };
+    return {
+      width: Math.round(Math.min(widest, cap) + 12),
+      wrapped: wrapped,
+      lines: function (c) { return map[String(c)] || [String(c)]; }
+    };
+  }
+
+  // A label on one line or two, right-aligned on the gutter and centred on its row.
+  function labelAt(parent, lines, x, yMid, size, fill) {
+    var lh = size * 1.22;
+    var node = el("text", { x: x, "font-size": size, "text-anchor": "end", fill: fill });
+    var top = yMid - (lines.length - 1) * lh / 2;
+    lines.forEach(function (line, i) {
+      node.appendChild(el("tspan", { x: x, y: top + i * lh }, line));
+    });
+    parent.appendChild(node);
+    return node;
   }
 
   function draw(host, c) {
@@ -503,9 +532,8 @@ footer.page { max-width: var(--frame); margin: 0 auto; padding: 1.4rem 1.25rem 3
                                      "text-anchor": "middle", fill: tok("--ink-2") }, s));
       });
       c.rows.forEach(function (r, i) {
-        svg.appendChild(el("text", { x: lab - 10, y: 26 + i * ch + ch / 2 + 4,
-                                     "font-size": 12, "text-anchor": "end",
-                                     fill: tok("--ink-2") }, g1.label(r.category)));
+        labelAt(svg, g1.lines(r.category), lab - 10, 26 + i * ch + ch / 2,
+                12, tok("--ink-2"));
         c.series.forEach(function (s, j) {
           var v = r.values[s], miss = v === null;
           var t2 = miss ? 0 : (hi2 === lo2 ? 0.5 : (v - lo2) / (hi2 - lo2));
@@ -526,14 +554,13 @@ footer.page { max-width: var(--frame); margin: 0 auto; padding: 1.4rem 1.25rem 3
       var lab3 = g3.width, lo3 = Math.min.apply(null, vals), hi3 = Math.max.apply(null, vals);
       var sp = (hi3 - lo3) * 0.12 || 1;
       lo3 -= sp; hi3 += sp;
-      var band = 40;
+      var band = g3.wrapped ? 44 : 40;
       H = 10 + c.rows.length * band + 20;
       svg = el("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": c.title });
       var sx = function (v) { return lab3 + (W - lab3 - padR - 30) * (v - lo3) / (hi3 - lo3); };
       c.rows.forEach(function (r, i) {
         var y = 10 + i * band + band / 2;
-        svg.appendChild(el("text", { x: lab3 - 10, y: y + 4, "font-size": 12,
-                                     "text-anchor": "end", fill: tok("--ink-2") }, g3.label(r.category)));
+        labelAt(svg, g3.lines(r.category), lab3 - 10, y, 12, tok("--ink-2"));
         var a = r.values[c.series[0]], b = r.values[c.series[1]];
         if (a === null || b === null) {
           svg.appendChild(el("text", { x: lab3, y: y + 4, "font-size": 11,
@@ -562,12 +589,12 @@ footer.page { max-width: var(--frame); margin: 0 auto; padding: 1.4rem 1.25rem 3
       var label = g2.width;
       var nb = c.series.length;
       var band2 = nb > 1 ? 14 + nb * 23 : 44;
+      if (g2.wrapped) band2 = Math.max(band2, 48);
       H = padT + c.rows.length * band2 + 8;
       svg = el("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": c.title });
       c.rows.forEach(function (r, ri) {
         var top = padT + ri * band2;
-        svg.appendChild(el("text", { x: label - 10, y: top + band2 / 2 + 4.5, "font-size": 13,
-                                     "text-anchor": "end", fill: tok("--ink-2") }, g2.label(r.category)));
+        labelAt(svg, g2.lines(r.category), label - 10, top + band2 / 2, 13, tok("--ink-2"));
         c.series.forEach(function (s, si) {
           var v = r.values[s], th = nb > 1 ? 17 : 22;
           var y = top + (band2 - nb * (th + 4)) / 2 + si * (th + 4);

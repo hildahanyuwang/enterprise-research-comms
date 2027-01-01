@@ -70,11 +70,13 @@ figures:
     decimals: 1
     sort: desc
     title: Consumer prices in 2024 stood above their 2021 level in every one of them
-    subtitle: Change in the consumer price index between 2021 and 2024, percent
+    subtitle: Change in the consumer price index between 2021 and 2024, percent,
+      for the same seventeen G20 economies
     note:
-      - "A falling inflation rate means prices are rising more slowly. It does not
-        mean they are falling: prices did fall in 2024 in five of the 174, and a
-        return to the 2021 level would take sustained deflation that none of them had."
+      - "While the rate is above zero, a falling inflation rate means prices are
+        rising more slowly rather than falling. Below zero they are falling, which
+        happened in five of the 174 in 2024. In all 174 the 2024 price level was
+        still above 2021."
       - Turkiye, left out of the rate figures for the same reason, is 320.2 percent
         above its 2021 level. Argentina publishes no index for both years, so no
         cumulative figure can be computed for it.
@@ -110,7 +112,8 @@ figures:
     decimals: 1
     sort: desc
     title: The two G20 economies left out of the earlier figures, on their own scale
-    subtitle: Annual consumer price inflation, percent, 2022 and 2024
+    subtitle: Argentina and Turkiye, annual consumer price inflation, percent,
+      2022 and 2024
     note:
       - Shown separately because a shared axis with the other seventeen would compress
         them into a single band. The scale here is five times wider.
@@ -171,8 +174,9 @@ Inflation is a rate. The price level is a stock. Coverage of the past three year
 mostly reported the first and left readers to infer the second, and the inference runs
 the wrong way: a falling rate is often read as prices coming back down.
 
-The World Bank's World Development Indicators now carry consumer price data through
-2024 for 174 economies with a complete run from 2021. They give a plain answer.
+The World Bank's World Development Indicators now carry consumer price data for
+2021, 2022 and 2024 in 174 economies, which is what this piece counts. They give
+a plain answer.
 {{fell@how_many: Inflation was lower in 2024 than in 2022 in 155 of those 174 economies, and
 below 3 percent in 87 of them.}} On the second question the answer has no exceptions.
 {{level@how_many: In all 174, consumer prices in 2024 stood above their 2021 level.}}
